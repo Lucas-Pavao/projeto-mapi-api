@@ -111,6 +111,28 @@ public class FloodForecastServiceImpl implements FloodForecastService {
     }
 
     @Override
+    public AlagamentoPontoDTO simulate(FloodPoint p, Input in, Instant asOf) {
+        String stationName = null;
+        try {
+            stationName = repo.stationName(in.rainStation());
+        } catch (Exception e) {
+            log.debug("Nome da estação {} indisponível: {}", in.rainStation(), e.toString());
+        }
+        FloodForecastMapper.PointContext ctx = new FloodForecastMapper.PointContext(p.getId(), p.getSlug(), p.getName(),
+                in.rainStation(), stationName, in.rainStationKm(), in.rainLastHourMm(), asOf, shadow);
+        JsonNode ai = null;
+        try {
+            RainForecastService.Inputs ri = rainForecast.inputsAt(p.getId(), p.getSlug(), p.getLatitude(), p.getLongitude(), asOf);
+            ai = client.forecastAt(p.getLatitude(), p.getLongitude(), ri.readings(), ri.openMeteo(), in.rain10min(), in.terrain(),
+                    in.terrainStatus(), in.trYears(), in.teMinutes(),
+                    in.factors() == null ? FloodForecastClient.Factors.NONE : in.factors(), asOf, asOf);
+        } catch (Exception e) {
+            log.warn("Reprodução do ponto {} em {}: entradas indisponíveis: {}", p.getSlug(), asOf, e.toString());
+        }
+        return FloodForecastMapper.toDto(ai, ctx);
+    }
+
+    @Override
     public com.projeto.mapi.dto.AlagamentoHistoricoDTO history(int hours) {
         Instant to = clock.instant();
         Instant from = to.minus(java.time.Duration.ofHours(hours));

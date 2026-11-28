@@ -24,6 +24,14 @@ public interface FloodForecastService {
     /** Avalia, grava e devolve o estado do ponto. Nunca lança por falha da IA: vira SEM_DADO com motivo. */
     AlagamentoPontoDTO evaluate(UUID cycleId, Instant now, FloodPoint p, Input in);
 
+    /**
+     * Avalia o ponto no instante {@code asOf} de um dia passado, SEM gravar (reprodução de evento real, ADR 0034): mesma IA,
+     * mesmas entradas, o resultado não entra em flood_forecast_point, na validação nem no relatório semanal.
+     */
+    default AlagamentoPontoDTO simulate(FloodPoint p, Input in, Instant asOf) {
+        throw new UnsupportedOperationException("reprodução não implementada");
+    }
+
     /** Último estado de cada ponto ativo. */
     List<AlagamentoPontoDTO> current();
 

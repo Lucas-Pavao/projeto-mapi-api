@@ -39,4 +39,14 @@ public interface FloodForecastClient {
 
     JsonNode forecast(double lat, double lon, List<Reading> readings, List<OmHour> openMeteo, List<Double> rain10min,
                       Terrain terrain, String terrainStatus, double trYears, double teMinutes, Factors factors);
+
+    /**
+     * A mesma previsão no instante {@code issuedAt}, com a idade da leitura medida contra {@code now} (reprodução de evento
+     * real, ADR 0034). Padrão: ignora os instantes (para dublês de teste).
+     */
+    default JsonNode forecastAt(double lat, double lon, List<Reading> readings, List<OmHour> openMeteo, List<Double> rain10min,
+                                Terrain terrain, String terrainStatus, double trYears, double teMinutes, Factors factors,
+                                java.time.Instant issuedAt, java.time.Instant now) {
+        return forecast(lat, lon, readings, openMeteo, rain10min, terrain, terrainStatus, trYears, teMinutes, factors);
+    }
 }

@@ -37,6 +37,14 @@ public interface RainForecastService {
         return new Inputs(List.of(), List.of());
     }
 
+    /**
+     * As mesmas entradas no instante {@code asOf} (reprodução de evento real, ADR 0034). Só lê o que está gravado: nunca
+     * busca a rodada atual do Open-Meteo para um instante passado.
+     */
+    default Inputs inputsAt(long floodPointId, String slug, double lat, double lon, java.time.Instant asOf) {
+        return new Inputs(List.of(), List.of());
+    }
+
     /** Última previsão gravada de cada ponto. Leitura pura. */
     List<RainForecastDTO> latest();
 

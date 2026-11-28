@@ -157,20 +157,9 @@ public class AlertaCycleServiceImpl implements AlertaCycleService {
         Instant aiAt = f.failure() == null ? clock.instant() : null;
 
         // terreno e balde
-        RainAlertRules.TerrainStatus ts;
-        TerrainResponseDTO t = null;
-        if (fp.getTerrainReview().contains(p.getSlug())) ts = RainAlertRules.TerrainStatus.EM_REVISAO;
-        else {
-            try {
-                t = terrain.findBySlug(p.getSlug());
-            } catch (Exception e) {
-                t = null;
-            }
-            boolean ok = t != null && "OK".equals(t.status()) && t.volumeCurve() != null && t.volumeCurve().size() >= 2
-                    && t.contributingAreaM2() != null && t.contributingAreaM2() > 0 && t.streetElevationM() != null
-                    && t.bottomElevationM() != null;
-            ts = ok ? RainAlertRules.TerrainStatus.OK : RainAlertRules.TerrainStatus.SEM_TERRENO;
-        }
+        TerrainCheck tc = terrainCheck(p);
+        RainAlertRules.TerrainStatus ts = tc.status();
+        TerrainResponseDTO t = tc.terrain();
         RainAlertRules.Bucket b;
         double bucketMs = 0;
         PointBucketClient.Result br = null;
@@ -316,35 +305,80 @@ public class AlertaCycleServiceImpl implements AlertaCycleService {
                                  RainAlertRules.TerrainStatus ts, TerrainResponseDTO t, Double rain60,
                                  PointRain10MinRepository.Block newest) {
         try {
-            // Mesma regra do balde do ADR 0026 e do registro de 5 anos: o balde roda sobre o trecho CONTÍNUO desde a última
-            // lacuna (começa vazio depois dela; ausente nunca vira zero), com no mínimo minCompleteHours. Trecho mais curto vai
-            // com a lacuna (null) e a IA devolve SEM_DADO / SERIE_INCOMPLETA.
-            List<Double> s10 = new ArrayList<>();
-            if (last >= 0) {
-                int from = Math.max(0, last - SERIES_STEPS + 1);
-                int start = from;
-                for (int k = from; k <= last; k++) if (slots.get(k).mm() == null) start = k + 1;
-                int minSteps = props.getFlood().getMinCompleteHours() * 6;
-                int begin = last - start + 1 >= minSteps ? start : Math.max(from, start - 1);
-                for (int k = begin; k <= last; k++) s10.add(slots.get(k).mm());
-            }
-            FloodForecastClient.Terrain ft = null;
-            if (ts == RainAlertRules.TerrainStatus.OK) {
-                ft = new FloodForecastClient.Terrain(p.getSlug(), t.contributingAreaM2(),
-                        t.volumeCurve().stream().map(c -> c.aboveBottomCm() / 100.0).toList(),
-                        t.volumeCurve().stream().map(TerrainResponseDTO.CurvePoint::cumulativeVolumeM3).toList(),
-                        t.streetElevationM() - t.bottomElevationM());
-            }
-            String status = ts == RainAlertRules.TerrainStatus.OK ? "OK"
-                    : ts == RainAlertRules.TerrainStatus.EM_REVISAO ? "EM_REVISAO" : "SEM_TERRENO";
-            Instant firstEnd = s10.isEmpty() ? null : slots.get(last - s10.size() + 1).end();
-            return floodForecast.evaluate(cycleId, now, p, new FloodForecastService.Input(s10, ft, status, rain60,
-                    newest == null ? null : newest.canonicalId(), newest == null ? null : newest.km(),
-                    props.getCapacity().getTrYears(), props.getCapacity().getTeMinutes(), factors(p, firstEnd, s10.size())));
+            return floodForecast.evaluate(cycleId, now, p, floodInput(p, slots, last, ts, t, rain60, newest));
         } catch (Exception e) {
             log.error("Alerta por regressão do ponto {}: {}", p.getSlug(), e.toString());
             return null;
         }
+    }
+
+    record TerrainCheck(RainAlertRules.TerrainStatus status, TerrainResponseDTO terrain) {}
+
+    /** Terreno do ponto: em revisão pela configuração, OK com curva e área, senão sem terreno. */
+    TerrainCheck terrainCheck(FloodPoint p) {
+        if (props.getFlood().getTerrainReview().contains(p.getSlug())) return new TerrainCheck(RainAlertRules.TerrainStatus.EM_REVISAO, null);
+        TerrainResponseDTO t;
+        try {
+            t = terrain.findBySlug(p.getSlug());
+        } catch (Exception e) {
+            t = null;
+        }
+        boolean ok = t != null && "OK".equals(t.status()) && t.volumeCurve() != null && t.volumeCurve().size() >= 2
+                && t.contributingAreaM2() != null && t.contributingAreaM2() > 0 && t.streetElevationM() != null
+                && t.bottomElevationM() != null;
+        return new TerrainCheck(ok ? RainAlertRules.TerrainStatus.OK : RainAlertRules.TerrainStatus.SEM_TERRENO, t);
+    }
+
+    @Override
+    public FloodForecastService.Input entradaAlertaUnico(FloodPoint p, Instant asOf) {
+        Instant to = asOf.truncatedTo(ChronoUnit.MINUTES);
+        Instant from = to.minus(Duration.ofHours(props.getFlood().getSeriesHours()));
+        List<PointRain10MinRepository.Block> blocks = rainRepo.blocks(p.getId(), from, to, PEAK_LOAD_KM);
+        Map<String, String> month = rainRepo.monthStatus(blocks.stream().map(PointRain10MinRepository.Block::canonicalId)
+                .distinct().toList(), from, to);
+        PointRain10MinComposer.Result series = PointRain10MinComposer.compose(blocks, month, from, to,
+                PointRain10MinComposer.LiveFilter.NONE);
+        List<Slot> slots = series.slots();
+        int last = -1;
+        if (series.newestReading() != null) {
+            Instant newestSlot = PointRain10MinComposerAccess.ceil(series.newestReading());
+            for (int k = 0; k < slots.size(); k++) if (!slots.get(k).end().isAfter(newestSlot)) last = k;
+        }
+        PointRain10MinRepository.Block newest = series.newestReading() == null ? null : blocks.stream()
+                .filter(x -> x.ts().equals(series.newestReading()) && x.km() <= PointRain10MinComposer.NEAR_KM)
+                .findFirst().orElse(null);
+        TerrainCheck tc = terrainCheck(p);
+        return floodInput(p, slots, last, tc.status(), tc.terrain(), sum(slots, last, 6), newest);
+    }
+
+    /** Entrada do alerta único a partir da série já composta (a mesma no ciclo e na reprodução). */
+    FloodForecastService.Input floodInput(FloodPoint p, List<Slot> slots, int last, RainAlertRules.TerrainStatus ts,
+                                          TerrainResponseDTO t, Double rain60, PointRain10MinRepository.Block newest) {
+        // Mesma regra do balde do ADR 0026 e do registro de 5 anos: o balde roda sobre o trecho CONTÍNUO desde a última
+        // lacuna (começa vazio depois dela; ausente nunca vira zero), com no mínimo minCompleteHours. Trecho mais curto vai
+        // com a lacuna (null) e a IA devolve SEM_DADO / SERIE_INCOMPLETA.
+        List<Double> s10 = new ArrayList<>();
+        if (last >= 0) {
+            int from = Math.max(0, last - SERIES_STEPS + 1);
+            int start = from;
+            for (int k = from; k <= last; k++) if (slots.get(k).mm() == null) start = k + 1;
+            int minSteps = props.getFlood().getMinCompleteHours() * 6;
+            int begin = last - start + 1 >= minSteps ? start : Math.max(from, start - 1);
+            for (int k = begin; k <= last; k++) s10.add(slots.get(k).mm());
+        }
+        FloodForecastClient.Terrain ft = null;
+        if (ts == RainAlertRules.TerrainStatus.OK) {
+            ft = new FloodForecastClient.Terrain(p.getSlug(), t.contributingAreaM2(),
+                    t.volumeCurve().stream().map(c -> c.aboveBottomCm() / 100.0).toList(),
+                    t.volumeCurve().stream().map(TerrainResponseDTO.CurvePoint::cumulativeVolumeM3).toList(),
+                    t.streetElevationM() - t.bottomElevationM());
+        }
+        String status = ts == RainAlertRules.TerrainStatus.OK ? "OK"
+                : ts == RainAlertRules.TerrainStatus.EM_REVISAO ? "EM_REVISAO" : "SEM_TERRENO";
+        Instant firstEnd = s10.isEmpty() ? null : slots.get(last - s10.size() + 1).end();
+        return new FloodForecastService.Input(s10, ft, status, rain60,
+                newest == null ? null : newest.canonicalId(), newest == null ? null : newest.km(),
+                props.getCapacity().getTrYears(), props.getCapacity().getTeMinutes(), factors(p, firstEnd, s10.size()));
     }
 
     /** Modo do refluxo no ponto: OFF com o fator desligado; senão o do ponto, ou o geral se o ponto não tiver. */
