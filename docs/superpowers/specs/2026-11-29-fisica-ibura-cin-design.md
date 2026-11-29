@@ -1,10 +1,12 @@
 # Física de Ibura e do CIn no nível do alerta (desenho)
 
-- Data: 2026-11-29 · Status: **proposta, aguardando aprovação do Lucas**
+- Data: 2026-11-29 · Status: **aprovado** ("faça as melhorias necessárias", Lucas, 29/11, junto com o pedido dos canais).
+  Escolhas minhas, registradas: critério de adoção da seção 5.4 como proposto; aval do orientador **pendente** (como nas
+  Fases 4 e 5), e por isso a versão nova roda só em modo sombra até ele.
 - Pedido: "como base apenas nos dados meteorológicos, de manutenção de galerias, de tamanho de galerias, de altitude, maré
   entre outros, devemos conseguir predizer se vai estar alagado ou não" (Lucas, 29/11). Caminho A (completar a física de
   cada ponto, com fonte), começando por Ibura e CIn.
-- Tarefa: O16-F13 (nova).
+- Tarefa: O16-F13 (nova). Título amplo: física de Ibura, CIn e dos canais (Derby entra pela 5.4a).
 
 ## 1. Intenção
 
@@ -68,6 +70,27 @@ comprimento da rede do ponto até a saída pelo ESIG. Comporta e bomba continuam
 - Ponto sem dado da 156 e sem cadastro (CIn): a ponta mínima da faixa passa a ser a capacidade de projeto TR 2 com o
   mesmo assoreamento (0,6 × 2,07 = 1,24 m³/s; 63 mm/h). Pedido à UFPE (Superintendência de Infraestrutura): cadastro e
   limpeza da drenagem do campus.
+
+### 5.4a Canal ao lado do ponto (afeta Ibura e Derby; levantamento em `docs/CANAIS-LEVANTAMENTO.md`)
+
+Regra: um trecho de canal do cadastro a até 50 m do ponto liga o ponto ao canal (Ibura a 13 m, Derby a 24 m; CIn a 231 m
+e Mascarenhas a 497 m ficam de fora). O canal vira um segundo balde, com a mesma conta do primeiro:
+
+- **Entrada:** `C·P·A_canal`. `A_canal` é a bacia D8 que chega ao trecho mais a jusante do canal, no MDT reamostrado a
+  2 m (declarado). A chuva é a do ponto (simplificação declarada). Entra também a saída da galeria do ponto.
+- **Armazenamento:** curva cota-volume do corredor de 50 m de cada lado do eixo, no MDT, em passos de 5 cm, a partir da
+  superfície da água no voo (nível de base).
+- **Saída:** capacidade do canal = `VAZAO` do cadastro; sem `VAZAO`, Manning na seção do cadastro (largura, profundidade,
+  declividade). O n vem do revestimento (Chow, 1959, tab. 5-6) e, em trecho "regular" ou "ruim", com lixo ou vegetação,
+  vai até o n de canal obstruído (faixa: a ponta pessimista vai para a ATENÇÃO). A saída cai com a maré na foz pela mesma
+  regra da 5.2.
+- **Comporta:** onde o cadastro a registra (Derby) ou onde a rua fica abaixo da preamar sem transbordo diário (Ibura,
+  presumida, ADR 0009), o mar não entra: a saída é zero com a maré acima do nível do canal. Sem comporta, o nível do canal
+  não fica abaixo da maré. **Bomba:** sem cadastro e sem capacidade; capacidade zero (pessimista) e dito na tela; pedido 06.
+- **Acoplamento:** a saída da galeria do ponto passa a ter como "lá fora" o nível do canal, e não a maré do porto. Se o
+  nível do canal passa da margem, a lâmina no ponto é `max(lâmina do ponto, nível do canal − cota da rua)`.
+- **Derby:** sai de `TERRENO_EM_REVISAO` se a conferência da 5.4 passar; senão continua em revisão, agora com o motivo
+  medido.
 
 ### 5.4 Ordem e conferência sem relato
 

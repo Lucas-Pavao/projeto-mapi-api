@@ -1,0 +1,14 @@
+slug,tipo,nome,trecho,distancia_m,cota_rua_mdt_m,cota_rua_nr_m,rua_abaixo_da_preamar_max,leito_aprox_mdt_m,margem_aprox_mdt_m,rua_menos_margem_m,leito_aprox_nr_m,preamar_max_alcanca_leito,largura_m,conservacao,vazao_canal_m3s,observacoes
+AV_RECIFE_IBURA,canal,Canal Cabeceira do Aeroporto / Av. Revife,A,13.4,1.314,2.135,1,0.913,1.36,-0.046,1.734,1,1,Regular,2.55,Parte do trecho encontra-se coberta.
+AV_RECIFE_IBURA,canal,Canal da Vila Arq. Maria Lúcia Barbosa,A,300.3,1.314,2.135,1,1.949,2.023,-0.709,2.77,0,3.15,Bom,10,Ocorrem inundações.
+AV_RECIFE_IBURA,rio,Rio Moxotó,,343.2,1.314,2.135,1,,,,,,,,,
+AV_RECIFE_IBURA,rio,Rio Tejipió,,612.6,1.314,2.135,1,,,,,,,,,
+AV_RECIFE_IBURA,canal,Canal da Rua Gregório de Caldas,D,632.1,1.314,2.135,1,0.377,3.4,-2.086,1.198,1,2,Ruim,7.9,Ocorrem inundações; encontra-se por trás de casas.
+AV_RECIFE_IBURA,canal,Canal da Malária,E,675.6,1.314,2.135,1,0.35,0.563,0.751,1.171,1,13,Ruim,26,Possui vegetação; existem casas nas margens; ocorrem inundações.
+CIN_UFPE,canal,Canal do Cavouco,D,230.7,7.683,8.504,0,5.433,5.957,1.726,6.254,0,5.9,Bom,25,Possui vegetação.
+CIN_UFPE,canal,Canal do ITEP,A,310.5,7.683,8.504,0,6.92,7.46,0.223,7.741,0,1.6,Regular,0.88,Possui vegetação nas margens e dentro do canal.
+CIN_UFPE,canal,Canal de São Leopoldo,A,990.5,7.683,8.504,0,4.13,4.801,2.882,4.951,0,2.5,Regular,7,Possui vegetação.
+AGAMENON_DERBY,canal,Canal Derby Tacaruna,B,23.9,2.384,3.205,0,0.165,1.28,1.104,0.986,1,13.5,Bom,,
+AGAMENON_DERBY,rio,Rio Capibaribe,,634.7,2.384,3.205,0,,,,,,,,,
+MASCARENHAS_IMBIRIBEIRA,canal,Canal da Malária,E,496.5,2.2,3.021,0,0.61,1.598,0.602,1.431,1,13,Ruim,26,Possui vegetação; existem casas nas margens; ocorrem inundações.
+MASCARENHAS_IMBIRIBEIRA,rio,Rio Jordão,,770.5,2.2,3.021,0,,,,,,,,,

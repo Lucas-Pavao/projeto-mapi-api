@@ -88,6 +88,15 @@ etapa_area_regras() {
     -v "$OUT":/terreno -v "$AQUI":/tools/terreno:ro -v "$E":/esig:ro "$IMG" python3 -I /tools/terreno/area_regras.py
 }
 
+# canais (onda 16, Fase 13): leito e margem de cada trecho de canal do ESIG no MDT e canais/rios a até 1 km de cada ponto.
+# Entrada: docs/extratos/esig-drenagem/cidade (scripts/canais/baixa_canais_esig.py). Saída: $OUT/canais/.
+etapa_canais() {
+  local E="${ESIG_CIDADE:-$AQUI/../../docs/extratos/esig-drenagem/cidade}"
+  [ -d "$E" ] || { echo "ABORTA: rode scripts/canais/baixa_canais_esig.py antes" >&2; exit 1; }
+  docker run --rm -u "$(id -u):$(id -g)" -e GDAL_IMAGE="$IMG_TAG@$IMG_DIGEST" -v "$DADOS":/dados:ro ${MONTA2[@]+"${MONTA2[@]}"} \
+    -v "$OUT":/terreno -v "$AQUI":/tools/terreno:ro -v "$E":/esig:ro "$IMG" python3 -I /tools/terreno/canais.py
+}
+
 # onda16_fase3 (onda 16, Fase 3; diagnóstico): ponto baixo de Mascarenhas e posição nova de Jaboatão pelo lugar das fontes.
 # Precisa do mosaico com as folhas de Jaboatão (DADOS_JABOATAO) e do whitebox/. Saída: $OUT/onda16_fase3/.
 etapa_onda16_fase3() {
