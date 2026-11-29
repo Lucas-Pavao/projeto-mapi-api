@@ -56,10 +56,13 @@ relatada antes e depois.
 
 O fator linear `clamp((soleira + D − maré)/D, 0, 1)` ignora a carga entre a água na rua e o canal (simplificação já
 declarada em `bucket10.fator_refluxo`). Pela própria fórmula de Manning já usada na capacidade (Q ∝ √S), com a saída
-afogada a vazão é a livre vezes a raiz da razão entre a carga disponível e a perda na vazão livre:
-`f = min(1, sqrt(max(0, z_água − max(maré, soleira)) / (S·L)))`. `z_água` = cota da água no ponto (curva cota-volume,
-levada ao NR pelo Δ do ADR 0009, com o cenário de viés do MDT como sensibilidade); `S` = declividade do cadastro; `L` =
-comprimento da rede do ponto até a saída pelo ESIG. Comporta e bomba continuam não modeladas e ditas.
+afogada a vazão é a livre vezes a raiz da razão entre a carga disponível e a carga com a saída livre. Com a perda de
+carga `S_f = Δh/L`, o comprimento `L` se cancela na razão:
+`f = sqrt(clamp((rua − max(lá_fora, soleira)) / (rua − soleira), 0, 1))`, tudo no MDT. `rua` = cota da rua (a carga que
+importa é a da água chegando à rua, onde se decide os 15 cm; simplificação declarada); `lá_fora` = maré do porto levada
+ao MDT pelo Δ do ADR 0009 (cenário de viés como sensibilidade) ou, com canal ao lado (5.4a), o nível do canal. Comporta e
+bomba da galeria continuam não modeladas e ditas. (Emenda de 29/11, antes de qualquer conta: a versão anterior pedia `S·L`
+e o comprimento da rede até a saída, que não está no cadastro; na razão ele se cancela.)
 
 ### 5.3 Manutenção no nível com fonte (afeta Ibura, Mascarenhas e, pela faixa, CIn)
 
