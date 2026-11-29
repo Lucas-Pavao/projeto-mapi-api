@@ -110,3 +110,17 @@ longe do ponto, já estão com água e não contam como armazenamento.
 
 Código: `tools/terreno/canais.py` (`grava_rede`, `rotula_destino`, `bacia_do_canal`), testes em
 `tools/terreno/tests/test_canais.py` (19 passam).
+
+## Emenda 2 (29/11, antes de qualquer reconstrução, ciclo ou reprodução)
+
+**Regra C sem contar o sedimento duas vezes.** Onde há cano no cadastro, a ponta mínima da faixa (a da ATENÇÃO) já é o cano
+com 20 cm de sedimento (`scripts/capacidade-galeria/capacidade_efetiva.py`, `manning_secao(..., SEDIMENTO_M)`). Por isso:
+
+- a ponta mínima sempre tem o assoreamento. Onde não há cadastro (CIn e Jaboatão), isso vai num campo à parte,
+  `q_min_assoreado_m3s` (CIn 1,2398 m³/s; Jaboatão 0,0465 m³/s; fator 0,6 pela geometria do tubo de 0,6 m), que a IA só
+  usa com a limpeza em `NIVEL` e sem dado da 156;
+- na mistura da 156, a galeria entupida (f_E = 0,6) reduz só a ponta máxima (a do ALERTA). A mínima já está assoreada.
+
+**Regra A na posição atual** (`docs/terreno/captacao/captacao.json`): Ibura 10.879 m², sem boca de lobo a montante além das
+3 da entrada (3600, 3601, 3602); CIn 82.483 m²; Mascarenhas 40.159 m²; Derby 2.721 m², com 3 bocas a montante; Jaboatão
+sem pixel de via a 20 m (fica na regra de hoje).

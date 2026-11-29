@@ -97,6 +97,16 @@ etapa_canais() {
     -v "$OUT":/terreno -v "$AQUI":/tools/terreno:ro -v "$E":/esig:ro "$IMG" sh -c "python3 -I /tools/terreno/canais.py levantamento && python3 -I /tools/terreno/canais.py ponto"
 }
 
+# captacao (onda 16, Fase 13, regra A): bacia da regra (c) e bocas de lobo a montante. Saída: $OUT/captacao/captacao.json.
+etapa_captacao() {
+  etapa_whitebox
+  local E="${ESIG:-$AQUI/../../docs/extratos/esig-drenagem/geojson}"
+  local CAPD="${CAP_DIR:-$RAIZ/projeto-mapi-ai/data/capacidade}"
+  docker run --rm -u "$(id -u):$(id -g)" -e GDAL_IMAGE="$IMG_TAG@$IMG_DIGEST" -e MOTOR="${MOTOR:-whitebox}" -v "$DADOS":/dados:ro \
+    ${MONTA2[@]+"${MONTA2[@]}"} -v "$OUT":/terreno -v "$AQUI":/tools/terreno:ro -v "$E":/esig:ro -v "$CAPD":/cap:ro "$IMG" \
+    python3 -I /tools/terreno/captacao.py
+}
+
 # onda16_fase3 (onda 16, Fase 3; diagnóstico): ponto baixo de Mascarenhas e posição nova de Jaboatão pelo lugar das fontes.
 # Precisa do mosaico com as folhas de Jaboatão (DADOS_JABOATAO) e do whitebox/. Saída: $OUT/onda16_fase3/.
 etapa_onda16_fase3() {
