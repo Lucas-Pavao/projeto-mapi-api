@@ -124,3 +124,9 @@ com 20 cm de sedimento (`scripts/capacidade-galeria/capacidade_efetiva.py`, `man
 **Regra A na posição atual** (`docs/terreno/captacao/captacao.json`): Ibura 10.879 m², sem boca de lobo a montante além das
 3 da entrada (3600, 3601, 3602); CIn 82.483 m²; Mascarenhas 40.159 m²; Derby 2.721 m², com 3 bocas a montante; Jaboatão
 sem pixel de via a 20 m (fica na regra de hoje).
+
+## Emenda 3 (29/11, antes de qualquer reconstrução, ciclo ou reprodução)
+
+**Cota da rua.** O canal ao lado do ponto passa a usar a cota da rua no raio de 3 m (`cota_rua_m_raio3m`). É a mesma de
+`point_terrain.street_elevation_m`, que a API manda ao vivo: Ibura 1,31 m, Derby 2,43 m. Antes eram 1,314 m e 2,384 m, no raio
+de 5 m. A regra B usa essa mesma cota. `canal_ponto.json` com SHA-256 `6f1cf179…`.

@@ -293,7 +293,8 @@ def cmd_ponto():
     cota = {}
     with open(f"{OUT}/ponto_terreno.csv", encoding="utf-8") as f:
         for r in csv.DictReader(f):
-            cota[r["slug"]] = float(r["cota_rua_m_raio5m"])
+            # raio de 3 m: o mesmo de point_terrain.street_elevation_m, que a API manda ao vivo (emenda 3)
+            cota[r["slug"]] = float(r["cota_rua_m_raio3m"])
     tr = osr.CoordinateTransformation(srs(4326), srs(31985))
     out = {}
     for p in pts:
