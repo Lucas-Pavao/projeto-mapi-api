@@ -94,7 +94,7 @@ etapa_canais() {
   local E="${ESIG_CIDADE:-$AQUI/../../docs/extratos/esig-drenagem/cidade}"
   [ -d "$E" ] || { echo "ABORTA: rode scripts/canais/baixa_canais_esig.py antes" >&2; exit 1; }
   docker run --rm -u "$(id -u):$(id -g)" -e GDAL_IMAGE="$IMG_TAG@$IMG_DIGEST" -v "$DADOS":/dados:ro ${MONTA2[@]+"${MONTA2[@]}"} \
-    -v "$OUT":/terreno -v "$AQUI":/tools/terreno:ro -v "$E":/esig:ro "$IMG" python3 -I /tools/terreno/canais.py
+    -v "$OUT":/terreno -v "$AQUI":/tools/terreno:ro -v "$E":/esig:ro "$IMG" sh -c "python3 -I /tools/terreno/canais.py levantamento && python3 -I /tools/terreno/canais.py ponto"
 }
 
 # onda16_fase3 (onda 16, Fase 3; diagnóstico): ponto baixo de Mascarenhas e posição nova de Jaboatão pelo lugar das fontes.

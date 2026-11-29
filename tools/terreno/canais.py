@@ -137,7 +137,226 @@ def flag(obs, *palavras):
     return int(any(p in o for p in palavras))
 
 
-def main():
+# ---------- canal ao lado do ponto (regra D do pré-registro) ----------
+RAIO_CANAL_AO_LADO_M = 50.0      # trecho a <= 50 m do ponto
+CORREDOR_M = 50.0                # curva cota-volume: 50 m de cada lado do eixo
+CURVA_PASSO_M, CURVA_ALTURA_M = 0.05, 3.0
+BACIA_RES_M, BACIA_BUFFER_M, BACIA_EIXO_M = 2.0, 2500.0, 5.0
+PREAMAR_MAX_NR_M = MARE_NR["max_m"]
+# Chow (1959), Open-Channel Hydraulics, tab. 5-6, valores "normais" (docs/PRE-REGISTRO-FISICA-CANAIS.md, seção 4)
+N_REVESTIMENTO = {"Placa de Concreto": 0.015, "Bloco de Concreto": 0.015, "Alvenaria de Pedra": 0.025,
+                  "Gabião de Pedra": 0.025}
+N_TERRA = 0.027
+N_SEM_MANUTENCAO = 0.050
+
+
+def curva_corredor(arr, mascara, base, passo=CURVA_PASSO_M, altura=CURVA_ALTURA_M, area_pixel=1.0):
+    """Curva cota-volume do corredor: z acima da base (m) e volume (m3) de água entre o terreno e a cota base + z."""
+    v = arr[mascara & ~np.isnan(arr)]
+    z = np.round(np.arange(0.0, altura + passo / 2, passo), 4)
+    vol = np.array([float(np.clip(base + zz - v, 0, None).sum()) * area_pixel for zz in z])
+    return z, vol
+
+
+def mascara_corredor(eixos, gt, shape, raio=CORREDOR_M):
+    """Pixels (centro) a <= raio de algum segmento das polilinhas."""
+    ny, nx = shape
+    cx = gt[0] + (np.arange(nx) + 0.5) * gt[1]
+    cy = gt[3] + (np.arange(ny) + 0.5) * gt[5]
+    X, Y = np.meshgrid(cx, cy)
+    m = np.zeros(shape, bool)
+    for coords in eixos:
+        for (x0, y0, *_), (x1, y1, *_) in zip(coords[:-1], coords[1:]):
+            dx, dy = x1 - x0, y1 - y0
+            L2 = dx * dx + dy * dy
+            t = np.clip(((X - x0) * dx + (Y - y0) * dy) / L2, 0, 1) if L2 > 0 else 0.0
+            m |= np.hypot(X - (x0 + t * dx), Y - (y0 + t * dy)) <= raio
+    return m
+
+
+def n_manning(revestimento, conservacao, obs):
+    """(n central, n pessimista). Pessimista = canal sem manutenção quando regular/ruim ou com lixo, vegetação, assoreamento."""
+    c = N_REVESTIMENTO.get(revestimento or "", N_TERRA)
+    sujo = (conservacao in ("Regular", "Ruim")) or bool(flag(obs, "lixo", "vegeta", "assore"))
+    return c, (N_SEM_MANUTENCAO if sujo else c)
+
+
+def dados_capacidade(vazao, largura, profundidade, declividade):
+    """Capacidade do canal: VAZAO do cadastro; sem ela, a seção (largura, profundidade, |declividade|) para Manning."""
+    s = abs(declividade) if declividade not in (None, "") else None
+    out = {"vazao_m3s": vazao if vazao not in (None, "", 0) else None, "largura_m": largura or None,
+           "profundidade_m": profundidade or None, "declividade": s, "motivo_off": None}
+    if out["vazao_m3s"] is None and (not out["largura_m"] or not out["profundidade_m"] or not s):
+        out["motivo_off"] = "SEM_SECAO"
+    return out
+
+
+BURN_M = 10.0                     # rede do cadastro gravada no MDT antes do D8 (emenda 1)
+
+
+def grava_rede(a, gtw_sem_anel, rede, prof=BURN_M):
+    """Rebaixa em `prof` metros os pixels tocados pelos eixos da rede (canais e rios do cadastro): stream burning
+    (Saunders, 1999), para o D8 seguir o leito em canal plano. Pixel nodata continua nodata."""
+    ny, nx = a.shape
+    drv = gdal.GetDriverByName("MEM")
+    r = drv.Create("", nx, ny, 1, gdal.GDT_Byte); r.SetGeoTransform(gtw_sem_anel)
+    ods = ogr.GetDriverByName("Memory").CreateDataSource("rede"); lyr = ods.CreateLayer("rede", srs(31985), ogr.wkbLineString)
+    for coords in rede:
+        g = ogr.Geometry(ogr.wkbLineString)
+        for c in coords:
+            g.AddPoint_2D(c[0], c[1])
+        f = ogr.Feature(lyr.GetLayerDefn()); f.SetGeometry(g); lyr.CreateFeature(f)
+    gdal.RasterizeLayer(r, [1], lyr, burn_values=[1], options=["ALL_TOUCHED=TRUE"])
+    m = r.GetRasterBand(1).ReadAsArray().astype(bool)
+    out = a.copy()
+    ok = m & (out != ND)
+    out[ok] -= prof
+    return out, int(ok.sum())
+
+
+UNK, CANAL, OUTRA, NADA = 0, 1, 2, 3
+
+
+def rotula_destino(par, canal, outra):
+    """Para cada célula, o primeiro corpo d'água que o escoamento D8 alcança: CANAL (este canal), OUTRA (outro canal ou rio
+    do cadastro) ou NADA (saída da janela, depressão sem saída, nodata). par: índice flat a jusante (-1 saída, -2 nodata)."""
+    par = np.asarray(par, dtype=np.int64)
+    lab = np.full(par.size, UNK, dtype=np.int8)
+    lab[par < 0] = NADA
+    lab[outra] = OUTRA
+    lab[canal] = CANAL
+    p = np.where(par < 0, np.arange(par.size), par)
+    for _ in range(64):
+        u = lab == UNK
+        if not u.any():
+            break
+        lab[u] = lab[p[u]]
+        p = p[p]
+    lab[lab == UNK] = NADA
+    return lab
+
+
+def bacia_do_canal(mdt, eixos, slug, aprox_xy=None, rede=None):
+    """Acumulação D8 no MDT reamostrado a 2 m (média), com o Whitebox da etapa atributos: a maior a <= 5 m do eixo do
+    canal inteiro (pode cair no rio que recebe o canal) e a maior a <= 5 m do eixo e a <= 25 m da aproximação ao ponto
+    (a água que passa pelo canal na altura do ponto)."""
+    import sys
+    sys.path.insert(0, TOOLS)
+    import terreno as T
+    xs = [c[0] for e in eixos for c in e]; ys = [c[1] for e in eixos for c in e]
+    cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+    lado = max(max(xs) - min(xs), max(ys) - min(ys)) + 2 * BACIA_BUFFER_M
+    n = int(math.ceil(lado / BACIA_RES_M))
+    x0, y1 = cx - n * BACIA_RES_M / 2, cy + n * BACIA_RES_M / 2
+    ds = gdal.Warp("", VRT, format="MEM", outputBounds=(x0, y1 - n * BACIA_RES_M, x0 + n * BACIA_RES_M, y1),
+                   xRes=BACIA_RES_M, yRes=BACIA_RES_M, resampleAlg="average", srcNodata=ND, dstNodata=ND)
+    a = ds.GetRasterBand(1).ReadAsArray().astype(np.float64)
+    gravados = 0
+    if rede:
+        a, gravados = grava_rede(a, (x0, BACIA_RES_M, 0, y1, 0, -BACIA_RES_M), rede)
+    arr = np.full((n + 2, n + 2), ND); arr[1:-1, 1:-1] = a
+    gtw = (x0 - BACIA_RES_M, BACIA_RES_M, 0, y1 + BACIA_RES_M, 0, -BACIA_RES_M)
+    w = T.executa_whitebox(f"canal_{slug}", arr, gtw)
+    m = mascara_corredor(eixos, gtw, arr.shape, raio=BACIA_EIXO_M)
+    lateral, toca = None, None
+    if rede:
+        rm = np.zeros(arr.shape, bool)
+        r_mask, _n = grava_rede(np.zeros((n, n)), (x0, BACIA_RES_M, 0, y1, 0, -BACIA_RES_M), rede, prof=1.0)
+        rm[1:-1, 1:-1] = r_mask < 0
+        par = T.par_do_whitebox(w["ptr"], arr != ND)
+        lab = rotula_destino(par, m.ravel(), (rm & ~m).ravel()).reshape(arr.shape)
+        lateral = float((lab == CANAL).sum()) * BACIA_RES_M ** 2
+        toca = bool((lab[[1, -2], :] == CANAL).any() or (lab[:, [1, -2]] == CANAL).any())
+    acc = np.where(m, w["acc"], 0)
+    k = np.unravel_index(int(np.argmax(acc)), acc.shape)
+    out = {"area_max_eixo_m2": float(acc[k]) * BACIA_RES_M ** 2, "janela_m": n * BACIA_RES_M,
+           "pixel_max_xy": [gtw[0] + (k[1] + 0.5) * BACIA_RES_M, gtw[3] - (k[0] + 0.5) * BACIA_RES_M],
+           "area_aproximacao_m2": None, "bacia_toca_borda": toca, "pixels_gravados": gravados, "area_lateral_m2": lateral}
+    if aprox_xy is not None:
+        ny, nx = acc.shape
+        X, Y = np.meshgrid(gtw[0] + (np.arange(nx) + 0.5) * BACIA_RES_M, gtw[3] - (np.arange(ny) + 0.5) * BACIA_RES_M)
+        acc_a = np.where(np.hypot(X - aprox_xy[0], Y - aprox_xy[1]) <= PARAMS["raio_aproximacao_m"], acc, 0)
+        ka = np.unravel_index(int(np.argmax(acc_a)), acc_a.shape)
+        out["area_aproximacao_m2"] = float(acc_a[ka]) * BACIA_RES_M ** 2
+    return out
+
+
+def cmd_ponto():
+    """canal_ponto.json: um registro por ponto crítico com trecho de canal a <= 50 m (regra D do pré-registro)."""
+    os.makedirs(f"{OUT}/canais", exist_ok=True)
+    mdt = Mdt()
+    trechos, canais = le_geojson("MA_c1.geojson"), le_geojson("MA_c2.geojson")
+    canal_por_cod = {f["properties"].get("CODIGO"): f["properties"] for f in canais}
+    rede = [c for f in trechos + le_geojson("MA_c3.geojson") for c in linhas(f["geometry"])]
+    with open(f"{TOOLS}/pontos_criticos.csv", encoding="utf-8") as f:
+        pts = list(csv.DictReader(f))
+    cota = {}
+    with open(f"{OUT}/ponto_terreno.csv", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            cota[r["slug"]] = float(r["cota_rua_m_raio5m"])
+    tr = osr.CoordinateTransformation(srs(4326), srs(31985))
+    out = {}
+    for p in pts:
+        x, y, _ = tr.TransformPoint(float(p["longitude"]), float(p["latitude"]))
+        P = ogr.Geometry(ogr.wkbPoint); P.AddPoint_2D(x, y)
+        perto = sorted(((ogr.CreateGeometryFromJson(json.dumps(f["geometry"])).Distance(P), f) for f in trechos),
+                       key=lambda t: t[0])
+        if not perto or perto[0][0] > RAIO_CANAL_AO_LADO_M:
+            continue
+        d, ft = perto[0]
+        pr = ft["properties"]; cod = pr.get("COD_CAD_CANAL")
+        do_canal = [f for f in trechos if f["properties"].get("COD_CAD_CANAL") == cod]
+        eixos = [c for f in do_canal for c in linhas(f["geometry"])]
+        # base e margem na aproximação (mesma leitura do levantamento)
+        am = perfil(mdt, [c for c in linhas(ft["geometry"])][0], pr.get("LARGURA"))
+        for c in linhas(ft["geometry"])[1:]:
+            am += perfil(mdt, c, pr.get("LARGURA"))
+        k = int(np.argmin([math.hypot(s[0] - x, s[1] - y) for s in am]))
+        perto_am = [s for s in am if math.hypot(s[0] - am[k][0], s[1] - am[k][1]) <= PARAMS["raio_aproximacao_m"]]
+        base = float(np.nanmin([s[2] for s in perto_am])); margem = float(np.nanmedian([s[3] for s in perto_am]))
+        # curva do corredor no MDT de 1 m
+        xs = [c[0] for e in eixos for c in e]; ys = [c[1] for e in eixos for c in e]
+        j = mdt.janela(min(xs) - CORREDOR_M - 2, min(ys) - CORREDOR_M - 2, max(xs) + CORREDOR_M + 2, max(ys) + CORREDOR_M + 2)
+        a, jx0, jy0, dx, dy = j
+        m = mascara_corredor(eixos, (jx0, dx, 0, jy0, 0, dy), a.shape)
+        z, v = curva_corredor(a, m, base, area_pixel=abs(dx * dy))
+        v = v - v[0]   # armazenamento acima da base (o que já está abaixo dela no corredor não conta)
+        cp = canal_por_cod.get(cod, {})
+        cap = dados_capacidade(cp.get("VAZAO"), cp.get("LARGURA_MED"), cp.get("PROFUNDIDADE_MED"), cp.get("DECLIVIDADE"))
+        n_c, n_p = n_manning(pr.get("TIPO_REVESTIMENTO"), pr.get("ESTADO_CONSERVACAO"), pr.get("OBSERVACOES"))
+        rua = cota[p["slug"]]
+        comporta = ("CADASTRO" if any(flag(f["properties"].get("OBSERVACOES"), "comporta") for f in do_canal)
+                    else ("PRESUMIDA" if rua + DELTA_NR_M < PREAMAR_MAX_NR_M else None))
+        bacia = bacia_do_canal(mdt, eixos, p["slug"], aprox_xy=(am[k][0], am[k][1]), rede=rede)
+        out[p["slug"]] = {
+            "canal": pr.get("NOME"), "codigo": cod, "trechos": sorted(f["properties"].get("TRECHO") for f in do_canal),
+            "trecho_ao_lado": pr.get("TRECHO"), "distancia_m": round(d, 1), "cota_rua_mdt_m": rua,
+            "margem_mdt_m": round(margem, 3), "base_mdt_m": round(base, 3),
+            "area_bacia_m2": round(bacia["area_lateral_m2"], 0), "area_aproximacao_m2": round(bacia["area_aproximacao_m2"], 0), "area_max_eixo_m2": round(bacia["area_max_eixo_m2"], 0),
+            "pixel_max_eixo_dist_m": round(math.hypot(bacia["pixel_max_xy"][0] - x, bacia["pixel_max_xy"][1] - y), 0),
+            "bacia_toca_borda": bacia["bacia_toca_borda"], "bacia_janela_m": bacia["janela_m"], "pixels_gravados": bacia["pixels_gravados"],
+            "z_curva_m": [float(t) for t in z], "v_curva_m3": [round(float(t), 3) for t in v],
+            "vazao_m3s": cap["vazao_m3s"], "largura_m": cap["largura_m"], "profundidade_m": cap["profundidade_m"],
+            "declividade": cap["declividade"], "n_central": n_c, "n_pessimista": n_p, "comporta": comporta,
+            "bomba_m3s": 0.0, "motivo_off": cap["motivo_off"],
+            "revestimento": pr.get("TIPO_REVESTIMENTO"), "conservacao": pr.get("ESTADO_CONSERVACAO"),
+        }
+        print(p["slug"], pr.get("NOME"), round(d, 1), "m; bacia lateral", round(bacia["area_lateral_m2"]), "m2; na aproximação", round(bacia["area_aproximacao_m2"]), "m2; máx. no eixo", round(bacia["area_max_eixo_m2"]), "m2; base", round(base, 3),
+              "margem", round(margem, 3), "rua", rua, "comporta", comporta, "vazao", cap["vazao_m3s"])
+    meta = {"pre_registro": "projeto-mapi-api/docs/PRE-REGISTRO-FISICA-CANAIS.md (regra D)",
+            "params": {"raio_canal_ao_lado_m": RAIO_CANAL_AO_LADO_M, "corredor_m": CORREDOR_M, "curva_passo_m": CURVA_PASSO_M,
+                       "curva_altura_m": CURVA_ALTURA_M, "bacia_res_m": BACIA_RES_M, "bacia_buffer_m": BACIA_BUFFER_M,
+                       "bacia_eixo_m": BACIA_EIXO_M, "bacia_regra": "rede do cadastro (canais e rios) gravada no MDT a 2 m (-10 m, ALL_TOUCHED), D8 (Whitebox); área = células cujo escoamento chega primeiro a este canal (a <= 5 m do eixo de algum trecho) sem passar antes por outro canal ou rio do cadastro (emenda 1 do pré-registro)", "burn_m": BURN_M, "delta_nr_m": DELTA_NR_M, "preamar_max_nr_m": PREAMAR_MAX_NR_M,
+                       "n": {"revestimento": N_REVESTIMENTO, "terra": N_TERRA, "sem_manutencao": N_SEM_MANUTENCAO,
+                             "fonte": "Chow (1959), Open-Channel Hydraulics, tab. 5-6"}},
+            "hashes": {"mosaico_vrt": sha256(VRT), "ponto_terreno": sha256(f"{OUT}/ponto_terreno.csv"),
+                       **{n: sha256(f"{ESIG}/{n}") for n in ("MA_c1.geojson", "MA_c2.geojson")}},
+            "imagem_gdal": os.environ.get("GDAL_IMAGE", "")}
+    with open(f"{OUT}/canais/canal_ponto.json", "w", encoding="utf-8") as fo:
+        json.dump({"pontos": out, **meta}, fo, indent=1, ensure_ascii=False)
+
+
+def cmd_levantamento():
     os.makedirs(f"{OUT}/canais", exist_ok=True)
     mdt = Mdt()
     trechos, canais, rios = le_geojson("MA_c1.geojson"), le_geojson("MA_c2.geojson"), le_geojson("MA_c3.geojson")
@@ -249,4 +468,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    {"levantamento": cmd_levantamento, "ponto": cmd_ponto}[sys.argv[1] if len(sys.argv) > 1 else "levantamento"]()

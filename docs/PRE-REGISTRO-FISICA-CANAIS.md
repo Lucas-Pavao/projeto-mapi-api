@@ -88,3 +88,25 @@ Nenhum parâmetro muda por causa disso.
 - Bombas e comportas não têm cadastro (pedido 06).
 - Da carga da regra B, só conta o momento em que a água chega à rua.
 - O critério compara frequência física com frequência de chuva forte. Não mede acerto.
+
+## Emenda 1 (29/11, antes de qualquer reconstrução, ciclo ou reprodução)
+
+**Bacia do canal (regra D).** A regra original pegava a maior acumulação D8 a ≤ 5 m do eixo do canal inteiro. Ela deu
+7,85 km² para o canal de 1 m de Ibura e 16,7 km² para o Derby, porque caía no rio que recebe o canal. Na altura do ponto,
+sem conformar o MDT ao leito, o D8 não segue o canal plano: 5,2 mil m² (Ibura) e 15 mil m² (Derby). Regra que vale:
+
+- a rede do cadastro (279 trechos de canal e 12 rios) é gravada no MDT reamostrado a 2 m, rebaixando em 10 m os pixels
+  tocados pelos eixos (*stream burning*; Saunders, 1999);
+- D8 pelo Whitebox (como na etapa `atributos`);
+- área = células cujo escoamento chega **primeiro** a este canal (a ≤ 5 m do eixo de algum dos seus trechos) sem passar
+  antes por outro canal ou rio do cadastro. Isso exclui a vazão de rio que atravessa um canal de ligação (o Derby–Tacaruna
+  liga o Capibaribe ao Beberibe).
+
+Resultado (`docs/terreno/canais/canal_ponto.json`, SHA-256 `1d1c9827…`): Ibura 1,19 km² (não toca a borda da janela);
+Derby 8,61 km² (toca a borda da janela de ~11 km, então é uma subestimativa declarada).
+
+**Curva do corredor.** O volume é contado a partir da base: `V(z) − V(0)`. As partes do corredor abaixo da base, mais
+longe do ponto, já estão com água e não contam como armazenamento.
+
+Código: `tools/terreno/canais.py` (`grava_rede`, `rotula_destino`, `bacia_do_canal`), testes em
+`tools/terreno/tests/test_canais.py` (19 passam).
