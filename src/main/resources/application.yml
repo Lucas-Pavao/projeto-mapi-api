@@ -332,6 +332,26 @@ mapi:
       cancel-dry-minutes: 30
       dry-mm: 0.2
       event-gap-minutes: 60
+    # Fase 13 (docs/PRE-REGISTRO-FISICA-CANAIS.md; critério em projeto-mapi-ai/reports/fase13/RELATORIO.md). O Derby sai
+    # da revisão: o canal ao lado do ponto passou no critério (3,4 dias de ALERTA/ano contra 17,1 de chuva forte).
+    flood:
+      terrain-review: []
+    fisica:
+      pontos:
+        AGAMENON_DERBY:            # A, B, C e D passaram
+          area-regra: QUALQUER_VIA_CAPTACAO
+          refluxo-regra: CARGA
+          canal-modo: NIVEL
+          limpeza-modo: NIVEL
+        AV_RECIFE_IBURA:           # C passou (sem efeito: P(entupida) 0,44 < 0,5); B e D passam do limite e só informam;
+          refluxo-regra: CARGA     # A passou no ALERTA mas leva a ATENÇÃO a 194 dias/ano: fica fora até o Lucas decidir
+          canal-modo: INFO
+          limpeza-modo: NIVEL
+        CIN_UFPE:                  # A e C passaram (ATENÇÃO 43 dias/ano, ALERTA zero)
+          area-regra: QUALQUER_VIA_CAPTACAO
+          limpeza-modo: NIVEL
+        JABOATAO_CENTRO:           # C passou
+          limpeza-modo: NIVEL
   alagamento:
     # Alerta de alagamento por regressão (V38, POST /v1/flood/forecast da IA). Modo sombra até o item 2.3 aprovado e o
     # aval do orientador: só ADMIN vê a rota e o SSE. Só o Lucas desliga.
