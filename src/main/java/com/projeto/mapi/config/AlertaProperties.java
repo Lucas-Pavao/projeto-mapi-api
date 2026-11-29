@@ -148,6 +148,8 @@ public class AlertaProperties {
             private String refluxoRegra = "LINEAR";
             /** Canal ao lado do ponto (regra D): OFF, INFO ou NIVEL. */
             private String canalModo = "OFF";
+            /** Modo da limpeza (regra C) no ponto; nulo = o geral (mapi.limpeza.modo-no-alerta). */
+            private String limpezaModo;
         }
     }
 

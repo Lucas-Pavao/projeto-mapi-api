@@ -29,6 +29,15 @@ class FisicaPontoTest {
     }
 
     @Test
+    void limpezaPorPontoSobrepoeAGeral() {
+        AlertaProperties.Fisica.Ponto p = new AlertaProperties.Fisica.Ponto();
+        assertThat(AlertaCycleServiceImpl.limpezaModo(true, "INFO", p)).isEqualTo("INFO");
+        p.setLimpezaModo("NIVEL");
+        assertThat(AlertaCycleServiceImpl.limpezaModo(true, "INFO", p)).isEqualTo("NIVEL");
+        assertThat(AlertaCycleServiceImpl.limpezaModo(false, "INFO", p)).isEqualTo("OFF");
+    }
+
+    @Test
     void galeriaEntupidaComFonte() {
         assertThat(new LimpezaProperties().getFEntupida()).isEqualTo(0.6);
     }

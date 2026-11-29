@@ -410,6 +410,12 @@ public class AlertaCycleServiceImpl implements AlertaCycleService {
         return factors(p, firstEnd, n, null);
     }
 
+    /** Modo da limpeza no ponto: OFF com a limpeza desligada; senão o do ponto (Fase 13) ou o geral. */
+    public static String limpezaModo(boolean enabled, String geral, AlertaProperties.Fisica.Ponto fis) {
+        if (!enabled) return "OFF";
+        return fis != null && fis.getLimpezaModo() != null ? fis.getLimpezaModo() : geral;
+    }
+
     FloodForecastClient.Factors factors(FloodPoint p, Instant firstEnd, int n, Double streetMdtM) {
         AlertaProperties.Refluxo rf = props.getRefluxo();
         AlertaProperties.Refluxo.Saida saida = rf.getPontos().get(p.getSlug());
@@ -425,7 +431,7 @@ public class AlertaCycleServiceImpl implements AlertaCycleService {
                 mare = java.util.Collections.nCopies(n + HORIZON_STEPS, null);   // a IA devolve MARE_AUSENTE
             }
         }
-        String lMode = limpezaProps.isEnabled() ? limpezaProps.getModoNoAlerta() : "OFF";
+        String lMode = limpezaModo(limpezaProps.isEnabled(), limpezaProps.getModoNoAlerta(), fis);
         var lz = "OFF".equals(lMode) ? java.util.Optional.<com.projeto.mapi.service.limpeza.LimpezaService.DadosLimpeza>empty()
                 : limpeza.dados(p);
         return new FloodForecastClient.Factors(rMode, mare, saida == null ? null : saida.getSoleiraMdtM(),
