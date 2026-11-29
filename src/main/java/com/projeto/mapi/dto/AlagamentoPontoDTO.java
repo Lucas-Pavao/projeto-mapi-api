@@ -66,7 +66,24 @@ public record AlagamentoPontoDTO(
     public record Capacity(String base, Double qMinM3s, Double qMaxM3s, Double iEqMinMmH, Double iEqMaxMmH, Double kappa) {}
 
     /** Fatores por ponto do alerta único (ADR 0030): maré e limpeza, com a contribuição de cada um. */
-    public record Factors(Refluxo refluxo, Limpeza limpeza) {}
+    public record Factors(Refluxo refluxo, Limpeza limpeza, Canal canal, Captacao captacao) {
+        public Factors(Refluxo refluxo, Limpeza limpeza) {
+            this(refluxo, limpeza, null, null);
+        }
+    }
+
+    /**
+     * Canal ao lado do ponto (Fase 13, regra D; docs/PRE-REGISTRO-FISICA-CANAIS.md). status: OK, DESLIGADO, NAO_SE_APLICA ou
+     * SEM_DADO. overflowCm: transbordo do canal acima da rua, por cenário (q50 com a capacidade central, q95 com a
+     * pessimista) e horizonte ("1", "3", "6"). Cotas no MDT.
+     */
+    public record Canal(String mode, String status, boolean appliedToLevel, String reason, String text, String canal,
+                        String comporta, Double capacityCentralM3s, Double capacityPessimistM3s, Double levelNowMdtM,
+                        Double bankMdtM, Double streetMdtM, Double overflowNowCm, Map<String, Map<String, Double>> overflowCm) {}
+
+    /** Área que chega ao ponto por qualquer via, menos a captação das bocas de lobo a montante (Fase 13, regra A). */
+    public record Captacao(String areaRegra, String status, boolean appliedToLevel, String reason, String text, Double areaM2,
+                           Double areaViaCitadaM2, Integer upstreamInlets) {}
 
     /**
      * Refluxo de maré. status: OK, DESLIGADO, NAO_SE_APLICA (sem saída cadastrada) ou SEM_DADO (maré ausente).

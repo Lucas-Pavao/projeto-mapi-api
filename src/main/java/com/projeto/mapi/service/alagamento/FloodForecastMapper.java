@@ -138,7 +138,15 @@ public final class FloodForecastMapper {
                     text(l, "reason"), text(l, "text"), text(l, "regime"), dbl(l, "days_since_cleaning"), dbl(l, "p_clogged"),
                     dbl(l, "f_clogged"), text(l, "mixture_level"), grid(l.path("sheet_clogged_cm")), grid(l.path("prob_hcrit")));
         }
-        return rf == null && lz == null ? null : new AlagamentoPontoDTO.Factors(rf, lz);
+        JsonNode c = f.path("canal"), x = f.path("captacao");
+        AlagamentoPontoDTO.Canal cn = c.isObject() ? new AlagamentoPontoDTO.Canal(text(c, "mode"), text(c, "status"),
+                c.path("applied_to_level").asBoolean(false), text(c, "reason"), text(c, "text"), text(c, "canal"),
+                text(c, "comporta"), dbl(c, "capacity_central_m3s"), dbl(c, "capacity_pessimist_m3s"), dbl(c, "level_now_mdt_m"),
+                dbl(c, "bank_mdt_m"), dbl(c, "street_mdt_m"), dbl(c, "overflow_now_cm"), grid(c.path("overflow_cm"))) : null;
+        AlagamentoPontoDTO.Captacao cx = x.isObject() ? new AlagamentoPontoDTO.Captacao(text(x, "area_regra"), text(x, "status"),
+                x.path("applied_to_level").asBoolean(false), text(x, "reason"), text(x, "text"), dbl(x, "area_m2"),
+                dbl(x, "area_via_citada_m2"), intOrNull(x, "upstream_inlets")) : null;
+        return rf == null && lz == null && cn == null && cx == null ? null : new AlagamentoPontoDTO.Factors(rf, lz, cn, cx);
     }
 
     /** {"q50": {"1": 2.3, ...}, "q95": {...}} -> mapa; vazio se faltar. */

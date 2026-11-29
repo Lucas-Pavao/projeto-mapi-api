@@ -75,8 +75,10 @@ public class FloodForecastClientImpl implements FloodForecastClient {
         b.put("terrain_status", terrainStatus);
         b.put("tr_anos", trYears);
         b.put("te_min", teMinutes);
-        if (f != null && !"OFF".equals(f.refluxoMode())) {
-            b.put("refluxo_mode", f.refluxoMode());
+        boolean refluxo = f != null && !"OFF".equals(f.refluxoMode());
+        boolean canal = f != null && f.canalModo() != null && !"OFF".equals(f.canalModo());
+        if (refluxo) b.put("refluxo_mode", f.refluxoMode());
+        if (refluxo || canal) {
             b.put("tide_nr_m", f.tideNrM());
             b.put("outlet_sill_mdt_m", f.sillMdtM());
             b.put("outlet_diameter_m", f.diameterM());
@@ -84,6 +86,12 @@ public class FloodForecastClientImpl implements FloodForecastClient {
             b.put("mdt_bias_m", f.mdtBiasM());
             b.put("mdt_bias_scenario_m", f.mdtBiasScenarioM());
         }
+        // Fase 13 (docs/PRE-REGISTRO-FISICA-CANAIS.md): só vai o que sai do padrão, para o corpo de antes não mudar
+        if (canal) b.put("canal_mode", f.canalModo());
+        if (f != null && f.areaRegra() != null && !"VIA_CITADA".equals(f.areaRegra())) b.put("area_regra", f.areaRegra());
+        boolean carga = f != null && "CARGA".equals(f.refluxoRegra());
+        if (carga) b.put("refluxo_regra", f.refluxoRegra());
+        if ((canal || carga) && f.streetMdtM() != null) b.put("street_mdt_m", f.streetMdtM());
         if (f != null && !"OFF".equals(f.limpezaMode())) {
             b.put("limpeza_mode", f.limpezaMode());
             b.put("days_since_cleaning", f.daysSinceCleaning());

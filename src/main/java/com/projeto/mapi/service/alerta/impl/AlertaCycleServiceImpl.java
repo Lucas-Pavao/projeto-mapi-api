@@ -378,7 +378,8 @@ public class AlertaCycleServiceImpl implements AlertaCycleService {
         Instant firstEnd = s10.isEmpty() ? null : slots.get(last - s10.size() + 1).end();
         return new FloodForecastService.Input(s10, ft, status, rain60,
                 newest == null ? null : newest.canonicalId(), newest == null ? null : newest.km(),
-                props.getCapacity().getTrYears(), props.getCapacity().getTeMinutes(), factors(p, firstEnd, s10.size()));
+                props.getCapacity().getTrYears(), props.getCapacity().getTeMinutes(),
+                factors(p, firstEnd, s10.size(), t == null ? null : t.streetElevationM()));
     }
 
     /** Modo do refluxo no ponto: OFF com o fator desligado; senão o do ponto, ou o geral se o ponto não tiver. */
@@ -394,12 +395,29 @@ public class AlertaCycleServiceImpl implements AlertaCycleService {
      * Fatores por ponto do alerta único (ADR 0030): maré prevista no fim de cada passo da série ({@code n} passos a
      * partir de {@code firstEnd}) e dos 36 passos seguintes, soleira, Δ e viés; dados de limpeza da Central 156.
      */
+    /** Modos da Fase 13 do ponto; ponto fora da configuração = tudo como antes. */
+    public static AlertaProperties.Fisica.Ponto fisicaDoPonto(AlertaProperties.Fisica f, String slug) {
+        AlertaProperties.Fisica.Ponto p = f == null ? null : f.getPontos().get(slug);
+        return p != null ? p : new AlertaProperties.Fisica.Ponto();
+    }
+
+    /** A maré vai à IA com o refluxo ligado num ponto com saída cadastrada, ou com o canal ao lado do ponto ligado. */
+    public static boolean precisaMare(String refluxoModo, AlertaProperties.Refluxo.Saida saida, String canalModo) {
+        return (!"OFF".equals(refluxoModo) && saida != null) || (canalModo != null && !"OFF".equals(canalModo));
+    }
+
     FloodForecastClient.Factors factors(FloodPoint p, Instant firstEnd, int n) {
+        return factors(p, firstEnd, n, null);
+    }
+
+    FloodForecastClient.Factors factors(FloodPoint p, Instant firstEnd, int n, Double streetMdtM) {
         AlertaProperties.Refluxo rf = props.getRefluxo();
         AlertaProperties.Refluxo.Saida saida = rf.getPontos().get(p.getSlug());
         String rMode = refluxoModo(rf, saida);
+        AlertaProperties.Fisica.Ponto fis = fisicaDoPonto(props.getFisica(), p.getSlug());
+        boolean canal = !"OFF".equals(fis.getCanalModo());
         List<Double> mare = null;
-        if (!"OFF".equals(rMode) && saida != null && firstEnd != null && n > 0) {
+        if (precisaMare(rMode, saida, fis.getCanalModo()) && firstEnd != null && n > 0) {
             try {
                 mare = tide.series(firstEnd, n + HORIZON_STEPS, Duration.ofMinutes(PointRain10MinComposer.STEP_MIN));
             } catch (Exception e) {
@@ -411,10 +429,11 @@ public class AlertaCycleServiceImpl implements AlertaCycleService {
         var lz = "OFF".equals(lMode) ? java.util.Optional.<com.projeto.mapi.service.limpeza.LimpezaService.DadosLimpeza>empty()
                 : limpeza.dados(p);
         return new FloodForecastClient.Factors(rMode, mare, saida == null ? null : saida.getSoleiraMdtM(),
-                saida == null ? null : saida.getDiametroM(), saida == null ? null : rf.getDeltaM(), rf.getViesMdtM(),
+                saida == null ? null : saida.getDiametroM(), saida == null && !canal ? null : rf.getDeltaM(), rf.getViesMdtM(),
                 rf.getViesMdtCenarioM(), lMode, lz.map(d -> d.dias()).orElse(null), lz.map(d -> d.lambdaRePorDia()).orElse(null),
                 lz.map(d -> d.regime()).orElse(null), lz.map(d -> d.diasEntupidaMedia()).orElse(null),
-                limpezaProps.getFEntupida(), limpezaProps.getProbOn());
+                limpezaProps.getFEntupida(), limpezaProps.getProbOn(), fis.getAreaRegra(), fis.getRefluxoRegra(),
+                fis.getCanalModo(), streetMdtM);
     }
 
     RainAlertRules.Params params() {
