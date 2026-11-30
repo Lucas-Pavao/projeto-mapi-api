@@ -24,6 +24,8 @@ public class TestSourceAdapter implements SourceAdapter {
     private static long clockTick = 0;
 
     private volatile List<List<RawRecord>> batches = new ArrayList<>();
+    /** Erro grave lançado depois dos lotes (simula a falta de memória do run de 30/11). */
+    private volatile Error failAfterBatches;
 
     /** Uma leitura de um registro de origem. */
     public record Reading(String variable, String resolution, Double value, String unit) {}
@@ -53,6 +55,11 @@ public class TestSourceAdapter implements SourceAdapter {
 
     public void reset() {
         batches = new ArrayList<>();
+        failAfterBatches = null;
+    }
+
+    public void setFailAfterBatches(Error e) {
+        this.failAfterBatches = e;
     }
 
     @Override
@@ -73,6 +80,7 @@ public class TestSourceAdapter implements SourceAdapter {
     @Override
     public void fetch(Instant from, Instant to, Consumer<FetchedBatch> sink) {
         for (List<RawRecord> b : batches) sink.accept(new FetchedBatch(b, List.of(), MAPPER.createObjectNode()));
+        if (failAfterBatches != null) throw failAfterBatches;
     }
 
     @Override

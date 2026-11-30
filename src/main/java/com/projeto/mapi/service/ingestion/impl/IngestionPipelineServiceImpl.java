@@ -189,6 +189,7 @@ public class IngestionPipelineServiceImpl implements IngestionPipelineService {
         SourceAdapter adapter = adapters.get(req.source());
         RunState st = new RunState(mapper.createArrayNode());
         boolean fetchFailed = false;
+        Error fatal = null;
         try {
             if (req.mode() == IngestionMode.REFETCH) {
                 adapter.fetch(req.from(), req.to(), batch -> {
@@ -213,6 +214,12 @@ public class IngestionPipelineServiceImpl implements IngestionPipelineService {
             fetchFailed = true;
             st.errors.append("erro: ").append(e);
             log.error("Run {} falhou", runId, e);
+        } catch (Error e) {
+            // ex.: OutOfMemoryError. Sem isto o run ficava em RUNNING para sempre (PED 2012–2021, 30/11/2026).
+            fatal = e;
+            fetchFailed = true;
+            st.errors.append("erro grave: ").append(e);
+            log.error("Run {} falhou com erro grave", runId, e);
         }
         String status;
         if (st.batchesFailed == 0 && !fetchFailed) status = "OK";
@@ -226,6 +233,7 @@ public class IngestionPipelineServiceImpl implements IngestionPipelineService {
         params.set("requests", st.requests);
         runs.finish(runId, status, clock.instant().truncatedTo(ChronoUnit.MICROS), st.counters,
                 st.errors.length() == 0 ? null : st.errors.toString(), params);
+        if (fatal != null) throw fatal;
         return runs.findById(runId).orElseThrow();
     }
 
@@ -269,7 +277,16 @@ public class IngestionPipelineServiceImpl implements IngestionPipelineService {
     }
 
     private void revalidate(UUID runId, SourceAdapter adapter, IngestionRequest req, RunState st) {
-        List<RawVersion> selected = selectBySourceInstant(adapter.source(), req.from(), req.to());
+        boolean vazio = true;
+        for (Instant[] f : slices(req.from(), req.to())) {
+            List<RawVersion> selected = selectBySourceInstant(adapter.source(), req.from(), req.to(), f[0], f[1]);
+            vazio &= selected.isEmpty();
+            revalidateChunks(runId, adapter, selected, st);
+        }
+        if (vazio) st.batchesOk++;
+    }
+
+    private void revalidateChunks(UUID runId, SourceAdapter adapter, List<RawVersion> selected, RunState st) {
         int size = props.getBatchSize();
         for (int i = 0; i < selected.size(); i += size) {
             List<RawVersion> chunk = selected.subList(i, Math.min(selected.size(), i + size));
@@ -288,19 +305,50 @@ public class IngestionPipelineServiceImpl implements IngestionPipelineService {
                 st.errors.append("lote falhou: ").append(e).append("; ");
             }
         }
-        if (selected.isEmpty()) st.batchesOk++;
     }
 
-    /** Registros de origem cujo instante cai em [from,to) pelo fuso declarado no bruto OU pelo fuso atual. */
-    private List<RawVersion> selectBySourceInstant(String source, Instant from, Instant to) {
-        String lo = from.minus(props.getRevalidateMarginDays(), ChronoUnit.DAYS).atZone(ZoneOffset.UTC).toLocalDate().toString();
-        String hi = to.plus(props.getRevalidateMarginDays(), ChronoUnit.DAYS).atZone(ZoneOffset.UTC).toLocalDate().toString();
-        SourceTzRule current = registry.findTz(source).orElse(new SourceTzRule("UNVERIFIED", "UNVERIFIED"));
-        return raws.latestInTextWindow(source, lo, hi).stream().filter(v -> {
-            Instant a = instantOrNull(v.record().sourceTsNorm(), v.record().sourceTz());
-            Instant b = instantOrNull(v.record().sourceTsNorm(), current.tz());
-            if (a == null && b == null) a = instantOrNull(v.record().sourceTsNorm(), "UTC");
-            return inWindow(a, from, to) || inWindow(b, from, to);
+    /** [from,to) em fatias de {@code revalidate-slice-days} dias. */
+    private List<Instant[]> slices(Instant from, Instant to) {
+        List<Instant[]> out = new ArrayList<>();
+        long dias = Math.max(1, props.getRevalidateSliceDays());
+        for (Instant s = from; s.isBefore(to); ) {
+            Instant e = s.plus(dias, ChronoUnit.DAYS);
+            if (e.isAfter(to)) e = to;
+            out.add(new Instant[] {s, e});
+            s = e;
+        }
+        return out;
+    }
+
+    private String textLo(Instant s) {
+        return s.minus(props.getRevalidateMarginDays(), ChronoUnit.DAYS).atZone(ZoneOffset.UTC).toLocalDate().toString();
+    }
+
+    private String textHi(Instant e) {
+        return e.plus(props.getRevalidateMarginDays(), ChronoUnit.DAYS).atZone(ZoneOffset.UTC).toLocalDate().toString();
+    }
+
+    /**
+     * Instante do registro em [from,to) pelo fuso declarado no bruto OU pelo fuso atual (o menor dos dois que cair na
+     * janela); null se nenhum cair. Cada registro pertence a uma só fatia.
+     */
+    private static Instant instantInWindow(String norm, String declaredTz, String currentTz, Instant from, Instant to) {
+        Instant a = instantOrNull(norm, declaredTz);
+        Instant b = instantOrNull(norm, currentTz);
+        if (a == null && b == null) a = instantOrNull(norm, "UTC");
+        Instant best = null;
+        for (Instant i : new Instant[] {a, b}) {
+            if (inWindow(i, from, to) && (best == null || i.isBefore(best))) best = i;
+        }
+        return best;
+    }
+
+    /** Registros de origem cujo instante (ver {@link #instantInWindow}) cai na fatia [s,e) de [from,to). */
+    private List<RawVersion> selectBySourceInstant(String source, Instant from, Instant to, Instant s, Instant e) {
+        String current = registry.findTz(source).orElse(new SourceTzRule("UNVERIFIED", "UNVERIFIED")).tz();
+        return raws.latestInTextWindow(source, textLo(s), textHi(e)).stream().filter(v -> {
+            Instant i = instantInWindow(v.record().sourceTsNorm(), v.record().sourceTz(), current, from, to);
+            return inWindow(i, s, e);
         }).toList();
     }
 
@@ -318,10 +366,16 @@ public class IngestionPipelineServiceImpl implements IngestionPipelineService {
 
     private void countAbsent(SourceAdapter adapter, IngestionRequest req, RunState st) {
         if (st.batchesFailed > 0) return;
-        Set<OriginKey> existing = selectBySourceInstant(adapter.source(), req.from(), req.to()).stream()
-                .map(v -> v.record().key()).collect(Collectors.toSet());
-        existing.removeAll(st.fetchedKeys);
-        st.counters.setAbsentInRefetch(existing.size());
+        String source = adapter.source();
+        String current = registry.findTz(source).orElse(new SourceTzRule("UNVERIFIED", "UNVERIFIED")).tz();
+        long absent = 0;
+        for (Instant[] f : slices(req.from(), req.to())) {
+            absent += raws.latestKeysInTextWindow(source, textLo(f[0]), textHi(f[1])).stream()
+                    .filter(k -> inWindow(instantInWindow(k.key().sourceTsNorm(), k.sourceTz(), current, req.from(), req.to()), f[0], f[1]))
+                    .filter(k -> !st.fetchedKeys.contains(k.key()))
+                    .count();
+        }
+        st.counters.setAbsentInRefetch(Math.toIntExact(absent));
     }
 
     // ------------------------------------------------------------------------------------------

@@ -29,6 +29,9 @@ public class RawObservationRepository {
     /** Linha nova a gravar. */
     public record RawInsert(UUID id, RawRecord record, String contentHash) {}
 
+    /** Chave de origem e fuso da versão mais recente, sem o payload (contagem de ausentes numa janela longa). */
+    public record RawKey(OriginKey key, String sourceTz) {}
+
     private final JdbcTemplate jdbc;
     private final ObjectMapper mapper;
 
@@ -66,6 +69,17 @@ public class RawObservationRepository {
                 WHERE source = ? AND source_ts_norm >= ? AND source_ts_norm < ?
                 ORDER BY station_id, source_ts_norm, ingested_at DESC, seq DESC
                 """, (rs, i) -> map(source, rs), source, loInclusive, hiExclusive);
+    }
+
+    /** Como {@link #latestInTextWindow}, só com a chave e o fuso (sem o payload). */
+    public List<RawKey> latestKeysInTextWindow(String source, String loInclusive, String hiExclusive) {
+        return jdbc.query("""
+                SELECT DISTINCT ON (station_id, source_ts_norm) station_id, source_ts_norm, source_tz
+                FROM raw_observation
+                WHERE source = ? AND source_ts_norm >= ? AND source_ts_norm < ?
+                ORDER BY station_id, source_ts_norm, ingested_at DESC, seq DESC
+                """, (rs, i) -> new RawKey(new OriginKey(rs.getString("station_id"), rs.getString("source_ts_norm")),
+                rs.getString("source_tz")), source, loInclusive, hiExclusive);
     }
 
     /**
