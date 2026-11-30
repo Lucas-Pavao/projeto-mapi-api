@@ -166,4 +166,22 @@ class PointRain10MinComposerTest {
         Slot s = PointRain10MinComposer.compose(b, Map.of(), T0, t(10), PointRain10MinComposer.LiveFilter.NONE).slots().get(0);
         assertThat(s).isEqualTo(um(b, Map.of(), PointRain10MinComposer.Metodo.MAXIMO));
     }
+
+    @Test
+    void iburaEm06de02de2023DaATotalDaMaisProxima() {
+        // totais do dia das 4 estações a até 5 km de Ibura (consulta de 30/11, ADR 0037), espalhados por igual em 144 passos
+        double[][] est = {{0.70, 98.4}, {2.05, 0.0}, {3.44, 115.5}, {4.53, 80.1}};
+        String[] ids = {"261160621A", "261160609A", "261160615A", "261160617A"};
+        List<Block> b = new ArrayList<>();
+        for (int k = 0; k < 144; k++)
+            for (int j = 0; j < 4; j++) b.add(ped(ids[j], est[j][0], (k + 1) * 10, k * 10, est[j][1] / 144));
+        // num passo, a estação de 3,44 km chove mais; o máximo a cada passo dá o total dela
+        b.set(4 * 10 + 1, ped(ids[1], 2.05, 110, 100, 9.0));
+        double mp = PointRain10MinComposer.compose(b, Map.of(), T0, t(1440), PointRain10MinComposer.LiveFilter.NONE,
+                PointRain10MinComposer.Metodo.MAIS_PROXIMA).slots().stream().mapToDouble(Slot::mm).sum();
+        double mx = PointRain10MinComposer.compose(b, Map.of(), T0, t(1440), PointRain10MinComposer.LiveFilter.NONE,
+                PointRain10MinComposer.Metodo.MAXIMO).slots().stream().mapToDouble(Slot::mm).sum();
+        assertThat(mp).isCloseTo(98.4, org.assertj.core.data.Offset.offset(0.01));
+        assertThat(mx).isGreaterThan(115.5);
+    }
 }

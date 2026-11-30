@@ -332,9 +332,10 @@ mapi:
       cancel-dry-minutes: 30
       dry-mm: 0.2
       event-gap-minutes: 60
-      # Chuva do ponto no passo de 10 min (Fase 15, ADR 0037): MAXIMO (ADR 0022) até o Lucas decidir; MAIS_PROXIMA e IDW
-      # servem para comparar (GET /api/alerta/serie-10min.csv?metodo=...).
-      metodo-chuva-ponto: ${CHUVA_PONTO_METODO:MAXIMO}
+      # Chuva do ponto no passo de 10 min (ADR 0037, aprovado pelo Lucas em 30/11): a estação válida mais próxima a até 5 km.
+      # MAXIMO (ADR 0022) e IDW ficam como sensibilidade (GET /api/alerta/serie-10min.csv?metodo=...). Cada ciclo grava o
+      # método em alert_point_cycle.rain_method (V50), para o modo sombra separar antes e depois da troca.
+      metodo-chuva-ponto: ${CHUVA_PONTO_METODO:MAIS_PROXIMA}
     # Fase 13 (docs/PRE-REGISTRO-FISICA-CANAIS.md; critério em projeto-mapi-ai/reports/fase13/RELATORIO.md). O Derby sai
     # da revisão: o canal ao lado do ponto passou no critério (3,4 dias de ALERTA/ano contra 17,1 de chuva forte).
     flood:

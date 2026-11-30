@@ -130,6 +130,8 @@ class AlertaUnicoIntegrationTest extends AbstractTimescaleIntegrationTest {
         verify(bucketClient, never()).evaluate(anyList(), any(), anyDouble(), anyDouble(), any(), any(), any());
         assertThat(jdbc.queryForList("SELECT DISTINCT point_flood FROM alert_point_state", String.class)).containsOnly("DESLIGADO");
         assertThat(jdbc.queryForList("SELECT DISTINCT point_flood FROM alert_point_cycle", String.class)).containsOnly("DESLIGADO");
+        // quebra de série da chuva do ponto (ADR 0037): cada ciclo grava o método usado
+        assertThat(jdbc.queryForList("SELECT DISTINCT rain_method FROM alert_point_cycle", String.class)).containsOnly("MAXIMO");
         // a latência passa a medir o alerta mostrado: instante da IA = resposta do /v1/flood/forecast
         assertThat(jdbc.queryForObject("SELECT count(*) FROM alert_point_cycle WHERE ai_responded_at IS NOT NULL AND sse_sent_at IS NOT NULL",
                 Integer.class)).isEqualTo(2);

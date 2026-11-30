@@ -6,6 +6,15 @@ estão na régua da maré da DHN: `NR = MDT + 0,821 m` (ADR 0009, emenda 1, RN 2
 
 ## Termos
 
+### Chuva do ponto
+
+- **Definição** (ADR 0037, aprovado em 30/11/2026): a cada passo de 10 min, a chuva da **estação válida mais próxima** a até
+  5 km que cobre o passo. Valem as checagens de mês reprovado, pico isolado e quarentena.
+- Passo sem estação válida fica sem dado, nunca zero.
+- O maior valor entre as estações (ADR 0022) e o IDW ficam só como sensibilidade.
+- **Ibura:** estação 261160621A, a 0,70 km.
+
+
 ### Chuva forte
 
 - **Fórmula:** soma móvel de 60 min (6 passos de 10 min) ≥ **25,15 mm** na série de chuva do ponto.
@@ -13,8 +22,8 @@ estão na régua da maré da DHN: `NR = MDT + 0,821 m` (ADR 0009, emenda 1, RN 2
 - **Dia com chuva forte:** dia de Recife com pelo menos um passo assim. O dia é o do fim do passo, então o passo que termina
   à meia-noite conta no dia novo (`criterio_fase13.dias_forte_por_ano`).
 - **Por ano:** dias com chuva forte ÷ (passos com valor ÷ 144 ÷ 365,25).
-- **Ibura:** 12,7 dias por ano na série atual, o máximo entre estações (set/2021 a out/2026). A série nova da Fase 15 refaz
-  esse número.
+- **Ibura:** **4,45 dias por ano** com a chuva do ponto (estação mais próxima, set/2021 a out/2026). Com o máximo entre
+  estações eram 12,73.
 
 ### Saída afogada
 
