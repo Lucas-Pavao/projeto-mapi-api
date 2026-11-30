@@ -505,3 +505,25 @@ Um branch e um PR por fase, nos três repositórios; modo sombra ligado a onda i
 **Operação em 29/11 (pedido do Lucas: "sobe a pilha e retoma as cargas deixe td pronto"):** o computador desligou em 28/11 por volta de 16h31 UTC e voltou em 29/11. Pilha subida às 19h47 UTC, sem rebuild (`docker compose up -d --no-build`). **Buraco do modo sombra:** último ciclo em 28/11 16h30:37 UTC, primeiro em 29/11 19h48:47 UTC (`flood_forecast_point.evaluated_at`). Soma-se ao de 24/11 a 28/11 12h, e o relatório semanal e a validação precisam marcar os dois. Logo depois da subida, a IA recusou a previsão de chuva (422, série curta desde a lacuna: `p_10`…`p_trend`). A senha da conta de teste ficava no scratchpad, que o reboot apagou: foi trocada direto no banco (hash bcrypt, id 39) e de novo está só no scratchpad. Runs órfãos: `db346f21` e `ff8ed898` fechados como FAILED. Outros 6 runs da carga horária da PED, de 17 a 23/11, seguem RUNNING: morreram em reinícios, e o código não fecha run órfão na subida (registrado, sem mudar). **Satélite (Fase 6):** até a interrupção, 213.806 varreduras de 31/08/2021 23h a 06/10/2025 23h50 UTC (arquivo íntegro pelo `gzip -t`). Retomado às 19h49 UTC com `python -m mapi_ai.satelite.rrqpe 2025-10-06 2026-10-31T23:59:59` (pula o que já está no arquivo; ~65 s por semana de dados). Branches da Fase 11 (api) e da Fase 12 (3 repositórios) enviados; PRs api #81 (rascunho) e #82, ia #24, front #31, com descrição. Os PRs api #79 e #80 estão sem descrição (os #71–#78 têm), e o `gh` 2.86 saiu com código 1 e sem saída nessas leituras; contornado pela API REST.
 
 **Operação em 29/11, noite:** implante da Fase 13 às 21h46 UTC pelo `scripts/implantar.sh`. O primeiro implante das 21h45, feito com `docker compose build`, saiu sem o commit na imagem e foi refeito. O reinício interrompeu de novo a carga da PED de 2012–2021 (run `8b8c5228`, com 27 das 47 estações; fechado como FAILED com o motivo). O script `snapshots/pos-carga-ped.sh` relança o mesmo pedido sozinho, até 3 vezes, e depois faz o rebuild da chuva do ponto com a conferência por hash. Primeiro ciclo com `flood_reg_v3` às 21h48 UTC: Derby SEM_ALERTA, calculado pela primeira vez. A previsão de chuva ao vivo voltou depois das 6 h de série desde a subida (o 422 do início era a série curta). Na IA, o branch `onda16/fase6b-rain-v2` fica numa worktree em `../projeto-mapi-ai-f6b`.
+
+### Apresentação de 08/12, bloco A — climatologia da APAC (30/11/2026, noite)
+
+- **Decisões do Lucas:** o prompt de 08/12 tem prioridade; só o Rainbow Weather (sem Google); chave ainda não pedida; o bloco D
+  só roda se A a C estiverem prontos até 05/12.
+- **A1:** `http://dados.apac.pe.gov.br:41120/climatologia/` é um gerador de mapas que devolve só PNG, por microrregião (19),
+  sem postos, sem período das normais e sem termo de uso na página (`docs/extratos/apac-climatologia.md`).
+- **Normal transcrita à mão** das 12 tabelas mensais, com o SHA-256 de cada PNG.
+  - Microrregião Recife: 1.831,6 mm/ano.
+  - Suape: 1.990,6 mm/ano.
+- **Desvio do pedido:** a normal é da microrregião, não de um posto, porque a fonte não tem postos.
+- **A2:**
+  - V53: `apac_climatology_monthly` e `flood_point_climatology_region`.
+  - Endpoint: `GET /api/pontos/{slug}/chuva-do-mes`. Dia local sem nenhuma hora com valor vira total nulo.
+  - Front: linha "APAC" no bloco Hoje do card, para todos os perfis. Não entra em alerta.
+- **Testes:** API 619; vitest 644 (o `useAuth` é instável na suíte cheia e passa isolado).
+- **Radar R1** (ia #31) parado numa decisão, adiado para depois de 08/12.
+- **Prompt de 08/12 trocado (30/11, noite):** sem API paga; o Rainbow sai e o radar da APAC entra.
+  - B1: legenda com 15 classes; o CAPPI gravado é só de Chã Grande (eco até 252,8 km).
+  - B2: **PARE**. Nos mesmos 10 min, o acerto é 0,31 e a razão de volume 0,06; a mediana do radar é 0 em toda faixa do
+    pluviômetro, mesmo 4 linhas ao sul (ia #32, `reports/radar/CONFERENCIA.md`).
+  - B3 a B5 e o bloco C não rodaram.
