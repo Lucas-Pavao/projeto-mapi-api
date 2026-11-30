@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # MAPi — terreno PE3D: reproduz inventário, mosaico, recortes COG, atributos por ponto e comparação.
 # Uso: tools/terreno/run.sh [etapa ...]   (sem argumentos roda todas)
-# Etapas: altitude inventario vrt cobertura recortes atributos comparar estimativas validar testes cog3857 tiles grade_altitude area_regras (whitebox roda sozinho dentro de atributos e validar)
+# Etapas: altitude inventario vrt cobertura recortes atributos comparar estimativas validar testes cog3857 tiles grade_altitude area_regras canais captacao generico (whitebox roda sozinho dentro de atributos e validar)
 # Requer: docker, curl. Nunca descompacta os zips (lê por /vsizip). Saídas em ../terreno (fora do git).
 set -euo pipefail
 AQUI="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -105,6 +105,17 @@ etapa_captacao() {
   docker run --rm -u "$(id -u):$(id -g)" -e GDAL_IMAGE="$IMG_TAG@$IMG_DIGEST" -e MOTOR="${MOTOR:-whitebox}" -v "$DADOS":/dados:ro \
     ${MONTA2[@]+"${MONTA2[@]}"} -v "$OUT":/terreno -v "$AQUI":/tools/terreno:ro -v "$E":/esig:ro -v "$CAPD":/cap:ro "$IMG" \
     python3 -I /tools/terreno/captacao.py
+}
+
+# generico (onda 16, Fase 14; docs/PRE-REGISTRO-BALDE-GENERICO.md): drenagem a jusante pelo MDT (D8 até A_rede), cota da
+# rua e conferência contra os eixos do ESIG. COORDENADAS=<csv slug,nome,latitude,longitude> troca a lista de pontos (o CSV
+# precisa estar em tools/terreno). Saída: $OUT/generico/generico.json.
+etapa_generico() {
+  etapa_whitebox
+  local E="${ESIG_CIDADE:-$AQUI/../../docs/extratos/esig-drenagem/cidade}"; [ -d "$E" ] || E="$(mktemp -d)"
+  docker run --rm -u "$(id -u):$(id -g)" -e GDAL_IMAGE="$IMG_TAG@$IMG_DIGEST" ${COORDENADAS:+-e COORDENADAS="$COORDENADAS"} \
+    -v "$DADOS":/dados:ro ${MONTA2[@]+"${MONTA2[@]}"} -v "$OUT":/terreno -v "$AQUI":/tools/terreno:ro -v "$E":/esig:ro "$IMG" \
+    python3 -I /tools/terreno/generico.py
 }
 
 # onda16_fase3 (onda 16, Fase 3; diagnóstico): ponto baixo de Mascarenhas e posição nova de Jaboatão pelo lugar das fontes.
