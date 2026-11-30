@@ -1,6 +1,6 @@
 # Pré-registro — validação do alerta na quadra chuvosa de 2027 (onda 16, Fase 9)
 
-- Data: 2026-11-23, revisto em 2026-11-28 · Status: **proposta**. Os números marcados com [fechar] são fechados pelo Lucas com o orientador antes do
+- Data: 2026-11-23, revisto em 2026-11-28 e em 2026-11-30 (item 6 da seção 5) · Status: **proposta**. Os números marcados com [fechar] são fechados pelo Lucas com o orientador antes do
   congelamento. Nada aqui foi escolhido olhando rótulo de 2027 (ainda não existe) nem o armazenamento lacrado.
 - O que é validado: o alerta único (`flood_reg_v2`, ADR 0030; capacidade em faixa e pico previsto, Fase 4), como está no ar em
   modo sombra, e as comparações da seção 5.
@@ -49,6 +49,9 @@ total. **Todo intervalo de proporção pelo método exato de Clopper–Pearson**
 4. Índices da Fase 5 (logística e EBM, ADR 0031), no mesmo limiar de marcação da regra de 25 mm.
 5. Variantes do alerta único, só para entender (não decidem o sucesso): sem refluxo; ATENÇÃO com uma só ponta pessimista
    (q95 com Q_max e q50 com Q_min), como proposto no relatório da Fase 4.4.
+6. **Candidatas só de chuva** (R60, chuva medida ≥ 25,15 mm em 60 min no ponto pela estação mais próxima; R-prev, o
+   `rain_alert`) e a regra de decisão entre a R60 e o alerta único: `docs/PRE-REGISTRO-REGRA-SO-CHUVA-2027.md` (proposta de
+   30/11, ADR 0038).
 
 ## 6. Critério de sucesso (escrito antes)
 

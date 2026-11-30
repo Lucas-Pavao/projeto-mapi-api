@@ -70,6 +70,9 @@
     em 10 min).
   - O portão compara com chuva forte de 60 min.
 - **Pela seção 5 do pedido, a fase para aqui e volta ao Lucas.** Ficha, modo genérico e calibração não começaram.
+- **Decisão do Lucas (30/11, "opção 1"):** a regra só de chuva vira candidata a alerta principal na validação de 2027
+  (`docs/PRE-REGISTRO-REGRA-SO-CHUVA-2027.md`, ADR 0038), e o balde fica como explicação. A Fase 15 termina sem ficha nem
+  modo genérico.
 
 ## 5. Restrições
 
