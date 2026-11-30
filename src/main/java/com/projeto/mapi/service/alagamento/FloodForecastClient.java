@@ -22,9 +22,18 @@ public interface FloodForecastClient {
      */
     record Factors(String refluxoMode, List<Double> tideNrM, Double sillMdtM, Double diameterM, Double deltaM, double mdtBiasM,
                    Double mdtBiasScenarioM, String limpezaMode, Double daysSinceCleaning, Double lambdaRePerDay,
-                   String clogRegime, Double meanCloggedDays, double fClogged, double probOn) {
+                   String clogRegime, Double meanCloggedDays, double fClogged, double probOn,
+                   String areaRegra, String refluxoRegra, String canalModo, Double streetMdtM) {
         public static final Factors NONE = new Factors("OFF", null, null, null, null, 0.0, null, "OFF", null, null, null,
                 null, 0.0, 0.5);
+
+        /** Sem os modos da Fase 13 (docs/PRE-REGISTRO-FISICA-CANAIS.md): tudo como antes. */
+        public Factors(String refluxoMode, List<Double> tideNrM, Double sillMdtM, Double diameterM, Double deltaM, double mdtBiasM,
+                       Double mdtBiasScenarioM, String limpezaMode, Double daysSinceCleaning, Double lambdaRePerDay,
+                       String clogRegime, Double meanCloggedDays, double fClogged, double probOn) {
+            this(refluxoMode, tideNrM, sillMdtM, diameterM, deltaM, mdtBiasM, mdtBiasScenarioM, limpezaMode, daysSinceCleaning,
+                    lambdaRePerDay, clogRegime, meanCloggedDays, fClogged, probOn, "VIA_CITADA", "LINEAR", "OFF", null);
+        }
     }
 
     /**

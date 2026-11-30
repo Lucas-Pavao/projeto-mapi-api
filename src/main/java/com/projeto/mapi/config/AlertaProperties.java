@@ -26,6 +26,8 @@ public class AlertaProperties {
     private Capacity capacity = new Capacity();
     private Flood flood = new Flood();
     private Refluxo refluxo = new Refluxo();
+    /** Física da Fase 13 por ponto (docs/PRE-REGISTRO-FISICA-CANAIS.md): tudo desligado até o critério de adoção. */
+    private Fisica fisica = new Fisica();
     /**
      * Lâmina do ADR 0026 ({@code POST /v1/bucket/point10}). Desligada pelo ADR 0030 (alerta único): o ciclo grava
      * {@code point_flood = DESLIGADO} e só mede latência. Ligar volta ao comportamento anterior (reversível).
@@ -131,6 +133,23 @@ public class AlertaProperties {
             m.put("AGAMENON_DERBY", Saida.of(-1.03, 0.4));           // CG 9878
             m.put("MASCARENHAS_IMBIRIBEIRA", Saida.of(0.638, 0.6));  // CG 88084
             return m;
+        }
+    }
+
+    @Data
+    public static class Fisica {
+        private java.util.Map<String, Ponto> pontos = new java.util.LinkedHashMap<>();
+
+        @Data
+        public static class Ponto {
+            /** VIA_CITADA (Fase 3) ou QUALQUER_VIA_CAPTACAO (regra A). */
+            private String areaRegra = "VIA_CITADA";
+            /** LINEAR (ADR 0009 emenda 3) ou CARGA (regra B). */
+            private String refluxoRegra = "LINEAR";
+            /** Canal ao lado do ponto (regra D): OFF, INFO ou NIVEL. */
+            private String canalModo = "OFF";
+            /** Modo da limpeza (regra C) no ponto; nulo = o geral (mapi.limpeza.modo-no-alerta). */
+            private String limpezaModo;
         }
     }
 

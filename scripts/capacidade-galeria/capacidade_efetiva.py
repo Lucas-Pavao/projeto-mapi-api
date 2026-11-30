@@ -57,6 +57,11 @@ def manning_secao(d: float, s: float, n: float, sedimento: float = 0.0) -> float
     return 1 / n * area * (area / perim) ** (2 / 3) * math.sqrt(s)
 
 
+def fator_assoreado(d_m: float = 0.6) -> float:
+    """Fração da vazão que sobra num tubo de diâmetro d com 20 cm de sedimento (pela geometria; Silva et al., 2020)."""
+    return manning_secao(d_m, 1.0, 1.0, SEDIMENTO_M) / manning_secao(d_m, 1.0, 1.0)
+
+
 def entrada(n_bl: int) -> tuple[float, float]:
     unit = lambda L, f: 1.60 * L * D_BL ** 1.5 * f
     return n_bl * unit(L_MIN, F_MIN), n_bl * unit(L_MAX, F_MAX)
@@ -87,6 +92,9 @@ def faixa(r: dict, area: float) -> dict:
     else:
         lo, hi = (C * idf(tr, TE_MIN) * area / 3.6e6 for tr in TRS)
         base = "sem cadastro: capacidade de projeto, IDF TR 2 a 10 anos em Te = 10 min"
+        # regra C (Fase 13): sem cadastro e sem dado de limpeza, a ponta mínima com o assoreamento de 20 cm num tubo de
+        # 0,6 m, como já é onde há cano no cadastro; a IA só usa com a limpeza em NIVEL e sem dado (pré-registro, emenda 2)
+        out["q_min_assoreado_m3s"] = round(lo * fator_assoreado(0.6), 4)
     out.update({"base": base, "q_min_m3s": round(lo, 4), "q_max_m3s": round(hi, 4), "area_m2": area,
                 "i_eq_min_mm_h": round(lo / (C * area) * 3.6e6, 1), "i_eq_max_mm_h": round(hi / (C * area) * 3.6e6, 1),
                 "i_projeto_tr5_mm_h": round(idf(5.0, TE_MIN), 1), "motivos_sem_dado_esig": r.get("motivo_sem_dado")})

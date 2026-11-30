@@ -87,6 +87,12 @@ public class IngestionProperties {
     /** Folga (dias) ao redor de [t0,t1) na pré-seleção textual do REVALIDATE; o filtro exato é por instante. */
     private int revalidateMarginDays = 3;
 
+    /**
+     * Fatia (dias) da leitura do bruto no REVALIDATE e na contagem de ausentes do REFETCH. Sem fatia, a carga da PED
+     * 2012–2021 leu a janela inteira e estourou a memória (30/11/2026).
+     */
+    private int revalidateSliceDays = 31;
+
     /** Base da API de previsão do Open-Meteo (usada só pela verificação de fuso, para as últimas horas, com {@code past_days}). */
     private String openMeteoForecastUrl = "https://api.open-meteo.com/v1";
 

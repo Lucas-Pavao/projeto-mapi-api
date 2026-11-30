@@ -60,3 +60,9 @@ Ver "Decisão", item 2: decidido por critério escrito antes.
 - Cadastro novo da galeria (ficha de campo, resposta a pedido) com diâmetro, declividade ou bocas de lobo no alcance.
 - Aval do orientador para usar um κ calibrado.
 - A validação de 2027 mostrar que a ATENÇÃO de Mascarenhas não serve (falsos demais), com a variante de uma só ponta melhor.
+
+## Emenda 1 (2026-11-29, Fase 13; ADR 0035)
+
+Ponto sem cadastro e sem dado da 156 (CIn, Jaboatão): com a limpeza em NIVEL, a ponta mínima da faixa (a da ATENÇÃO) passa a
+ter o assoreamento de 20 cm, como já tem onde há cano no cadastro (`q_min_assoreado_m3s`: CIn 1,240 m³/s, Jaboatão
+0,047 m³/s). O ALERTA (ponta máxima) não muda.

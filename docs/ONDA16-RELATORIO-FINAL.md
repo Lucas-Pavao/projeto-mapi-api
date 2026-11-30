@@ -38,7 +38,7 @@
 | Pesquisa 22/11 | Índice caixa branca (logística e EBM) | 5 | **feito, só comparação** (aval do orientador pendente) | ADR 0031 |
 | Pesquisa 22/11 | Pré-registro da validação de 2027 | 9 | **proposta** | idem |
 | Pesquisa 22/11 | Telas: semáforo, "faltam X mm", leque, linha do tempo | 8 | **feito** | `docs/ONDA16-FASE8-TELAS.md` |
-| Pesquisa 22/11 | GOES-19 RRQPE e radar (ImageServers do ESIG) | 6 | **[completar com o rain_v2]**; radar parado (sem legenda em dBZ); RRQPE aposentado pela NOAA em 02/11/2026, sem coletor ao vivo | ADR 0033 |
+| Pesquisa 22/11 | GOES-19 RRQPE e radar (ImageServers do ESIG) | 6 | **feito, só comparação**: critério A passa em 1 h (pinball 1,3% menor); B não passa (0, 0 e 2 de 28 eventos avisados antes de chover; mínimo 3) (`projeto-mapi-ai/reports/v4/rain_v2/RELATORIO.md`); radar parado (sem legenda em dBZ); RRQPE aposentado pela NOAA em 02/11/2026, sem coletor ao vivo | ADR 0033 |
 | Pesquisa 22/11 | pySTEPS (opcional) | 6.3 | **fora** (depende do radar em dBZ) | ADR 0033 |
 | Pesquisa 22/11 | Capacidade por campo e calibração inversa | 4 | **feito sem κ adotado** (sem discriminação em Ibura e CIn) | `docs/PRE-REGISTRO-CALIBRACAO-INVERSA.md` |
 | Pesquisa 22/11 | Maré harmônica local | 7.5 | **esperando o CHM** (pedido 01 não enviado); tábua coberta até 31/12/2027 | Fase 7 |
@@ -60,7 +60,7 @@
    19% a 41% (CQR, Fase 9.3).
 3. **A capacidade não pesa sozinha:** ao vivo, em volta do limiar, área, C e capacidade mexem quase igual na lâmina.
 4. **O índice caixa branca não bate a regra de 25 mm em 6 h** (AUC 0,964 e 0,917 contra 0,968; mesmo número de falsos).
-5. **Satélite:** [completar com o rain_v2].
+5. **Satélite:** a chuva vista pelo GOES sobre o mar melhora pouco a quantidade prevista em 1 h (pinball 0,1504 contra 0,1524; IC da diferença 0,0011 a 0,0031) e não antecipa o aviso de chuva FORTE (critério B não passa). O produto foi aposentado pela NOAA em 02/11/2026: não vai para o ar; o ganho de 1 h só volta com o produto novo pelo PDA (`projeto-mapi-ai/reports/v4/rain_v2/RELATORIO.md`).
 
 ## Operação
 

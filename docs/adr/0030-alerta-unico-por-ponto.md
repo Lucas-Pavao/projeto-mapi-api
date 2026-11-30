@@ -157,3 +157,12 @@ no modelo, a galeria viveria cheia de água do mar; o número descreve o modelo,
 próprio modo (`mapi.alerta.refluxo.pontos.<slug>.modo`); Ibura fica em `INFO` (a tela mostra a maré, o nível não muda).
 Mascarenhas (soleira 1,459 m NR) segue em `NIVEL`. Reabre quando o cadastro da EMLURB (pedido 06) disser se há comporta ou
 bomba na saída de Ibura.
+
+## Emenda 2 (2026-11-29, Fase 13; ADR 0035)
+
+- Modos novos por ponto em `mapi.alerta.fisica.pontos`: `area-regra`, `refluxo-regra` (LINEAR ou CARGA), `canal-modo` e
+  `limpeza-modo`, que sobrepõe o geral.
+- Galeria entupida com fonte: f_E = 0,6 (Silva et al., 2020). Com f_E > 0, a mistura só reduz a ponta máxima onde a mínima
+  do cadastro já tem sedimento.
+- Com o canal ao lado do ponto em NIVEL, o "lá fora" da saída é o nível do canal, não a maré do porto.
+- Modos no ar e o critério que os escolheu: ADR 0035.

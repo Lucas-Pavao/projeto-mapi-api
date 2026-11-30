@@ -56,6 +56,8 @@ prorrogáveis por mais 10 (pedidos 05 e 06).
 | 25 | Cadastro no PDA da NOAA para o Enterprise Rainfall Rate (`ABI-L2-FLDK-RRQPE-AWIPS`), que substituiu o RRQPE público em 02/11/2026 | você (cadastro na NOAA) | não há | Coletor ao vivo do satélite, se o rain_v2 mostrar que ajuda (ADR 0033) | baixa até o resultado do rain_v2 |
 | 26 | Aval do orientador: índice caixa branca com rótulo real (ADR 0031), κ calibrado da capacidade (ADR 0032) e os números [fechar] do pré-registro da validação de 2027 | você e o orientador | não há | Validação de 2027 e congelamento antes de 15/03/2027 | alta |
 | 27 | Desativar a conta de teste `claude-testes` (ADMIN, criada em 2026-11-28 para os testes ao vivo) quando não precisar mais | você | não há | Segurança | média |
+| 28 | Cadastro da drenagem do campus da UFPE (galerias, bocas de lobo, diâmetros, saídas) e registro de limpeza | UFPE (Superintendência de Infraestrutura) | 11 (redigido em 29/11; não enviado) | Capacidade do CIn com fonte (hoje: projeto pela IDF, com a ponta mínima assoreada; Fase 13, regra C). O que é público só descreve a rede de forma geral (`docs/extratos/drenagem-ufpe.md`) | alta |
+| 29 | Bombas e comportas da Av. Recife (Ibura) e do Canal Derby–Tacaruna: localização, capacidade das bombas (m³/s), cota de operação das comportas e regra de operação | EMLURB / Prefeitura | 06 (item 4) | **Parcial em 29/11:** capacidade das bombas achada na literatura (Av. Recife 3 m³/s; Derby–Tacaruna 6 m³/s; `docs/extratos/bombas-comportas.md`) e já usada na regra D (emenda 4). Faltam o local exato da estação da Av. Recife, a cota em que as bombas ligam, a regra de operação das comportas e a comporta de Ibura (hoje presumida) | média |
 
 ## 3. Pedidos redigidos
 

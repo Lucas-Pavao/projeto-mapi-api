@@ -1,0 +1,72 @@
+{
+ "pontos": {
+  "AV_RECIFE_IBURA": {
+   "area_qualquer_via_m2": 10878.936263826394,
+   "exutorio_dist_m": 11.5,
+   "bocas": [],
+   "bocas_excluidas": [
+    3600,
+    3601,
+    3602
+   ],
+   "area_ao_ponto_sem_boca_m2": 10878.936263826394,
+   "motivo": null
+  },
+  "CIN_UFPE": {
+   "area_qualquer_via_m2": 82482.51676157665,
+   "exutorio_dist_m": 19.9,
+   "bocas": [],
+   "bocas_excluidas": [],
+   "area_ao_ponto_sem_boca_m2": 82482.51676157665,
+   "motivo": null
+  },
+  "AGAMENON_DERBY": {
+   "area_qualquer_via_m2": 2720.984058633295,
+   "exutorio_dist_m": 19.6,
+   "bocas": [
+    {
+     "objectid": 9869,
+     "area_m2": 865.9949264154478,
+     "dist_ponto_m": 50.4
+    },
+    {
+     "objectid": 9870,
+     "area_m2": 82.99951373265839,
+     "dist_ponto_m": 29.0
+    },
+    {
+     "objectid": 10011,
+     "area_m2": 57.99966019872514,
+     "dist_ponto_m": 75.2
+    }
+   ],
+   "bocas_excluidas": [],
+   "area_ao_ponto_sem_boca_m2": 1713.9899582864637,
+   "motivo": null
+  },
+  "JABOATAO_CENTRO": {
+   "area_qualquer_via_m2": null,
+   "bocas": [],
+   "bocas_excluidas": [],
+   "motivo": "nenhum pixel de via a 20 m"
+  },
+  "MASCARENHAS_IMBIRIBEIRA": {
+   "area_qualquer_via_m2": 40158.76472276902,
+   "exutorio_dist_m": 19.4,
+   "bocas": [],
+   "bocas_excluidas": [],
+   "area_ao_ponto_sem_boca_m2": 40158.76472276902,
+   "motivo": null
+  }
+ },
+ "params": {
+  "regra": "regra (c) da Fase 3 (20 m, via a <= 6 m) e bocas do ESIG (TIPO = BL) a <= 3 m",
+  "raio_boca_m": 3.0,
+  "motor": "whitebox"
+ },
+ "hashes": {
+  "mosaico_vrt": "100e44ae18b3c714092f9ce31b73cb7bc4772db35b5f681a53bb5a8b26592d47",
+  "capacidade_efetiva": "7dd5786f74e55dae7aaf18eed183c47f594d4e8f25d4bb877cd11582d5e58a8f"
+ },
+ "imagem_gdal": "ghcr.io/osgeo/gdal:ubuntu-small-3.10.0@sha256:383e17c221d48031c5ac4fe7500d95adccb05d719a9685542c1e8d2d84ef50e0"
+}

@@ -32,7 +32,8 @@ public class LimpezaProperties {
     /** Abaixo disso a taxa do ponto não é usada (pré-registro, desvio 4). */
     private int minLimpezas = 10;
     /** Capacidade da galeria entupida, fração da de projeto ([sem fonte]; 0 = fechada). */
-    private double fEntupida = 0.0;
+    /** Galeria entupida = tubo com 20 cm de sedimento: 0,6 da vazão (Silva et al., 2020; Fase 13, regra C, emenda 2). */
+    private double fEntupida = 0.6;
     /**
      * Modo da limpeza no alerta único (ADR 0030): OFF, INFO (padrão: só a contribuição, porque f_E não tem fonte) ou NIVEL.
      */

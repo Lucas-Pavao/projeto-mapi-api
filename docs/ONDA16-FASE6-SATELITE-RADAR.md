@@ -35,6 +35,10 @@ não a conversão. O radar fica parado até a APAC mandar a legenda em dBZ.
 - Histórico de 31/08/2021 a 31/10/2026: ~271 mil arquivos, lidos por faixa de bytes (~196 KB por arquivo em vez de
   ~1,5 MB; ~53 GB e ~5 h no total). Saída idêntica à do arquivo inteiro nas 432 varreduras do piloto (30/04 a 02/05/2026).
 - rain_v2: critérios A (escolha na validação) e B (aviso de FORTE antes de começar a chover) fixados antes de rodar.
+- **Resultado (29/11, uma rodada; `projeto-mapi-ai/reports/v4/rain_v2/RELATORIO.md`, branch `onda16/fase6b-rain-v2`):**
+  histórico completo (269.452 varreduras, 0 falha); A passa em 1 h (`gb_rede_sat` escolhido, pinball 1,3% menor; 3 h e 6 h
+  ficam sem satélite por empate); B não passa (0, 0 e 2 de 28 eventos avisados antes de chover). Não vai para o ar (RRQPE
+  aposentado); pendência: cadastro no PDA e novo treino com o produto novo.
 
 ## 6.3 Radar e pySTEPS
 
