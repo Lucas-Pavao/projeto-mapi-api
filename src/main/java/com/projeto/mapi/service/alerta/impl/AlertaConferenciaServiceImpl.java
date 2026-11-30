@@ -41,6 +41,10 @@ import java.util.Map;
 public class AlertaConferenciaServiceImpl implements AlertaConferenciaService {
 
     static final double FORTE_MM_60 = 25.15;
+    /**
+     * Dia molhado do relatório de latência. Usa a assinatura antiga do compositor (MAXIMO, ADR 0022) de propósito: só escolhe
+     * os dias do relatório, e o Lucas decidiu em 30/11 não trocá-lo junto com o ADR 0037. É escolha, não esquecimento.
+     */
     static final double WET_DAY_MM = 10.0;
 
     private final FloodPointRepository points;

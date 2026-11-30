@@ -43,3 +43,16 @@
 2. **Item 13:** trocar também a série horária do ponto (card, eventos), para a tela não mostrar mais chuva do que o alerta usa.
 3. **Item 4:** confirmar que os modos da Fase 13 ficam como estão até o bloco D refazer as contas.
 4. **Item 11:** manter o dia molhado da latência no `MAXIMO` ou passar para a configuração.
+
+## 4. Decisões do Lucas (30/11/2026)
+
+1. **Itens 6, 7 e 8:** as linhas de base ("6 h ≥ 25 mm", persistência) e os dias de controle de 2027 usam `MAIS_PROXIMA`. A
+   emenda do bloco C declara a redução dos dias de controle em números e o efeito no mínimo de 10 eventos. `MAXIMO` fica só
+   como sensibilidade relatada.
+2. **Item 13:** a série horária (card de 3/6/24 h e eventos) também passa para `MAIS_PROXIMA`. Antes, a lista de quem consome
+   essa série vai para o Lucas. O catálogo usado nas Fases 13 a 15 não é reescrito: a versão nova fica ao lado, com a quebra
+   datada, e o card mostra a estação usada e a distância.
+3. **Item 4:** os modos da Fase 13 ficam até o bloco D. O relatório semanal traz a nota "modos escolhidos com MAXIMO e, em
+   3 pontos, na posição antiga" (`ShadowWeeklyReportServiceImpl.NOTA_MODOS`).
+4. **Item 11:** o dia molhado do relatório de latência fica em `MAXIMO`. A escolha está comentada no código
+   (`AlertaConferenciaServiceImpl.WET_DAY_MM`) e escrita no relatório semanal (`NOTA_LATENCIA`).
