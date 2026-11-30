@@ -65,7 +65,7 @@ public class PublicRiskServiceImpl implements PublicRiskService {
         Rain rain = nearestRain(lat, lon);
         boolean inTest = floodForecast.shadow();
         if (nearest.isEmpty()) {
-            return new PublicRiskDTO(null, rain.mm(), rain.station(), true, inTest, RiskMeaning.NO_POINT);
+            return new PublicRiskDTO(null, rain.mm(), rain.station(), true, inTest, RiskMeaning.NO_POINT, rain.distanceM());
         }
         FloodPoint p = nearest.get();
         int distanceM = (int) (Math.round(km(lat, lon, p.getLatitude(), p.getLongitude()) * 1000.0 / 50.0) * 50);
@@ -73,16 +73,16 @@ public class PublicRiskServiceImpl implements PublicRiskService {
             // Modo sombra: o nível não sai para o público; nunca vira "sem alerta".
             var point = new PublicRiskDTO.NearestPoint(p.getSlug(), p.getName(), distanceM, "SEM_DADO", null, null, "EM_TESTE",
                     p.getMunicipality());
-            return new PublicRiskDTO(point, rain.mm(), rain.station(), true, true, RiskMeaning.IN_TEST);
+            return new PublicRiskDTO(point, rain.mm(), rain.station(), true, true, RiskMeaning.IN_TEST, rain.distanceM());
         }
         var a = floodForecast.current().stream().filter(x -> x.slug().equals(p.getSlug())).findFirst().orElse(null);
         String level = a == null ? "SEM_DADO" : a.level();
         var point = new PublicRiskDTO.NearestPoint(p.getSlug(), p.getName(), distanceM, level, a == null ? null : a.worstHorizonHours(),
                 a == null ? null : a.issuedAt(), a == null ? "SEM_CALCULO" : a.reason(), p.getMunicipality());
-        return new PublicRiskDTO(point, rain.mm(), rain.station(), true, false, RiskMeaning.of(level));
+        return new PublicRiskDTO(point, rain.mm(), rain.station(), true, false, RiskMeaning.of(level), rain.distanceM());
     }
 
-    private record Rain(Double mm, String station) {
+    private record Rain(Double mm, String station, Integer distanceM) {
     }
 
     /** Pluviômetro mais próximo (até 3 km) com hora fechada recente: soma horária de observation.precipitation. */
@@ -90,8 +90,9 @@ public class PublicRiskServiceImpl implements PublicRiskService {
         return hourlyRain.latestClosedHour().stream()
                 .filter(r -> r.lat() != null && r.lon() != null && km(lat, lon, r.lat(), r.lon()) <= RAIN_RADIUS_KM)
                 .min(Comparator.comparingDouble(r -> km(lat, lon, r.lat(), r.lon())))
-                .map(r -> new Rain(r.mm(), r.stationId()))
-                .orElse(new Rain(null, null));
+                .map(r -> new Rain(r.mm(), r.stationId(),
+                        (int) (Math.round(km(lat, lon, r.lat(), r.lon()) * 1000.0 / 50.0) * 50)))
+                .orElse(new Rain(null, null, null));
     }
 
     private static double km(double lat1, double lon1, double lat2, double lon2) {

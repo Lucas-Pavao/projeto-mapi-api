@@ -13,7 +13,9 @@ public record PublicRiskDTO(
         String rainStationId,
         boolean experimental,
         boolean inTest,
-        String meaning) {
+        String meaning,
+        /** Distância do pluviômetro da chuva (o mais próximo a até 3 km), arredondada a 50 m como a do ponto. */
+        Integer rainStationDistanceM) {
 
     /** {@code municipality}: município do ponto, para a linha do INMET da tela (prompt dos horizontes, D2). */
     public record NearestPoint(String slug, String name, int distanceM, String level, Integer worstHorizonHours,

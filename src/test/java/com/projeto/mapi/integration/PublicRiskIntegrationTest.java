@@ -93,6 +93,8 @@ class PublicRiskIntegrationTest extends AbstractApiIntegrationTest {
                 .andExpect(jsonPath("$.meaning").value(org.hamcrest.Matchers.startsWith("O alerta de alagamento ainda está em teste")))
                 .andExpect(jsonPath("$.rainLastHourMm").value(12.5))
                 .andExpect(jsonPath("$.rainStationId").value("PLUV-PUB"))
+                // distância do pluviômetro mais próximo (~95 m), arredondada a 50 m como a do ponto (sem revelar a coordenada)
+                .andExpect(jsonPath("$.rainStationDistanceM").value(100))
                 .andExpect(header().string(HttpHeaders.CACHE_CONTROL, org.hamcrest.Matchers.containsString("max-age=60")))
                 .andReturn().getResponse().getContentAsString();
         assertThat(body).doesNotContain("robability").doesNotContain("riskLevel").doesNotContain("Sem alerta").doesNotContain("seguro\"");
