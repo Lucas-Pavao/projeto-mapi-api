@@ -109,3 +109,25 @@ passar, fica como resultado da dissertação e o modelo de hoje continua. Os IC 
 
 Nada vai ao ar nesta fase: API, `forecast.py` e front ficam como estão. Mudança em qualquer item acima depois deste commit
 entra como emenda numerada, com a razão, antes da etapa que ela afeta.
+
+## Emenda 1 (30/11/2026, depois da parada da etapa 1): maré fora do núcleo
+
+- **Decisão do Lucas**, entre três caminhos levados a ele depois da parada: "Tirar a maré do núcleo". Os outros eram
+  encerrar como resultado e rodar a etapa 2 só como descrição.
+- **Declaração:** esta emenda foi feita depois de ver a etapa 1 com maré, inclusive o Peirce de cada i_eq
+  (`projeto-mapi-ai/reports/generico/etapa1.json`, SHA-256 `e1ecd6ba…`). Também se viu o diagnóstico sem rótulo
+  (`diagnostico_etapa1.json`, `e4cb5f5f…`), que só tem dias por ano da reconstrução. Nenhum Peirce sem maré foi calculado
+  antes deste commit.
+- **Razão física:** a soleira genérica dá a cota da drenagem, mas não diz se ela está ligada ao mar sem bomba nem
+  comporta.
+  - Em Ibura há 3 bombas (`docs/extratos/bombas-comportas.md`). Com a maré pela soleira do MDT (0,529 m), a saída ficou
+    fechada em 7,9% do tempo, e isso sozinho deu cerca de 108 dias de ALERTA por ano.
+  - A ligação com o mar não existe para qualquer ponto, por isso a maré não fica no núcleo.
+- **O que muda:**
+  - No núcleo, f = 1 sempre: o item 4 da seção 2 sai do núcleo.
+  - A drenagem a jusante continua calculada (`docs/terreno/generico/generico.json`, A_rede 2,0 km²).
+  - A saída afogada pela maré passa a ser um acréscimo, como os da seção 5.7 do desenho: testado depois, sozinho, e só entra
+    se melhorar o critério da seção 6.
+- **O que não muda:** a grade, as duas condições, o empate e a parada da etapa 1; a etapa 2; o critério da seção 6. A
+  etapa 1 roda de novo sem maré e grava `etapa1_emenda1.json`, sem apagar a primeira. O i_eq escolhido entra na emenda 2,
+  antes da etapa 2.
