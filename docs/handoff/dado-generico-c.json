@@ -1,0 +1,13 @@
+{
+  "bloco": "C",
+  "repositorio": "projeto-mapi-api",
+  "data": "2026-11-30",
+  "feito": "emenda 1 do PRE-REGISTRO-REGRA-SO-CHUVA-2027.md e linha nova no PRE-REGISTRO-VALIDACAO-2027.md (seção 5)",
+  "series": {"R60": "MAIS_PROXIMA", "alerta_unico": "MAIS_PROXIMA desde 2026-11-30T17:12:38Z (projeção: rain_v1, alvo MAXIMO)",
+             "linhas_de_base_e_controles": "MAIS_PROXIMA"},
+  "R_prev": {"modelo": "rain_v1 (rain_alert)", "alvo": "MAXIMO", "L_liga": 0.1055, "sensibilidade": "rain_v3: 13 eventos, 4 avisados, 0 min"},
+  "motivacao_refeita": {"MAXIMO_17_11": 0.292, "MAXIMO_posicao_atual": 0.346, "MAIS_PROXIMA": 0.200,
+                        "dias": "400 ponto-dias da etapa 2 da Fase 14", "status": "dias de calibração, não é prova"},
+  "regra_de_decisao": "não muda",
+  "pare": "emenda para o Lucas levar ao orientador; números [fechar] continuam dele"
+}
