@@ -142,7 +142,8 @@ public final class FloodForecastMapper {
         AlagamentoPontoDTO.Canal cn = c.isObject() ? new AlagamentoPontoDTO.Canal(text(c, "mode"), text(c, "status"),
                 c.path("applied_to_level").asBoolean(false), text(c, "reason"), text(c, "text"), text(c, "canal"),
                 text(c, "comporta"), dbl(c, "capacity_central_m3s"), dbl(c, "capacity_pessimist_m3s"), dbl(c, "level_now_mdt_m"),
-                dbl(c, "bank_mdt_m"), dbl(c, "street_mdt_m"), dbl(c, "overflow_now_cm"), grid(c.path("overflow_cm"))) : null;
+                dbl(c, "bank_mdt_m"), dbl(c, "street_mdt_m"), dbl(c, "overflow_now_cm"), grid(c.path("overflow_cm")),
+                dbl(c, "bomba_m3s"), dbl(c, "bomba_pessimist_m3s"), intOrNull(c, "n_bombas"), text(c, "bomba_fonte")) : null;
         AlagamentoPontoDTO.Captacao cx = x.isObject() ? new AlagamentoPontoDTO.Captacao(text(x, "area_regra"), text(x, "status"),
                 x.path("applied_to_level").asBoolean(false), text(x, "reason"), text(x, "text"), dbl(x, "area_m2"),
                 dbl(x, "area_via_citada_m2"), intOrNull(x, "upstream_inlets")) : null;

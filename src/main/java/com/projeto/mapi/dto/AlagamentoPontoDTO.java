@@ -79,7 +79,8 @@ public record AlagamentoPontoDTO(
      */
     public record Canal(String mode, String status, boolean appliedToLevel, String reason, String text, String canal,
                         String comporta, Double capacityCentralM3s, Double capacityPessimistM3s, Double levelNowMdtM,
-                        Double bankMdtM, Double streetMdtM, Double overflowNowCm, Map<String, Map<String, Double>> overflowCm) {}
+                        Double bankMdtM, Double streetMdtM, Double overflowNowCm, Map<String, Map<String, Double>> overflowCm,
+                        Double bombaM3s, Double bombaPessimistM3s, Integer nBombas, String bombaFonte) {}
 
     /** Área que chega ao ponto por qualquer via, menos a captação das bocas de lobo a montante (Fase 13, regra A). */
     public record Captacao(String areaRegra, String status, boolean appliedToLevel, String reason, String text, Double areaM2,

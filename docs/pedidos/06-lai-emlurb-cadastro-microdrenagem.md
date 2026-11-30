@@ -47,7 +47,10 @@ Para as bocas de lobo, peço também o **tipo** (simples na guia, com grelha, co
 
 ### 4. Bombas e comportas
 
-8. **Estação de bombeamento da Av. Recife (Ibura):** número de bombas, capacidade nominal de cada uma (m³/s ou L/s), cotas de liga e desliga (cotas de operação) e referência vertical dessas cotas; regra de operação, se houver.
+8. **Estação de bombeamento da Av. Recife (Ibura):** localização, número de bombas, capacidade nominal de cada uma (m³/s ou L/s), cotas de liga e desliga (cotas de operação) e referência vertical dessas cotas; regra de operação, se houver; se existe comporta ou válvula de maré no lançamento.
+   [nota de 29/11, não enviar: a literatura dá 3 bombas e 3 m³/s no total, e 6 bombas de 1 m³/s no Derby–Tacaruna
+   (`docs/extratos/bombas-comportas.md`). O pedido continua valendo para o local, as cotas de operação e a comporta. Se
+   quiser, cite os números da literatura e peça a confirmação.]
 9. **Comportas do Canal Derby–Tacaruna:** localização, cota da soleira, regra de abertura e fechamento com a maré e referência vertical.
 
 ### Pontos de interesse (para entrega parcial)

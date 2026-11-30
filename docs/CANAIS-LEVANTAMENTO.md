@@ -20,7 +20,9 @@
 | Rios e riachos | 12 | nome e eixo (Capibaribe, Beberibe, Tejipió, Jiquiá, Jordão e outros) |
 | Bacias | 5 | Capibaribe, Beberibe, Tejipió, Paratibe e Jaboatão, com área |
 
-O cadastro não traz bombas. Traz comporta em 2 trechos, ambos no Canal Derby–Tacaruna.
+O cadastro não traz bombas. Traz comporta em 2 trechos, ambos no Canal Derby–Tacaruna. A literatura dá as bombas da Av.
+Recife (3, com 3 m³/s no total) e do Derby–Tacaruna (6, de 1 m³/s); ver `docs/extratos/bombas-comportas.md` (atualizado em
+29/11, emenda 4 do pré-registro).
 
 ## 2. A cidade por bacia (trechos, com o leito medido no MDT)
 
@@ -58,5 +60,5 @@ com a maré e freia a saída das galerias que despejam neles.
   de maré, com comportas. Com o canal modelado, o ponto pode sair da revisão.
 - **CIn:** os canais ficam longe e baixos, e a maré não chega. O alagamento ali é da drenagem local (seção 5.3 do desenho).
 - **Mascarenhas:** o canal fica a 497 m. O efeito vem pela saída da galeria (refluxo já no nível), não por transbordo.
-- **Lacunas:** bombas (nenhuma no cadastro); comporta só no Derby; cota do lançamento de cada galeria no canal (pedido 06);
+- **Lacunas:** bombas (nenhuma no cadastro; capacidade achada na literatura, sem a cota em que ligam); comporta só no Derby; cota do lançamento de cada galeria no canal (pedido 06);
   bacia de contribuição de cada canal (não está no cadastro; sai do MDT).

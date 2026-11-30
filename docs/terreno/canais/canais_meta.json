@@ -15,7 +15,7 @@
     }
   },
   "gdal": "3.10.0",
-  "mosaico_vrt_sha256": "100e44ae18b3c714092f9ce31b73cb7bc4772db35b5f681a53bb5a8b26592d47",
+  "mosaico_vrt_sha256": "d63e3b123507631b276eb98a1d247d3337655e50d4456168b61b582dc5408070",
   "entradas_sha256": {
     "MA_c1.geojson": "0eff3eda29cc3ed36fe6fd8c21300e7c6e16bca191b6115f47985c9c38793969",
     "MA_c2.geojson": "7e52b67298d3eadaaddf95d56e717d88b0a386960d3b84142ec38b90cb985616",

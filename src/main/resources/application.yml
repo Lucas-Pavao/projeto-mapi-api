@@ -338,15 +338,19 @@ mapi:
       terrain-review: []
     fisica:
       pontos:
-        AGAMENON_DERBY:            # A, B, C e D passaram
+        # Segunda rodada (emenda 4 do pré-registro): bombas com fonte e bacia do Derby sem tocar a borda.
+        AGAMENON_DERBY:            # A, B, C e D passaram (ALERTA 9,7 dias/ano; FORTE 17,1)
           area-regra: QUALQUER_VIA_CAPTACAO
           refluxo-regra: CARGA
           canal-modo: NIVEL
           limpeza-modo: NIVEL
-        AV_RECIFE_IBURA:           # C passou (sem efeito: P(entupida) 0,44 < 0,5); B e D passam do limite e só informam;
-          refluxo-regra: CARGA     # A passou no ALERTA mas leva a ATENÇÃO a 194 dias/ano: fica fora até o Lucas decidir
+        AV_RECIFE_IBURA:           # C passou (sem efeito: P(entupida) 0,44 < 0,5). A por decisão do Lucas (29/11): ALERTA 0,
+          area-regra: QUALQUER_VIA_CAPTACAO  # ATENÇÃO 194 dias/ano. B e D passam do limite e só informam (D 23,4 dias/ano
+          refluxo-regra: CARGA     # com a bomba, contra FORTE 12,7)
           canal-modo: INFO
           limpeza-modo: NIVEL
+        MASCARENHAS_IMBIRIBEIRA:   # B (carga) por decisão do Lucas (29/11), fora do critério: ALERTA 77,6 -> 21,7 dias/ano
+          refluxo-regra: CARGA     # (FORTE 11,3). C não passou e fica no modo geral
         CIN_UFPE:                  # A e C passaram (ATENÇÃO 43 dias/ano, ALERTA zero)
           area-regra: QUALQUER_VIA_CAPTACAO
           limpeza-modo: NIVEL
