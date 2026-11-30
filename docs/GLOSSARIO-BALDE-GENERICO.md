@@ -97,6 +97,15 @@ estão na régua da maré da DHN: `NR = MDT + 0,821 m` (ADR 0009, emenda 1, RN 2
 é da **posição antiga** do ponto, antes do alinhamento de 21/11 (V39). Naquela posição, só uma boca ficava no alcance, e o
 valor era o de L = 1,0 m sem fator. Fica como histórico.
 
+### Depressão de Mascarenhas: 0,62 m ou 20 cm
+
+**Vale: 0,197 m no ponto.** É a definição deste glossário (`fill − MDT` no pixel do ponto, no eixo da avenida). A água
+transborda a 2,38 m, e a rua está a 2,183 m. Até 15 cm acima da rua cabem 113 m³.
+
+"0,62 m" é a profundidade da **maior depressão a até 200 m** (9.243 m², fundo a 1,76 m, transbordo a 2,38 m, 1.775 m³),
+medida no **fundo** dela, que fica a 2,9 m do eixo da avenida (`docs/ONDA16-FASE3-PONTOS.md`, seção 2). Os dois números
+estão certos, mas medem lugares diferentes.
+
 ### Saída fechada
 
 **Vale: 7,8% do tempo (maré ≥ rua, 2,13 m NR).** É a regra de carga, que substituiu a regra linear na Fase 13.
