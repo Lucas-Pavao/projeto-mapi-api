@@ -58,5 +58,5 @@ ausentes; níveis e lâminas iguais.
 
 ## Testes
 
-mvn 606 (eram 604), pytest 177 com `tests` e `avaliacao` (eram 162; 11 da Fase 6 e 4 desta), vitest 617 (eram 599). `npx tsc -b`
+mvn 570 (eram 568; contagem com a pasta de relatórios do Surefire limpa, ver nota de 28/11 no PROGRESSO), pytest 177 com `tests` e `avaliacao` (eram 162; 11 da Fase 6 e 4 desta), vitest 617 (eram 599). `npx tsc -b`
 limpo.

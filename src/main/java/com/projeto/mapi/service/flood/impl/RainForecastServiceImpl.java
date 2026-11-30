@@ -69,6 +69,17 @@ public class RainForecastServiceImpl implements RainForecastService {
     }
 
     @Override
+    public Inputs inputsAt(long floodPointId, String slug, double lat, double lon, Instant asOf) {
+        List<Reading> readings = repo.neighborReadings(floodPointId, asOf.minus(LOOKBACK), asOf);
+        if (readings.isEmpty()) return new Inputs(List.of(), List.of());
+        Instant latest = readings.get(readings.size() - 1).ts();
+        Instant from = latest.truncatedTo(ChronoUnit.HOURS);
+        List<OmHour> om = openMeteoEnabled ? repo.omHours(floodPointId, latest, from, from.plus(Duration.ofHours(MAX_HORIZON_H + 1)))
+                : List.of();
+        return new Inputs(readings, om);
+    }
+
+    @Override
     public RainAlertRules.Forecast forecastForAlert(long floodPointId, String slug, double lat, double lon) {
         Run r = run(floodPointId, slug, lat, lon);
         if (r.failure() != null) return RainAlertRules.Forecast.failed(r.failure());

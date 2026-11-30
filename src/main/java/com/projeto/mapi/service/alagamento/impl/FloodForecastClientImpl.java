@@ -97,6 +97,22 @@ public class FloodForecastClientImpl implements FloodForecastClient {
     }
 
     @Override
+    public JsonNode forecastAt(double lat, double lon, List<Reading> readings, List<OmHour> openMeteo, List<Double> rain10min,
+                               Terrain terrain, String terrainStatus, double trYears, double teMinutes, Factors factors,
+                               java.time.Instant issuedAt, java.time.Instant now) {
+        Map<String, Object> b = body(lat, lon, readings, openMeteo, rain10min, terrain, terrainStatus, trYears, teMinutes, factors);
+        if (issuedAt != null) b.put("issued_at", issuedAt.toString());
+        if (now != null) b.put("now", now.toString());
+        try {
+            return restClient.post().uri("/v1/flood/forecast").contentType(MediaType.APPLICATION_JSON).body(b)
+                    .retrieve().body(JsonNode.class);
+        } catch (Exception e) {
+            log.warn("Alerta por regressão (reprodução) indisponível ({}): {}", terrain == null ? "sem terreno" : terrain.slug(), e.toString());
+            return null;
+        }
+    }
+
+    @Override
     public JsonNode forecast(double lat, double lon, List<Reading> readings, List<OmHour> openMeteo, List<Double> rain10min,
                              Terrain terrain, String terrainStatus, double trYears, double teMinutes, Factors factors) {
         try {
