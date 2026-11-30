@@ -130,3 +130,33 @@ sem pixel de via a 20 m (fica na regra de hoje).
 **Cota da rua.** O canal ao lado do ponto passa a usar a cota da rua no raio de 3 m (`cota_rua_m_raio3m`). É a mesma de
 `point_terrain.street_elevation_m`, que a API manda ao vivo: Ibura 1,31 m, Derby 2,43 m. Antes eram 1,314 m e 2,384 m, no raio
 de 5 m. A regra B usa essa mesma cota. `canal_ponto.json` com SHA-256 `6f1cf179…`.
+
+## Emenda 4 (29/11, depois da primeira rodada e antes da segunda)
+
+Motivo: o Lucas pediu, depois do resultado (`projeto-mapi-ai/reports/fase13/RELATORIO.md`), "pode aplicar tudo e buscar as
+informações necessárias". A seção "Condições que reabririam" do ADR 0035 já previa refazer a regra D com a bomba real. Esta
+emenda fixa, antes da segunda rodada, o que muda e como se decide.
+
+**1. Bombas com fonte (regra D).** Os valores vêm de `docs/extratos/bombas-comportas.md` (tabela
+`docs/extratos/bombas-comportas.csv`):
+- Ibura: 3 bombas, 3,0 m³/s no total (Preuss et al., 2011; Silva Junior e Silva, 2014);
+- Derby: 6 bombas de 1 m³/s, 6,0 m³/s (Silva Junior, 2019; Rezende, 2013).
+
+A rodada central (ALERTA) usa a capacidade total. A pessimista (ATENÇÃO) usa uma bomba parada (N−1): Ibura 2,0 m³/s, Derby
+5,0 m³/s. A bomba soma à saída por gravidade em todo passo com água acima da base do canal, inclusive com a comporta fechada.
+Isso substitui o item "Bomba" da seção 4. A comporta de Ibura continua presumida.
+
+**2. Janela da bacia do Derby.** Se a bacia lateral tocar a borda da janela, a margem dobra (de 2,5 km para 5 km) e a conta é
+refeita uma vez. Se ainda tocar, o valor fica como subestimativa declarada. Vale para os dois pontos com canal.
+
+**3. Nome do canal.** "Av. Revife" no cadastro é lido como "Av. Recife". O nome do cadastro fica guardado em `canal_cadastro`.
+
+**4. Decisões do Lucas, fora do critério.**
+- Ibura, regra A: vai para `NIVEL`, apesar de levar a ATENÇÃO a ~194 dias por ano na primeira rodada.
+- Mascarenhas, regra B (carga): vai para `NIVEL`, apesar de não cumprir o critério (21,7 contra 11,25 dias de chuva forte
+  por ano). Fica registrado como desvio do procedimento.
+
+**5. Como se decide na segunda rodada.** Mesmo critério da seção 5, com A e C fixos em Ibura e B fixo em Mascarenhas. Em
+Ibura, as regras que ainda dependem do critério são B e D, testadas junto com A e C. Se as quatro juntas falharem, sai
+primeiro a que mais aumenta os dias com ALERTA nas rodadas isoladas. No Derby, A, B, C e D são testadas de novo com a bomba e a
+bacia nova. Nos demais pontos, nada muda, e a rodada só confere que os números se repetem.
