@@ -71,3 +71,46 @@ def test_rotula_destino_canal_dentro_de_outro_nao_conta_o_rio_a_montante():
     par = np.array([1, 2, -1])
     lab = K.rotula_destino(par, np.array([0, 0, 1], bool), np.array([1, 1, 0], bool))
     assert lab.tolist() == [K.OUTRA, K.OUTRA, K.CANAL]
+
+
+# ---- emenda 4 do pré-registro (bombas com fonte, janela da bacia, nome do canal) ----
+
+def test_le_bombas(tmp_path):
+    f = tmp_path / "b.csv"
+    f.write_text("slug,canal,n_bombas,bomba_m3s,bomba_pessimista_m3s,fonte_bomba,fonte_comporta\n"
+                 "AV_RECIFE_IBURA,Canal X,3,3.0,2.0,\"Preuss (2011, p. 5)\",\n", encoding="utf-8")
+    b = K.le_bombas(str(f))
+    assert b["AV_RECIFE_IBURA"] == {"n_bombas": 3, "bomba_m3s": 3.0, "bomba_pessimista_m3s": 2.0,
+                                    "fonte_bomba": "Preuss (2011, p. 5)", "fonte_comporta": None}
+    assert K.le_bombas(str(tmp_path / "nao-existe.csv")) == {}
+
+
+def test_nome_canal_corrige_revife():
+    assert K.nome_canal("Canal Cabeceira do Aeroporto / Av. Revife") == "Canal Cabeceira do Aeroporto / Av. Recife"
+    assert K.nome_canal("Canal Derby Tacaruna") == "Canal Derby Tacaruna"
+    assert K.nome_canal(None) is None
+
+
+def test_bacia_com_retentativa_dobra_a_margem_uma_vez():
+    chamadas = []
+
+    def calc(buffer_m):
+        chamadas.append(buffer_m)
+        return {"bacia_toca_borda": True, "area_lateral_m2": buffer_m}
+
+    out = K.bacia_com_retentativa(calc, 2500.0)
+    assert chamadas == [2500.0, 5000.0]
+    assert out["area_lateral_m2"] == 5000.0 and out["bacia_buffer_m"] == 5000.0
+    assert out["bacia_tentativas"] == [{"buffer_m": 2500.0, "area_lateral_m2": 2500.0, "toca_borda": True},
+                                       {"buffer_m": 5000.0, "area_lateral_m2": 5000.0, "toca_borda": True}]
+
+
+def test_bacia_com_retentativa_nao_refaz_sem_tocar():
+    chamadas = []
+
+    def calc(buffer_m):
+        chamadas.append(buffer_m)
+        return {"bacia_toca_borda": False, "area_lateral_m2": 7.0}
+
+    out = K.bacia_com_retentativa(calc, 2500.0)
+    assert chamadas == [2500.0] and out["bacia_buffer_m"] == 2500.0 and len(out["bacia_tentativas"]) == 1

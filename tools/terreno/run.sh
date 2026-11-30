@@ -94,7 +94,7 @@ etapa_canais() {
   local E="${ESIG_CIDADE:-$AQUI/../../docs/extratos/esig-drenagem/cidade}"
   [ -d "$E" ] || { echo "ABORTA: rode scripts/canais/baixa_canais_esig.py antes" >&2; exit 1; }
   docker run --rm -u "$(id -u):$(id -g)" -e GDAL_IMAGE="$IMG_TAG@$IMG_DIGEST" -v "$DADOS":/dados:ro ${MONTA2[@]+"${MONTA2[@]}"} \
-    -v "$OUT":/terreno -v "$AQUI":/tools/terreno:ro -v "$E":/esig:ro "$IMG" sh -c "python3 -I /tools/terreno/canais.py levantamento && python3 -I /tools/terreno/canais.py ponto"
+    -v "$OUT":/terreno -v "$AQUI":/tools/terreno:ro -v "$E":/esig:ro -v "$AQUI/../../docs/extratos":/extratos:ro "$IMG" sh -c "python3 -I /tools/terreno/canais.py levantamento && python3 -I /tools/terreno/canais.py ponto"
 }
 
 # captacao (onda 16, Fase 13, regra A): bacia da regra (c) e bocas de lobo a montante. Saída: $OUT/captacao/captacao.json.

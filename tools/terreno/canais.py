@@ -143,6 +143,41 @@ CORREDOR_M = 50.0                # curva cota-volume: 50 m de cada lado do eixo
 CURVA_PASSO_M, CURVA_ALTURA_M = 0.05, 3.0
 BACIA_RES_M, BACIA_BUFFER_M, BACIA_EIXO_M = 2.0, 2500.0, 5.0
 PREAMAR_MAX_NR_M = MARE_NR["max_m"]
+BOMBAS_CSV = os.environ.get("BOMBAS_CSV", "/extratos/bombas-comportas.csv")   # emenda 4 do pré-registro
+NOME_CORRIGIDO = {"Av. Revife": "Av. Recife"}   # erro de digitação do cadastro (emenda 4)
+
+
+def le_bombas(path=BOMBAS_CSV):
+    """Bombas e comportas com fonte (docs/extratos/bombas-comportas.md), por slug. Sem arquivo: {} (bomba 0)."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            linhas_csv = list(csv.DictReader(f))
+    except FileNotFoundError:
+        return {}
+    return {r["slug"]: {"n_bombas": int(r["n_bombas"]), "bomba_m3s": float(r["bomba_m3s"]),
+                        "bomba_pessimista_m3s": float(r["bomba_pessimista_m3s"]),
+                        "fonte_bomba": r.get("fonte_bomba") or None, "fonte_comporta": r.get("fonte_comporta") or None}
+            for r in linhas_csv}
+
+
+def nome_canal(nome):
+    if nome is None:
+        return None
+    for errado, certo in NOME_CORRIGIDO.items():
+        nome = nome.replace(errado, certo)
+    return nome
+
+
+def bacia_com_retentativa(calc, buffer_m):
+    """calc(buffer_m) -> saída de bacia_do_canal. Se a bacia lateral tocar a borda, dobra a margem e refaz uma vez
+    (emenda 4). Devolve a última saída, com a margem usada e as tentativas."""
+    tentativas, out, b = [], None, buffer_m
+    for b in (buffer_m, 2 * buffer_m):
+        out = calc(b)
+        tentativas.append({"buffer_m": b, "area_lateral_m2": out["area_lateral_m2"], "toca_borda": out["bacia_toca_borda"]})
+        if not out["bacia_toca_borda"]:
+            break
+    return {**out, "bacia_buffer_m": b, "bacia_tentativas": tentativas}
 # Chow (1959), Open-Channel Hydraulics, tab. 5-6, valores "normais" (docs/PRE-REGISTRO-FISICA-CANAIS.md, seção 4)
 N_REVESTIMENTO = {"Placa de Concreto": 0.015, "Bloco de Concreto": 0.015, "Alvenaria de Pedra": 0.025,
                   "Gabião de Pedra": 0.025}
@@ -236,7 +271,7 @@ def rotula_destino(par, canal, outra):
     return lab
 
 
-def bacia_do_canal(mdt, eixos, slug, aprox_xy=None, rede=None):
+def bacia_do_canal(mdt, eixos, slug, aprox_xy=None, rede=None, buffer_m=BACIA_BUFFER_M):
     """Acumulação D8 no MDT reamostrado a 2 m (média), com o Whitebox da etapa atributos: a maior a <= 5 m do eixo do
     canal inteiro (pode cair no rio que recebe o canal) e a maior a <= 5 m do eixo e a <= 25 m da aproximação ao ponto
     (a água que passa pelo canal na altura do ponto)."""
@@ -245,7 +280,7 @@ def bacia_do_canal(mdt, eixos, slug, aprox_xy=None, rede=None):
     import terreno as T
     xs = [c[0] for e in eixos for c in e]; ys = [c[1] for e in eixos for c in e]
     cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
-    lado = max(max(xs) - min(xs), max(ys) - min(ys)) + 2 * BACIA_BUFFER_M
+    lado = max(max(xs) - min(xs), max(ys) - min(ys)) + 2 * buffer_m
     n = int(math.ceil(lado / BACIA_RES_M))
     x0, y1 = cx - n * BACIA_RES_M / 2, cy + n * BACIA_RES_M / 2
     ds = gdal.Warp("", VRT, format="MEM", outputBounds=(x0, y1 - n * BACIA_RES_M, x0 + n * BACIA_RES_M, y1),
@@ -296,6 +331,7 @@ def cmd_ponto():
             # raio de 3 m: o mesmo de point_terrain.street_elevation_m, que a API manda ao vivo (emenda 3)
             cota[r["slug"]] = float(r["cota_rua_m_raio3m"])
     tr = osr.CoordinateTransformation(srs(4326), srs(31985))
+    bombas = le_bombas()
     out = {}
     for p in pts:
         x, y, _ = tr.TransformPoint(float(p["longitude"]), float(p["latitude"]))
@@ -328,30 +364,36 @@ def cmd_ponto():
         rua = cota[p["slug"]]
         comporta = ("CADASTRO" if any(flag(f["properties"].get("OBSERVACOES"), "comporta") for f in do_canal)
                     else ("PRESUMIDA" if rua + DELTA_NR_M < PREAMAR_MAX_NR_M else None))
-        bacia = bacia_do_canal(mdt, eixos, p["slug"], aprox_xy=(am[k][0], am[k][1]), rede=rede)
+        bacia = bacia_com_retentativa(lambda b: bacia_do_canal(mdt, eixos, p["slug"], aprox_xy=(am[k][0], am[k][1]),
+                                                              rede=rede, buffer_m=b), BACIA_BUFFER_M)
+        bb = bombas.get(p["slug"], {})
         out[p["slug"]] = {
-            "canal": pr.get("NOME"), "codigo": cod, "trechos": sorted(f["properties"].get("TRECHO") for f in do_canal),
+            "canal": nome_canal(pr.get("NOME")), "canal_cadastro": pr.get("NOME"), "codigo": cod, "trechos": sorted(f["properties"].get("TRECHO") for f in do_canal),
             "trecho_ao_lado": pr.get("TRECHO"), "distancia_m": round(d, 1), "cota_rua_mdt_m": rua,
             "margem_mdt_m": round(margem, 3), "base_mdt_m": round(base, 3),
             "area_bacia_m2": round(bacia["area_lateral_m2"], 0), "area_aproximacao_m2": round(bacia["area_aproximacao_m2"], 0), "area_max_eixo_m2": round(bacia["area_max_eixo_m2"], 0),
             "pixel_max_eixo_dist_m": round(math.hypot(bacia["pixel_max_xy"][0] - x, bacia["pixel_max_xy"][1] - y), 0),
-            "bacia_toca_borda": bacia["bacia_toca_borda"], "bacia_janela_m": bacia["janela_m"], "pixels_gravados": bacia["pixels_gravados"],
+            "bacia_toca_borda": bacia["bacia_toca_borda"], "bacia_janela_m": bacia["janela_m"], "bacia_buffer_m": bacia["bacia_buffer_m"], "bacia_tentativas": bacia["bacia_tentativas"], "pixels_gravados": bacia["pixels_gravados"],
             "z_curva_m": [float(t) for t in z], "v_curva_m3": [round(float(t), 3) for t in v],
             "vazao_m3s": cap["vazao_m3s"], "largura_m": cap["largura_m"], "profundidade_m": cap["profundidade_m"],
             "declividade": cap["declividade"], "n_central": n_c, "n_pessimista": n_p, "comporta": comporta,
-            "bomba_m3s": 0.0, "motivo_off": cap["motivo_off"],
+            "bomba_m3s": bb.get("bomba_m3s", 0.0), "bomba_pessimista_m3s": bb.get("bomba_pessimista_m3s", 0.0),
+            "n_bombas": bb.get("n_bombas", 0), "fonte_bomba": bb.get("fonte_bomba"), "fonte_comporta": bb.get("fonte_comporta"),
+            "motivo_off": cap["motivo_off"],
             "revestimento": pr.get("TIPO_REVESTIMENTO"), "conservacao": pr.get("ESTADO_CONSERVACAO"),
         }
         print(p["slug"], pr.get("NOME"), round(d, 1), "m; bacia lateral", round(bacia["area_lateral_m2"]), "m2; na aproximação", round(bacia["area_aproximacao_m2"]), "m2; máx. no eixo", round(bacia["area_max_eixo_m2"]), "m2; base", round(base, 3),
               "margem", round(margem, 3), "rua", rua, "comporta", comporta, "vazao", cap["vazao_m3s"])
     meta = {"pre_registro": "projeto-mapi-api/docs/PRE-REGISTRO-FISICA-CANAIS.md (regra D)",
             "params": {"raio_canal_ao_lado_m": RAIO_CANAL_AO_LADO_M, "corredor_m": CORREDOR_M, "curva_passo_m": CURVA_PASSO_M,
-                       "curva_altura_m": CURVA_ALTURA_M, "bacia_res_m": BACIA_RES_M, "bacia_buffer_m": BACIA_BUFFER_M,
+                       "curva_altura_m": CURVA_ALTURA_M, "bacia_res_m": BACIA_RES_M, "bacia_buffer_m": BACIA_BUFFER_M, "bacia_buffer_regra": "dobra uma vez se a bacia lateral tocar a borda (emenda 4)",
                        "bacia_eixo_m": BACIA_EIXO_M, "bacia_regra": "rede do cadastro (canais e rios) gravada no MDT a 2 m (-10 m, ALL_TOUCHED), D8 (Whitebox); área = células cujo escoamento chega primeiro a este canal (a <= 5 m do eixo de algum trecho) sem passar antes por outro canal ou rio do cadastro (emenda 1 do pré-registro)", "burn_m": BURN_M, "delta_nr_m": DELTA_NR_M, "preamar_max_nr_m": PREAMAR_MAX_NR_M,
                        "n": {"revestimento": N_REVESTIMENTO, "terra": N_TERRA, "sem_manutencao": N_SEM_MANUTENCAO,
                              "fonte": "Chow (1959), Open-Channel Hydraulics, tab. 5-6"}},
             "hashes": {"mosaico_vrt": sha256(VRT), "ponto_terreno": sha256(f"{OUT}/ponto_terreno.csv"),
-                       **{n: sha256(f"{ESIG}/{n}") for n in ("MA_c1.geojson", "MA_c2.geojson")}},
+                       **{n: sha256(f"{ESIG}/{n}") for n in ("MA_c1.geojson", "MA_c2.geojson")},
+                       "bombas_comportas_csv": sha256(BOMBAS_CSV) if os.path.exists(BOMBAS_CSV) else None},
+            "bombas_fonte": "projeto-mapi-api/docs/extratos/bombas-comportas.md (emenda 4)",
             "imagem_gdal": os.environ.get("GDAL_IMAGE", "")}
     with open(f"{OUT}/canais/canal_ponto.json", "w", encoding="utf-8") as fo:
         json.dump({"pontos": out, **meta}, fo, indent=1, ensure_ascii=False)
