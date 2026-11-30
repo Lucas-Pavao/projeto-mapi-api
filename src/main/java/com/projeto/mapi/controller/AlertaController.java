@@ -79,15 +79,18 @@ public class AlertaController {
     @GetMapping(value = "/serie-10min.csv", produces = "text/csv")
     @PreAuthorize("hasAuthority('ADMIN')")
     @Operation(summary = "Série de chuva do ponto em passos de 10 min (CSV)",
-            description = "Mesma regra do alerta: maior valor entre as estações válidas a até 5 km, reprovada no mês fora, pico "
-                    + "isolado fora; bloco longo espalhado e marcado. Passo sem estação fica vazio (nunca zero). Por mês.")
+            description = "Mesma regra do alerta. Escolha no passo pelo método (ADR 0037): MAXIMO (maior valor entre as estações "
+                    + "válidas a até 5 km, ADR 0022), MAIS_PROXIMA ou IDW; sem o parâmetro, o da configuração. Reprovada no mês "
+                    + "fora, pico isolado fora; bloco longo espalhado e marcado. Passo sem estação fica vazio (nunca zero). Por mês.")
     @ApiResponse(responseCode = "200", description = "CSV")
     @ApiResponse(responseCode = "404", description = "ponto inexistente")
     public void serie10min(@RequestParam String ponto, @RequestParam java.time.Instant de, @RequestParam java.time.Instant ate,
+                           @RequestParam(required = false) com.projeto.mapi.service.alerta.PointRain10MinComposer.Metodo metodo,
                            jakarta.servlet.http.HttpServletResponse resp) throws java.io.IOException {
         resp.setContentType("text/csv");
         resp.setCharacterEncoding("UTF-8");
-        export10.writeCsv(ponto, de, ate, resp.getWriter());
+        if (metodo == null) export10.writeCsv(ponto, de, ate, resp.getWriter());
+        else export10.writeCsv(ponto, de, ate, resp.getWriter(), metodo);
     }
 
     @GetMapping("/conferencia")

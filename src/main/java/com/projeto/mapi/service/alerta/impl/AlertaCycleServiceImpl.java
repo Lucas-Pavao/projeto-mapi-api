@@ -134,7 +134,7 @@ public class AlertaCycleServiceImpl implements AlertaCycleService {
         Map<String, String> month = rainRepo.monthStatus(blocks.stream().map(PointRain10MinRepository.Block::canonicalId)
                 .distinct().toList(), from, to);
         PointRain10MinComposer.Result series = PointRain10MinComposer.compose(blocks, month, from, to,
-                liveQc.filterFor(p.getId(), blocks, now));
+                liveQc.filterFor(p.getId(), blocks, now), props.getRain().getMetodoChuvaPonto());
         for (PointRain10MinComposer.Dropped d : series.dropped()) {
             if ("PICO_ISOLADO".equals(d.reason()) || d.reason().startsWith("QC_")) repo.insertQcDrop(d.canonicalId(), d.ts(), d.mm(), d.reason(), now);
         }
@@ -337,7 +337,7 @@ public class AlertaCycleServiceImpl implements AlertaCycleService {
         Map<String, String> month = rainRepo.monthStatus(blocks.stream().map(PointRain10MinRepository.Block::canonicalId)
                 .distinct().toList(), from, to);
         PointRain10MinComposer.Result series = PointRain10MinComposer.compose(blocks, month, from, to,
-                PointRain10MinComposer.LiveFilter.NONE);
+                PointRain10MinComposer.LiveFilter.NONE, props.getRain().getMetodoChuvaPonto());
         List<Slot> slots = series.slots();
         int last = -1;
         if (series.newestReading() != null) {

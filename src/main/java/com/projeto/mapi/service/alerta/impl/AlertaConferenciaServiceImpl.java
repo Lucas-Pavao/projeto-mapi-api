@@ -80,7 +80,7 @@ public class AlertaConferenciaServiceImpl implements AlertaConferenciaService {
             Map<String, String> month = rainRepo.monthStatus(blocks.stream().map(PointRain10MinRepository.Block::canonicalId)
                     .distinct().toList(), from, end);
             List<PointRain10MinComposer.Slot> slots = PointRain10MinComposer.compose(blocks, month, from, end,
-                    PointRain10MinComposer.LiveFilter.NONE).slots();
+                    PointRain10MinComposer.LiveFilter.NONE, props.getRain().getMetodoChuvaPonto()).slots();
             List<Instant> crossings = crossings(slots, start);
             List<Cycle> cycles = jdbc.query("""
                     SELECT evaluated_at, rain_alert, point_flood, h_now_mm, h_proj_q50_max_mm FROM alert_point_cycle
