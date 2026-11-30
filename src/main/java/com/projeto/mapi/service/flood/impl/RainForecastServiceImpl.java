@@ -113,6 +113,7 @@ public class RainForecastServiceImpl implements RainForecastService {
                         h.q95(), h.probMedia(), h.probForte(), h.forteAlert(), r.modelVersion(), h.model(), sources, missing,
                         r.latestReadingUtc(), r.latestReadingAgeMinutes()));
             }
+            shadow(floodPointId, slug, lat, lon, readings, om);
             return new Run(new RainForecastDTO(floodPointId, slug, r.issuedAt(), r.modelVersion(), r.sources(),
                     r.missingInputs(), r.latestReadingUtc(), r.latestReadingAgeMinutes(), r.horizons().stream()
                     .map(h -> new RainForecastDTO.Horizon(h.horizonHours(), h.validUntil(), h.q50(), h.q80(), h.q95(),
@@ -121,6 +122,27 @@ public class RainForecastServiceImpl implements RainForecastService {
         } catch (Exception e) {
             log.error("Falha na previsão de chuva do ponto {}: {}", slug, e.toString());
             return new Run(null, SemDadoMotivo.IA_INDISPONIVEL, null);
+        }
+    }
+
+    /**
+     * rain_v3 em sombra (bloco B do dado genérico): as mesmas leituras e o mesmo Open-Meteo; a IA monta as entradas com a
+     * estação mais próxima. Grava em rain_forecast_shadow; qualquer falha fica no log e não toca o rain_v1.
+     */
+    private void shadow(long floodPointId, String slug, double lat, double lon, List<Reading> readings, List<OmHour> om) {
+        try {
+            RainForecastClient.Outcome out = client.forecastShadowOutcome(lat, lon, readings, om);
+            if (out == null || out.result() == null) return;
+            RainForecastClient.Result r = out.result();
+            String sources = mapper.writeValueAsString(r.sources());
+            String missing = mapper.writeValueAsString(r.missingInputs());
+            for (RainForecastClient.Horizon h : r.horizons()) {
+                repo.insertShadow(new Stored(floodPointId, slug, r.issuedAt(), h.horizonHours(), h.validUntil(), h.q50(), h.q80(),
+                        h.q95(), h.probMedia(), h.probForte(), h.forteAlert(), r.modelVersion(), h.model(), sources, missing,
+                        r.latestReadingUtc(), r.latestReadingAgeMinutes()));
+            }
+        } catch (Exception e) {
+            log.warn("Previsão de chuva em sombra do ponto {} não gravada: {}", slug, e.toString());
         }
     }
 

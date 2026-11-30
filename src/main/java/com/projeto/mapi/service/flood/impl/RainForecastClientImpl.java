@@ -66,12 +66,21 @@ public class RainForecastClientImpl implements RainForecastClient {
 
     @Override
     public Outcome forecastOutcome(double lat, double lon, List<Reading> readings, List<OmHour> openMeteo) {
+        return call("/v1/forecast/rain", lat, lon, readings, openMeteo);
+    }
+
+    @Override
+    public Outcome forecastShadowOutcome(double lat, double lon, List<Reading> readings, List<OmHour> openMeteo) {
+        return call("/v1/forecast/rain/sombra", lat, lon, readings, openMeteo);
+    }
+
+    private Outcome call(String uri, double lat, double lon, List<Reading> readings, List<OmHour> openMeteo) {
         AiRequest body = new AiRequest(lat, lon,
                 readings.stream().map(r -> new AiReading(r.stationId(), r.lat(), r.lon(), r.ts().toString(), r.mm())).toList(),
                 openMeteo == null || openMeteo.isEmpty() ? null
                         : openMeteo.stream().map(o -> new AiOm(o.hourEndUtc().toString(), o.mm())).toList());
         try {
-            AiResponse ai = restClient.post().uri("/v1/forecast/rain").contentType(MediaType.APPLICATION_JSON)
+            AiResponse ai = restClient.post().uri(uri).contentType(MediaType.APPLICATION_JSON)
                     .body(body).retrieve().body(AiResponse.class);
             if (ai == null || ai.horizons() == null || ai.issuedAt() == null) {
                 log.error("Resposta vazia da previsão de chuva");

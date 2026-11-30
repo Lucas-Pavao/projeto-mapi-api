@@ -25,4 +25,9 @@ public interface RainForecastClient {
         return forecast(lat, lon, readings, openMeteo).map(r -> new Outcome(r, false, false, null, null))
                 .orElse(new Outcome(null, false, true, null, null));
     }
+
+    /** {@code POST /v1/forecast/rain/sombra}: o rain_v3 em sombra (bloco B do dado genérico). Padrão: indisponível. */
+    default Outcome forecastShadowOutcome(double lat, double lon, List<Reading> readings, List<OmHour> openMeteo) {
+        return new Outcome(null, false, true, null, null);
+    }
 }
