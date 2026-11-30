@@ -103,4 +103,67 @@ class PointRain10MinComposerTest {
         assertThat(r.slots().get(0).mm()).isNull();
         assertThat(r.dropped()).extracting(PointRain10MinComposer.Dropped::reason).containsExactly("QC_TRAVADA_EM_ZERO");
     }
+
+    // ---- Fase 15: método da chuva do ponto (MAXIMO, MAIS_PROXIMA, IDW) ----
+
+    static Slot um(List<Block> b, Map<String, String> month, PointRain10MinComposer.Metodo m) {
+        return PointRain10MinComposer.compose(b, month, T0, t(10), PointRain10MinComposer.LiveFilter.NONE, m).slots().get(0);
+    }
+
+    @Test
+    void maisProximaEscolheAMaisPertoMesmoComMenosChuva() {
+        Slot s = um(List.of(ped("A", 0.7, 10, 0, 1.0), ped("B", 3.4, 10, 0, 3.0)), Map.of(), PointRain10MinComposer.Metodo.MAIS_PROXIMA);
+        assertThat(s.mm()).isEqualTo(1.0);
+        assertThat(s.stationId()).isEqualTo("A");
+        assertThat(s.stationKm()).isEqualTo(0.7);
+        assertThat(s.nValid()).isEqualTo(2);
+    }
+
+    @Test
+    void maisProximaPulaQuemNaoCobreOPasso() {
+        // A (0,7 km) só cobre o primeiro passo; no segundo, vale B (3,4 km), nunca zero
+        List<Block> b = List.of(ped("A", 0.7, 10, 0, 1.0), ped("B", 3.4, 20, 0, 4.0));
+        List<Slot> s = PointRain10MinComposer.compose(b, Map.of(), T0, t(20), PointRain10MinComposer.LiveFilter.NONE,
+                PointRain10MinComposer.Metodo.MAIS_PROXIMA).slots();
+        assertThat(s).extracting(Slot::stationId).containsExactly("A", "B");
+        assertThat(s).extracting(Slot::mm).containsExactly(1.0, 2.0);
+    }
+
+    @Test
+    void maisProximaIgnoraEstacaoReprovadaNoMes() {
+        List<Block> b = List.of(ped("A", 0.7, 10, 0, 1.0), ped("B", 3.4, 10, 0, 3.0));
+        Map<String, String> month = Map.of(PointRain10MinRepository.key("A", PointRain10MinComposer.monthStart(T0)), "FAIL");
+        Slot s = um(b, month, PointRain10MinComposer.Metodo.MAIS_PROXIMA);
+        assertThat(s.stationId()).isEqualTo("B");
+        assertThat(s.mm()).isEqualTo(3.0);
+    }
+
+    @Test
+    void idwPonderaPeloInversoDoQuadradoDaDistancia() {
+        Slot s = um(List.of(ped("A", 1.0, 10, 0, 1.0), ped("B", 2.0, 10, 0, 4.0)), Map.of(), PointRain10MinComposer.Metodo.IDW);
+        assertThat(s.mm()).isEqualTo(1.6);              // (1·1 + 4·0,25) / 1,25
+        assertThat(s.stationId()).isEqualTo("IDW");
+        assertThat(s.stationKm()).isEqualTo(1.0);
+        assertThat(s.nValid()).isEqualTo(2);
+    }
+
+    @Test
+    void idwComEstacaoNoPontoUsaSoEla() {
+        Slot s = um(List.of(ped("A", 0.005, 10, 0, 2.0), ped("B", 2.0, 10, 0, 9.0)), Map.of(), PointRain10MinComposer.Metodo.IDW);
+        assertThat(s.mm()).isEqualTo(2.0);
+    }
+
+    @Test
+    void maximoGravaADistancia() {
+        Slot s = um(List.of(ped("A", 0.7, 10, 0, 1.0), ped("B", 3.4, 10, 0, 3.0)), Map.of(), PointRain10MinComposer.Metodo.MAXIMO);
+        assertThat(s.stationId()).isEqualTo("B");
+        assertThat(s.stationKm()).isEqualTo(3.4);
+    }
+
+    @Test
+    void assinaturaAntigaEMaximo() {
+        List<Block> b = List.of(ped("A", 0.7, 10, 0, 1.0), ped("B", 3.4, 10, 0, 3.0));
+        Slot s = PointRain10MinComposer.compose(b, Map.of(), T0, t(10), PointRain10MinComposer.LiveFilter.NONE).slots().get(0);
+        assertThat(s).isEqualTo(um(b, Map.of(), PointRain10MinComposer.Metodo.MAXIMO));
+    }
 }

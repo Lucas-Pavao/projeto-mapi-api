@@ -54,6 +54,12 @@ public class AlertaProperties {
         private double dryMm = 0.2;
         /** Agrupamento: disparos separados por menos de 60 min de chuva abaixo de 0,2 mm são o mesmo evento. */
         private int eventGapMinutes = 60;
+        /**
+         * Chuva do ponto no passo de 10 min (Fase 15, ADR 0037): MAXIMO (ADR 0022, o de hoje), MAIS_PROXIMA ou IDW. Vale no
+         * ciclo do alerta, na conferência diária e como padrão da exportação da série.
+         */
+        private com.projeto.mapi.service.alerta.PointRain10MinComposer.Metodo metodoChuvaPonto =
+                com.projeto.mapi.service.alerta.PointRain10MinComposer.Metodo.MAXIMO;
     }
 
     @Data
