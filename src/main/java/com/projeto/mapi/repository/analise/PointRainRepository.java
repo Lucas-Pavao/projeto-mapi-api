@@ -258,6 +258,38 @@ public class PointRainRepository {
         return rows.stream().findFirst();
     }
 
+    public record MonthSummary(int hoursWithValue, int daysWithValue, double sumMm) {}
+
+    public record MonthlyNormal(String regionName, double normalMm) {}
+
+    /** Horas com valor, dias locais (America/Recife) com alguma hora com valor e soma, em (from, to]; vazio se o ponto não existe. */
+    public java.util.Optional<MonthSummary> monthSummary(String slug, String ruleVersion, Instant from, Instant to) {
+        var rows = jdbc.query("""
+                SELECT count(h.value), count(DISTINCT ((h.hour_end_utc - interval '1 second') AT TIME ZONE 'America/Recife')::date)
+                           FILTER (WHERE h.value IS NOT NULL),
+                       coalesce(sum(h.value), 0)
+                FROM flood_points p
+                LEFT JOIN point_rain_hourly_mp h ON h.flood_point_id = p.id AND h.rule_version = ?
+                     AND h.hour_end_utc > ? AND h.hour_end_utc <= ?
+                WHERE p.slug = ?
+                GROUP BY p.id""",
+                (rs, i) -> new MonthSummary(rs.getInt(1), rs.getInt(2), rs.getDouble(3)),
+                ruleVersion, java.sql.Timestamp.from(from), java.sql.Timestamp.from(to), slug);
+        return rows.stream().findFirst();
+    }
+
+    /** Normal mensal da APAC na microrregião do ponto (V53). */
+    public java.util.Optional<MonthlyNormal> monthlyNormal(String slug, int month) {
+        return jdbc.query("""
+                SELECT c.region_name, c.normal_mm
+                FROM flood_points p
+                JOIN flood_point_climatology_region r ON r.flood_point_id = p.id
+                JOIN apac_climatology_monthly c ON c.region_kind = r.region_kind AND c.region_name = r.region_name
+                     AND c.month = ? AND c.rule_version = 'apac-clima-microrregiao-v1'
+                WHERE p.slug = ?""",
+                (rs, i) -> new MonthlyNormal(rs.getString(1), rs.getDouble(2)), month, slug).stream().findFirst();
+    }
+
     private static Integer toInt(Long v) {
         return v == null ? null : v.intValue();
     }

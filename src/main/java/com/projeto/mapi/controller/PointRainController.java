@@ -26,6 +26,7 @@ public class PointRainController {
 
     private final PointRainCandidatesService candidates;
     private final com.projeto.mapi.service.analise.PointMeasuredRainService measuredRain;
+    private final com.projeto.mapi.service.analise.PointMonthRainService monthRain;
 
     @GetMapping("/{slug}/rain-candidates")
     @Operation(summary = "Estações candidatas à chuva do ponto numa hora, com o papel de cada uma",
@@ -51,5 +52,17 @@ public class PointRainController {
     @ApiResponse(responseCode = "404", description = "Ponto sem série medida")
     public ResponseEntity<com.projeto.mapi.dto.PointMeasuredRainDTO> measured(@PathVariable String slug) {
         return measuredRain.latest(slug).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
+    }
+
+    @GetMapping("/{slug}/chuva-do-mes")
+    @Operation(summary = "Chuva do mês até agora no ponto e normal do mês da APAC (microrregião)",
+            description = "Mês local (America/Recife), série da estação mais próxima (ADR 0037), até a última hora fechada. "
+                    + "monthToDateMm é nulo se algum dia não tem nenhuma hora com valor; hoursWithValue de hoursExpected mostra "
+                    + "as horas isoladas sem valor. normalMm: APAC, microrregião, transcrita da tabela do gerador de mapas "
+                    + "(período não informado). Não entra em alerta. Ponto inexistente responde 404.")
+    @ApiResponse(responseCode = "200", description = "OK")
+    @ApiResponse(responseCode = "404", description = "Ponto não encontrado")
+    public ResponseEntity<com.projeto.mapi.dto.PointMonthRainDTO> monthRain(@PathVariable String slug) {
+        return monthRain.monthToDate(slug).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
     }
 }
