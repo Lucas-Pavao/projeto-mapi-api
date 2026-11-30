@@ -131,3 +131,15 @@ entra como emenda numerada, com a razão, antes da etapa que ela afeta.
 - **O que não muda:** a grade, as duas condições, o empate e a parada da etapa 1; a etapa 2; o critério da seção 6. A
   etapa 1 roda de novo sem maré e grava `etapa1_emenda1.json`, sem apagar a primeira. O i_eq escolhido entra na emenda 2,
   antes da etapa 2.
+
+## Emenda 2 (30/11/2026, antes da etapa 2): i_eq = 130 mm/h
+
+- A etapa 1 sem maré (emenda 1) escolheu **i_eq = 130 mm/h** pela regra da seção 4. Foi o único valor da grade que cumpriu as
+  duas condições: 0,00 dias de ALERTA por ano (≤ 12,73) e 12,13 dias de ALERTA ou ATENÇÃO por ano (≤ 25,46).
+  - Fonte: `projeto-mapi-ai/reports/generico/etapa1_emenda1.json`, SHA-256 `44954e00…`, commit da IA `f877833`.
+- **Peirce 0** em Ibura (0 de 12 dias com relato e 0 de 71 sem relato com ALERTA). Com 130 mm/h o núcleo não dá ALERTA em
+  Ibura nos 4,70 anos calculados.
+  - A condição 2 é a que decide: com 50 mm/h a condição 1 passa (12,35 dias), mas a ATENÇÃO liga em 215,19 dias por ano.
+  - Fica registrado aqui, antes da etapa 2, que o i_eq escolhido deixa Ibura sem ALERTA.
+- **Dados de entrada:** `docs/terreno/generico/generico.json` (`e024a16c…`, A_rede = 2,0 km²).
+- A etapa 2 roda com 130 mm/h, sem maré, nos 5 pontos, pelas seções 5 e 6 sem mudança.
