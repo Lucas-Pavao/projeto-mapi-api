@@ -172,7 +172,8 @@ public class LocationAnalysisServiceImpl implements LocationAnalysisService {
             inputs.add(new PointRainComposer.Candidate(n.c().canonicalId(), n.distanceM(), valid(n.check()),
                     v == null ? Double.NaN : v, 0, Double.NaN));
         }
-        PointRainComposer.Hour composed = PointRainComposer.compose(inputs);
+        PointRainComposer.Hour composed = PointRainComposer.compose(inputs,
+                com.projeto.mapi.service.alerta.PointRain10MinComposer.Metodo.MAIS_PROXIMA);   // ADR 0037 (30/11/2026)
         if (composed.nValid() == 0) return estimated(weather, toCandidates(near.stream().map(n -> n.c()).toList(),
                 near.stream().map(Near::distanceM).toList(), near.stream().map(Near::check).toList(),
                 near.stream().map(n -> n.series().get(hourEnd)).toList(), null, isolated));

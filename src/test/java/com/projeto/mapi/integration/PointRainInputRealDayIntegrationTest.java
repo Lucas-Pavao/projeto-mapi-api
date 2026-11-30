@@ -124,6 +124,65 @@ class PointRainInputRealDayIntegrationTest extends AbstractApiIntegrationTest {
         }
     }
 
+    @Test
+    void maisProximaEscreveSoNaTabelaDelaENaoMexeNaDoMaximo() throws Exception {
+        jdbc.update("DELETE FROM station_canonical");
+        jdbc.update("DELETE FROM station_month_check WHERE source = 'CEMADEN_PED'");
+        jdbc.update("DELETE FROM point_station_link WHERE source IN ('CEMADEN', 'CEMADEN_PED')");
+        jdbc.update("DELETE FROM point_rain_hourly");
+        jdbc.update("DELETE FROM point_rain_hourly_mp");
+        jdbc.update("DELETE FROM observation WHERE source IN ('CEMADEN', 'CEMADEN_PED')");
+        jdbc.update("DELETE FROM station WHERE source IN ('CEMADEN', 'CEMADEN_PED')");
+        for (String[] s : csv("station.csv")) {
+            ObservationFixtures.station(jdbc, "CEMADEN_PED", s[0], Double.parseDouble(s[1]), Double.parseDouble(s[2]));
+        }
+        UUID run = ObservationFixtures.run(jdbc, "CEMADEN_PED");
+        List<Object[]> batch = new ArrayList<>();
+        for (String[] o : csv("observation.csv")) {
+            batch.add(new Object[]{o[0], Timestamp.from(Instant.parse(o[1])), Double.parseDouble(o[2]),
+                    Timestamp.from(Instant.parse(o[3])), run, o[1]});
+        }
+        jdbc.batchUpdate("INSERT INTO observation (source, station_id, variable, resolution, ts_utc, value, unit, "
+                + "interval_start_utc, run_id, raw_hash, rule_version, value_hash, origin_ts_norm) VALUES ('CEMADEN_PED', ?, "
+                + "'precipitation', 'EVENT', ?, ?, 'mm', ?, ?, repeat('a',64), 't', repeat('b',64), ?)", batch);
+        List<Long> wasActive = jdbc.queryForList("SELECT id FROM flood_points WHERE active", Long.class);
+        jdbc.update("UPDATE flood_points SET active = false");
+        String cols = "flood_point_id, hour_end_utc, value, source, station_id, station_distance_m, n_candidates, n_valid, "
+                + "n_valid_with_value, n_blocks, blocks_covered_min, linkage_config_id, rule_version, rain_tier, rain_confidence";
+        try {
+            for (String[] p : csv("points.csv")) {
+                jdbc.update("DELETE FROM flood_points WHERE slug = ?", "FX_" + p[0]);
+                jdbc.update("INSERT INTO flood_points (name, slug, latitude, longitude, active) VALUES (?, ?, ?, ?, true)",
+                        "FX " + p[0], "FX_" + p[0], Double.parseDouble(p[1]), Double.parseDouble(p[2]));
+            }
+            mockMvc.perform(as(post("/api/admin/stations/unify"), adminToken())).andExpect(status().isOk());
+            pointRain.rebuild(FROM, TO);
+            List<Map<String, Object>> antes = jdbc.queryForList("SELECT " + cols + " FROM point_rain_hourly ORDER BY 1, 2, 13");
+            pointRain.rebuild(FROM, TO, com.projeto.mapi.service.alerta.PointRain10MinComposer.Metodo.MAIS_PROXIMA);
+            List<Map<String, Object>> depois = jdbc.queryForList("SELECT " + cols + " FROM point_rain_hourly ORDER BY 1, 2, 13");
+            assertThat(depois).isEqualTo(antes);                              // a tabela do MAXIMO fica idêntica, linha a linha
+            assertThat(jdbc.queryForObject("SELECT count(*) FROM point_rain_hourly_mp", Integer.class)).isEqualTo(antes.size());
+            assertThat(jdbc.queryForObject("SELECT count(DISTINCT rule_version) FROM point_rain_hourly_mp WHERE rule_version = 'chuva-ponto-mp-v1'",
+                    Integer.class)).isEqualTo(1);
+            // a estação usada nunca está mais longe que a do máximo, e o total nunca passa
+            assertThat(jdbc.queryForObject("""
+                    SELECT count(*) FROM point_rain_hourly_mp m JOIN point_rain_hourly x USING (flood_point_id, hour_end_utc)
+                    WHERE m.station_distance_m > x.station_distance_m""", Integer.class)).isZero();
+            double totMp = jdbc.queryForObject("SELECT coalesce(sum(value), 0) FROM point_rain_hourly_mp", Double.class);
+            double totMx = jdbc.queryForObject("SELECT coalesce(sum(value), 0) FROM point_rain_hourly", Double.class);
+            assertThat(totMp).isLessThanOrEqualTo(totMx).isGreaterThan(0.0);
+            // a view de acumulados da série nova tem estação e distância
+            assertThat(jdbc.queryForObject("SELECT count(*) FROM point_rain_accum_mp_v WHERE station_id IS NOT NULL", Integer.class))
+                    .isPositive();
+        } finally {
+            jdbc.update("DELETE FROM point_rain_hourly_mp WHERE flood_point_id IN (SELECT id FROM flood_points WHERE slug LIKE 'FX\\_%')");
+            jdbc.update("DELETE FROM point_rain_hourly WHERE flood_point_id IN (SELECT id FROM flood_points WHERE slug LIKE 'FX\\_%')");
+            jdbc.update("DELETE FROM point_station_link WHERE flood_point_id IN (SELECT id FROM flood_points WHERE slug LIKE 'FX\\_%')");
+            jdbc.update("DELETE FROM flood_points WHERE slug LIKE 'FX\\_%'");
+            for (Long id : wasActive) jdbc.update("UPDATE flood_points SET active = true WHERE id = ?", id);
+        }
+    }
+
     private static void same(Double live, Object view, String where) {
         if (view == null) assertThat(live).as(where).isNull();
         else assertThat(live).as(where).isNotNull().isCloseTo(((Number) view).doubleValue(), org.assertj.core.api.Assertions.within(0.011));

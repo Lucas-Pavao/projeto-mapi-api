@@ -105,7 +105,7 @@ class LocationAnalysisApiIntegrationTest extends AbstractApiIntegrationTest {
     }
 
     @Test
-    void picoIsolado_naoEscolheUSED_perdeParaASegunda() throws Exception {
+    void picoIsolado_naoEscolheUSED_ficaAValidaMaisProxima() throws Exception {
         station("PK1", "Pico", -8.0, -34.9);
         station("N1", "Vizinha 1", -8.005, -34.9);
         station("N2", "Vizinha 2", -8.0, -34.905);
@@ -116,15 +116,16 @@ class LocationAnalysisApiIntegrationTest extends AbstractApiIntegrationTest {
         ObservationFixtures.precipitation(jdbc, ped, "CEMADEN_PED", "N2", AT, 0.0);
         JsonNode rain = call(URL, 200).get("rain");
         assertThat(rain.get("mode").asText()).isEqualTo("MEASURED");
-        assertThat(rain.get("nowMmH").asDouble()).isEqualTo(0.4);
-        assertThat(rain.get("station").get("stationId").asText()).isEqualTo("N1");
+        // ADR 0037 (30/11/2026): vale a válida com valor mais próxima, N2 (0,005° de longitude, ~0,55 km), não a de maior valor
+        assertThat(rain.get("nowMmH").asDouble()).isEqualTo(0.0);
+        assertThat(rain.get("station").get("stationId").asText()).isEqualTo("N2");
         JsonNode pk1 = rain.get("candidates").get(0);          // a mais próxima (distância zero)
         assertThat(pk1.get("stationId").asText()).isEqualTo("PK1");
         assertThat(pk1.get("valueMmH").isNull()).isTrue();
         assertThat(pk1.get("role").asText()).isEqualTo("NO_VALUE");
         assertThat(pk1.get("reasons").toString()).isEqualTo("[\"ISOLATED_PEAK\"]");
         for (JsonNode c : rain.get("candidates")) {
-            if (c.get("stationId").asText().equals("N1")) assertThat(c.get("role").asText()).isEqualTo("USED");
+            if (c.get("stationId").asText().equals("N2")) assertThat(c.get("role").asText()).isEqualTo("USED");
         }
     }
 

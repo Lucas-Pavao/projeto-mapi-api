@@ -19,6 +19,7 @@ public class PointMeasuredRainServiceImpl implements PointMeasuredRainService {
 
     @Override
     public Optional<PointMeasuredRainDTO> latest(String slug) {
-        return repo.latestAccum(slug, PointRainService.RULE_VERSION, clock.instant());
+        return repo.latestAccum("point_rain_accum_mp_v", slug, PointRainService.RULE_VERSION_MP, clock.instant(),
+                PointMeasuredRainDTO.RULE_MP);
     }
 }
