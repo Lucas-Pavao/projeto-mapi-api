@@ -49,6 +49,7 @@ class RainForecastIntegrationTest extends AbstractTimescaleIntegrationTest {
     @BeforeEach
     void setUp() {
         jdbc.update("DELETE FROM rain_forecast");
+        jdbc.update("DELETE FROM rain_forecast_shadow");
         jdbc.update("DELETE FROM open_meteo_forecast_hour");
         jdbc.update("DELETE FROM station_alias");           // outros testes deixam apelidos que prendem as estações
         jdbc.update("DELETE FROM station_canonical");
@@ -119,6 +120,37 @@ class RainForecastIntegrationTest extends AbstractTimescaleIntegrationTest {
         assertThat(jdbc.queryForObject("SELECT count(*) FROM rain_forecast WHERE flood_point_id = ?", Integer.class, pointId)).isEqualTo(3);
         assertThat(service.latest()).filteredOn(f -> f.slug().equals("RF_PONTO")).singleElement()
                 .satisfies(f -> assertThat(f.missingInputs()).containsExactly("om_6h"));
+    }
+
+    private RainForecastClient.Result resultV3(Instant t) {
+        List<RainForecastClient.Horizon> hs = new ArrayList<>();
+        for (int h : new int[]{1, 3, 6}) hs.add(new RainForecastClient.Horizon(h, t.plus(Duration.ofHours(h)), 0.5 * h, h, 3.0 * h, 0.1, 0.005, false, "gb_rede_om"));
+        return new RainForecastClient.Result("rain_v3", t, hs, List.of("CEMADEN_PED"), List.of(), t, 12.0);
+    }
+
+    @Test
+    void sombra_rainV3GravadaAoLado_naTabelaDela() {
+        Instant t = now.minus(Duration.ofMinutes(20));
+        block("CEMADEN_PED", "RF_PERTO", t, 1.5);
+        when(client.forecastOutcome(anyDouble(), anyDouble(), any(), any())).thenReturn(new RainForecastClient.Outcome(result(t), false, false, null, null));
+        when(client.forecastShadowOutcome(anyDouble(), anyDouble(), any(), any())).thenReturn(new RainForecastClient.Outcome(resultV3(t), false, false, null, null));
+        assertThat(service.forecastAndStore(pointId, "RF_PONTO", -8.05, -34.95)).isPresent()
+                .get().satisfies(d -> assertThat(d.modelVersion()).isEqualTo("rain_v1"));
+        assertThat(jdbc.queryForList("SELECT DISTINCT model_version FROM rain_forecast", String.class)).containsOnly("rain_v1");
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM rain_forecast_shadow WHERE model_version = 'rain_v3' AND flood_point_id = ?",
+                Integer.class, pointId)).isEqualTo(3);
+        assertThat(jdbc.queryForObject("SELECT q50_mm FROM rain_forecast_shadow WHERE horizon_hours = 6", Double.class)).isEqualTo(3.0);
+    }
+
+    @Test
+    void sombra_falhando_naoMexeNoRainV1() {
+        Instant t = now.minus(Duration.ofMinutes(20));
+        block("CEMADEN_PED", "RF_PERTO", t, 1.5);
+        when(client.forecastOutcome(anyDouble(), anyDouble(), any(), any())).thenReturn(new RainForecastClient.Outcome(result(t), false, false, null, null));
+        when(client.forecastShadowOutcome(anyDouble(), anyDouble(), any(), any())).thenThrow(new IllegalStateException("sombra fora"));
+        assertThat(service.forecastAndStore(pointId, "RF_PONTO", -8.05, -34.95)).isPresent();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM rain_forecast WHERE flood_point_id = ?", Integer.class, pointId)).isEqualTo(3);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM rain_forecast_shadow", Integer.class)).isZero();
     }
 
     @Test

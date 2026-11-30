@@ -77,6 +77,19 @@ public class RainForecastRepository {
                 s.latestReadingUtc() == null ? null : utc(s.latestReadingUtc()), s.latestReadingAgeMin());
     }
 
+    /** Previsão em sombra (rain_v3, V52), na tabela dela; nada no ar lê daqui. */
+    public void insertShadow(Stored s) {
+        jdbc.update("""
+                INSERT INTO rain_forecast_shadow (flood_point_id, issued_at, horizon_hours, valid_until, q50_mm, q80_mm, q95_mm,
+                    prob_media, prob_forte, forte_alert, model_version, model, sources, missing_inputs,
+                    latest_reading_utc, latest_reading_age_min)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?::jsonb, ?::jsonb, ?, ?)
+                ON CONFLICT (flood_point_id, model_version, issued_at, horizon_hours) DO NOTHING
+                """, s.floodPointId(), utc(s.issuedAt()), s.horizonHours(), utc(s.validUntil()), s.q50(), s.q80(), s.q95(),
+                s.probMedia(), s.probForte(), s.forteAlert(), s.modelVersion(), s.model(), s.sourcesJson(), s.missingJson(),
+                s.latestReadingUtc() == null ? null : utc(s.latestReadingUtc()), s.latestReadingAgeMin());
+    }
+
     /** Última emissão de cada ponto (todas as linhas de horizonte dela). */
     public List<Stored> latest() {
         return jdbc.query("""
