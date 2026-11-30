@@ -58,6 +58,19 @@
 3. Depois disso: pré-registro da Fase 15, a ficha (4.1), o modo genérico (4.2 e 4.3), a calibração (4.4), as sensibilidades
    e as métricas (4.5 e 4.6), o portão e a replicação, como no pedido.
 
+## 4.1 Resultado da checagem e troca do piloto (30/11)
+
+- **Ibura** (`projeto-mapi-ai/reports/fase15/checagem_ibura.md`): não passa no portão 2 com A + B (piso de cerca de 39 dias de
+  ALERTA por ano) nem com A + D (cerca de 16), contra 4,45 dias de chuva forte. O resultado da maré cabe no erro do datum
+  (±0,37 m).
+- **Troca do piloto:** o Lucas escolheu Mascarenhas ("opção a"). Ibura espera os pedidos 03 (datum) e 06 (bombas e comporta).
+- **Mascarenhas** (`checagem_mascarenhas.md`): também não passa. No melhor caso, com o cano do cadastro no máximo
+  (27,6 mm/h), A + B dá 9,7 dias de ALERTA por ano, contra 3,24 de chuva forte, e C_ef acima do cano não muda nada.
+  - O balde com depressão pequena (113 m³ até 15 cm acima da rua) responde a picos de 10 min (19,25 dias por ano com ≥ 4,6 mm
+    em 10 min).
+  - O portão compara com chuva forte de 60 min.
+- **Pela seção 5 do pedido, a fase para aqui e volta ao Lucas.** Ficha, modo genérico e calibração não começaram.
+
 ## 5. Restrições
 
 - Nada no ar muda sem decisão do Lucas. Modo novo e método novo ficam atrás de configuração, com o padrão de hoje.
