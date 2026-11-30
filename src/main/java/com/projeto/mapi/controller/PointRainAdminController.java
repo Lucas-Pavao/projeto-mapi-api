@@ -35,7 +35,9 @@ public class PointRainAdminController {
     @ApiResponse(responseCode = "403", description = "Sem perfil ADMIN")
     public ResponseEntity<PointRainRebuildDTO> rebuild(
             @Parameter(description = "Início (exclusivo) das horas, UTC, hora cheia", required = true) @RequestParam Instant from,
-            @Parameter(description = "Fim (inclusivo) das horas, UTC, hora cheia", required = true) @RequestParam Instant to) {
-        return ResponseEntity.ok(service.rebuild(from, to));
+            @Parameter(description = "Fim (inclusivo) das horas, UTC, hora cheia", required = true) @RequestParam Instant to,
+            @Parameter(description = "MAXIMO (point_rain_hourly, padrão) ou MAIS_PROXIMA (point_rain_hourly_mp, ADR 0037)")
+            @RequestParam(defaultValue = "MAXIMO") com.projeto.mapi.service.alerta.PointRain10MinComposer.Metodo metodo) {
+        return ResponseEntity.ok(service.rebuild(from, to, metodo));
     }
 }

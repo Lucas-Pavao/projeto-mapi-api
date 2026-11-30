@@ -114,14 +114,21 @@ public class PointRainRepository {
     }
 
     public void replacePointHours(String ruleVersion, Instant from, Instant to, List<PointHourRow> rows) {
-        jdbc.update("DELETE FROM point_rain_hourly WHERE rule_version = ? AND hour_end_utc > ? AND hour_end_utc <= ?",
+        replacePointHours("point_rain_hourly", ruleVersion, from, to, rows);
+    }
+
+    /** Tabela da série: só point_rain_hourly (máximo) ou point_rain_hourly_mp (mais próxima). */
+    public void replacePointHours(String table, String ruleVersion, Instant from, Instant to, List<PointHourRow> rows) {
+        if (!table.equals("point_rain_hourly") && !table.equals("point_rain_hourly_mp"))
+            throw new IllegalArgumentException("tabela de série horária desconhecida: " + table);
+        jdbc.update("DELETE FROM " + table + " WHERE rule_version = ? AND hour_end_utc > ? AND hour_end_utc <= ?",
                 ruleVersion, utc(from), utc(to));
         jdbc.batchUpdate("""
-                INSERT INTO point_rain_hourly (flood_point_id, hour_end_utc, value, source, station_id,
+                INSERT INTO %s (flood_point_id, hour_end_utc, value, source, station_id,
                     station_distance_m, n_candidates, n_valid, n_valid_with_value, n_blocks, blocks_covered_min,
                     linkage_config_id, rule_version, rain_tier, rain_confidence)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                """, rows, 5000, (ps, r) -> {
+                """.formatted(table), rows, 5000, (ps, r) -> {
             ps.setLong(1, r.pointId());
             ps.setObject(2, utc(r.hourEndUtc()));
             ps.setObject(3, r.value());
@@ -177,13 +184,14 @@ public class PointRainRepository {
 
     /** Série composta do ponto com fim em [from, to] (leitura para a tabela de eventos). */
     public List<StoredHour> pointHours(long pointId, String ruleVersion, Instant from, Instant to) {
+        String table = "chuva-ponto-mp-v1".equals(ruleVersion) ? "point_rain_hourly_mp" : "point_rain_hourly";   // ADR 0037
         return jdbc.query("""
                 SELECT hour_end_utc, value, station_id, station_distance_m, n_valid, n_valid_with_value, n_blocks,
                        blocks_covered_min
-                FROM point_rain_hourly
+                FROM %s
                 WHERE flood_point_id = ? AND rule_version = ? AND hour_end_utc >= ? AND hour_end_utc <= ?
                 ORDER BY hour_end_utc
-                """, (rs, i) -> new StoredHour(rs.getObject(1, OffsetDateTime.class).toInstant(),
+                """.formatted(table), (rs, i) -> new StoredHour(rs.getObject(1, OffsetDateTime.class).toInstant(),
                 rs.getObject(2, Double.class), rs.getString(3), rs.getObject(4, Double.class), rs.getInt(5),
                 rs.getInt(6), rs.getObject(7, Integer.class), rs.getObject(8, Double.class)),
                 pointId, ruleVersion, utc(from), utc(to));
@@ -226,18 +234,26 @@ public class PointRainRepository {
 
     /** Linha mais nova de point_rain_accum_v do ponto na regra, até {@code to} (onda 16, Fase 7.3). */
     public java.util.Optional<com.projeto.mapi.dto.PointMeasuredRainDTO> latestAccum(String slug, String ruleVersion, Instant to) {
+        return latestAccum("point_rain_accum_v", slug, ruleVersion, to, com.projeto.mapi.dto.PointMeasuredRainDTO.RULE);
+    }
+
+    /** Idem, na view dada: point_rain_accum_v (máximo) ou point_rain_accum_mp_v (mais próxima, ADR 0037). */
+    public java.util.Optional<com.projeto.mapi.dto.PointMeasuredRainDTO> latestAccum(String view, String slug, String ruleVersion,
+                                                                                     Instant to, String rule) {
+        if (!view.equals("point_rain_accum_v") && !view.equals("point_rain_accum_mp_v"))
+            throw new IllegalArgumentException("view de acumulados desconhecida: " + view);
         var rows = jdbc.query("""
                 SELECT slug, hour_end_utc, rain_1h_mm, rain_3h_mm, rain_6h_mm, rain_24h_mm, rain_3h_n, rain_6h_n, rain_24h_n,
                        source, station_id, station_distance_m
-                FROM point_rain_accum_v
+                FROM %s
                 WHERE slug = ? AND rule_version = ? AND hour_end_utc <= ?
-                ORDER BY hour_end_utc DESC LIMIT 1""",
+                ORDER BY hour_end_utc DESC LIMIT 1""".formatted(view),
                 (rs, i) -> new com.projeto.mapi.dto.PointMeasuredRainDTO(rs.getString(1),
                         rs.getObject(2, java.time.OffsetDateTime.class).toInstant(), rs.getObject(3, Double.class),
                         rs.getObject(4, Double.class), rs.getObject(5, Double.class), rs.getObject(6, Double.class),
                         toInt(rs.getObject(7, Long.class)), toInt(rs.getObject(8, Long.class)), toInt(rs.getObject(9, Long.class)),
                         rs.getString(10), rs.getString(11), rs.getObject(12, Double.class), ruleVersion,
-                        com.projeto.mapi.dto.PointMeasuredRainDTO.RULE, "DADOS DA REDE OBSERVACIONAL DO CEMADEN/MCTIC"),
+                        rule, "DADOS DA REDE OBSERVACIONAL DO CEMADEN/MCTIC"),
                 slug, ruleVersion, java.sql.Timestamp.from(to));
         return rows.stream().findFirst();
     }

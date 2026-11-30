@@ -55,7 +55,11 @@ public class PointRainServiceImpl implements PointRainService {
 
     @Override
     @Transactional
-    public PointRainRebuildDTO rebuild(Instant from, Instant to) {
+    public PointRainRebuildDTO rebuild(Instant from, Instant to, com.projeto.mapi.service.alerta.PointRain10MinComposer.Metodo metodo) {
+        boolean maisProxima = metodo == com.projeto.mapi.service.alerta.PointRain10MinComposer.Metodo.MAIS_PROXIMA;
+        if (!maisProxima && metodo != com.projeto.mapi.service.alerta.PointRain10MinComposer.Metodo.MAXIMO)
+            throw new InvalidRequestException("método da série horária: MAXIMO ou MAIS_PROXIMA");
+        String regra = maisProxima ? RULE_VERSION_MP : RULE_VERSION;
         if (from == null || to == null || !from.isBefore(to) || !from.truncatedTo(ChronoUnit.HOURS).equals(from)
                 || !to.truncatedTo(ChronoUnit.HOURS).equals(to)) {
             throw new InvalidRequestException("from < to, ambos em hora cheia UTC");
@@ -156,7 +160,7 @@ public class PointRainServiceImpl implements PointRainService {
                         r.commonMmMedian(), metrics, RULE_VERSION));
             }
         }
-        repo.replaceChecks(SOURCE, RULE_VERSION, monthStarts.get(0), to, checks);
+        if (!maisProxima) repo.replaceChecks(SOURCE, RULE_VERSION, monthStarts.get(0), to, checks);   // checagem: só uma, a da v4
 
         // 3. série por ponto e vínculo
         List<PointHourRow> rows = new ArrayList<>();
@@ -188,7 +192,7 @@ public class PointRainServiceImpl implements PointRainService {
                     cs.add(new PointRainComposer.Candidate(s.st().stationId(), dists.get(j), v != null && v[k],
                             s.mm()[i], s.n()[i], s.cov()[i]));
                 }
-                PointRainComposer.Hour h = PointRainComposer.compose(cs);
+                PointRainComposer.Hour h = PointRainComposer.compose(cs, metodo);
                 if (h.value() != null) covered++;
                 Double distM = h.distanceM() == null ? null : round(h.distanceM(), 1);
                 PointRainComposer.RainProvenance prov = PointRainComposer.classifyProvenance(
@@ -201,14 +205,18 @@ public class PointRainServiceImpl implements PointRainService {
                 rows.add(new PointHourRow(p.getId(), hourEnd, h.value(), SOURCE, h.stationId(),
                         distM, h.nCandidates(), h.nValid(),
                         h.nValidWithValue(), h.value() == null ? null : h.nBlocks(), h.coveredMin(), linkageId,
-                        RULE_VERSION,
+                        regra,
                         prov == null ? null : prov.tier().name(),
                         prov == null ? null : prov.confidence()));
             }
             coverage.put(p.getSlug(), round((double) covered / hours, 4));
         }
-        repo.replacePointHours(RULE_VERSION, from, to, rows);
-        repo.replaceLinks(linkageId, links);
+        if (maisProxima) {
+            repo.replacePointHours("point_rain_hourly_mp", RULE_VERSION_MP, from, to, rows);   // nada da série do máximo muda
+        } else {
+            repo.replacePointHours(RULE_VERSION, from, to, rows);
+            repo.replaceLinks(linkageId, links);
+        }
         log.info("chuva-ponto: {} estações, {} meses, {} checagens {}, {} horas-ponto, {} picos isolados fora",
                 series.size(), monthStarts.size(), checks.size(), byStatus, rows.size(), isolatedPeaks);
         reasons.put("ISOLATED_PEAK_HOURS", isolatedPeaks);

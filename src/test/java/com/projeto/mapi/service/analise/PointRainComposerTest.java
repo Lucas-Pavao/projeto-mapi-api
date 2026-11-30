@@ -63,4 +63,15 @@ class PointRainComposerTest {
 
         assertThat(PointRainComposer.classifyProvenance(null, null, 3000.0, 5000.0, false, 0.85, 0.60)).isNull();
     }
+
+    @Test
+    void maisProximaUsaAValidaMaisPertoComValor() {
+        var cs = List.of(new Candidate("LONGE", 3400, true, 9.0, 6, 60), new Candidate("PERTO", 700, true, 2.0, 6, 60),
+                new Candidate("REPROVADA", 100, false, 1.0, 6, 60), new Candidate("SEM_VALOR", 300, true, Double.NaN, 0, Double.NaN));
+        var h = PointRainComposer.compose(cs, com.projeto.mapi.service.alerta.PointRain10MinComposer.Metodo.MAIS_PROXIMA);
+        assertThat(h.value()).isEqualTo(2.0);
+        assertThat(h.stationId()).isEqualTo("PERTO");
+        assertThat(h.nValid()).isEqualTo(3);
+        assertThat(PointRainComposer.compose(cs).stationId()).isEqualTo("LONGE");   // MAXIMO, como antes
+    }
 }

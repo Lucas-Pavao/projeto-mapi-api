@@ -26,4 +26,7 @@ public record PointMeasuredRainDTO(
 
     public static final String RULE = "maior valor da hora entre as estações válidas a até 5 km (ADR 0022); acumulado com "
             + "hora sem valor é nulo";
+    /** Regra do card desde 30/11/2026 (ADR 0037). */
+    public static final String RULE_MP = "estação válida mais próxima a até 5 km (ADR 0037; até 30/11/2026, maior valor entre as "
+            + "válidas, ADR 0022); acumulado com hora sem valor é nulo";
 }

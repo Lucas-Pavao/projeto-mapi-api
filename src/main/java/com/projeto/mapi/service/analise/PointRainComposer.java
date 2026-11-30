@@ -22,6 +22,17 @@ public final class PointRainComposer {
     public record RainProvenance(RainTier tier, double confidence, String flag) {}
 
     public static Hour compose(List<Candidate> cs) {
+        return compose(cs, com.projeto.mapi.service.alerta.PointRain10MinComposer.Metodo.MAXIMO);
+    }
+
+    /**
+     * Com o método (ADR 0037): MAXIMO = maior valor (empate: mais próxima), como antes; MAIS_PROXIMA = a válida com valor mais
+     * próxima (empate: maior valor). IDW não existe na série horária.
+     */
+    public static Hour compose(List<Candidate> cs, com.projeto.mapi.service.alerta.PointRain10MinComposer.Metodo metodo) {
+        if (metodo == com.projeto.mapi.service.alerta.PointRain10MinComposer.Metodo.IDW)
+            throw new IllegalArgumentException("IDW não existe na série horária do ponto");
+        boolean perto = metodo == com.projeto.mapi.service.alerta.PointRain10MinComposer.Metodo.MAIS_PROXIMA;
         Candidate best = null;
         int valid = 0, withValue = 0;
         for (Candidate c : cs) {
@@ -29,7 +40,10 @@ public final class PointRainComposer {
             valid++;
             if (Double.isNaN(c.mm())) continue;
             withValue++;
-            if (best == null || c.mm() > best.mm() || (c.mm() == best.mm() && c.distanceM() < best.distanceM())) best = c;
+            boolean melhor = best == null || (perto
+                    ? c.distanceM() < best.distanceM() || (c.distanceM() == best.distanceM() && c.mm() > best.mm())
+                    : c.mm() > best.mm() || (c.mm() == best.mm() && c.distanceM() < best.distanceM()));
+            if (melhor) best = c;
         }
         if (best == null) return new Hour(null, null, null, cs.size(), valid, 0, null, null);
         return new Hour(best.mm(), best.stationId(), best.distanceM(), cs.size(), valid, withValue,

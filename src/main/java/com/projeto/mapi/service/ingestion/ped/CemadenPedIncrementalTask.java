@@ -91,6 +91,7 @@ public class CemadenPedIncrementalTask {
         }
         Instant monthStart = YearMonth.from(from.atZone(ZoneOffset.UTC)).atDay(1).atStartOfDay().toInstant(ZoneOffset.UTC);
         PointRainRebuildDTO rebuilt = pointRain.rebuild(monthStart, to);
+        pointRain.rebuild(monthStart, to, com.projeto.mapi.service.alerta.PointRain10MinComposer.Metodo.MAIS_PROXIMA);   // ADR 0037
         log.info("PED periódica: run {} {} (obs novas {}, atualizadas {}); chuva dos pontos recalculada de {} a {}",
                 run.id(), run.status(), run.obsInserted(), run.obsUpdated(), monthStart, to);
         return Optional.of(rebuilt);

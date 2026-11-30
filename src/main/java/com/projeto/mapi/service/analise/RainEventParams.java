@@ -36,7 +36,12 @@ public record RainEventParams(String slug, Instant from, Instant to, RainSource 
          * Cemaden pela PED (ADR 0021), série do PONTO (ADR 0022): maior valor horário entre as estações aprovadas na
          * checagem espacial do mês, dentro do raio; lida de point_rain_hourly.
          */
-        CEMADEN_PED("CEMADEN_PED", "EVENT", 1);
+        CEMADEN_PED("CEMADEN_PED", "EVENT", 1),
+        /**
+         * A mesma PED, com a série do PONTO pela estação válida mais próxima (ADR 0037, desde 30/11/2026), lida de
+         * point_rain_hourly_mp. Fica ao lado da CEMADEN_PED, que não muda.
+         */
+        CEMADEN_PED_MP("CEMADEN_PED", "EVENT", 1);
 
         public final String pipelineSource;
         public final String resolution;
@@ -51,7 +56,12 @@ public record RainEventParams(String slug, Instant from, Instant to, RainSource 
         public boolean subHourly() { return readingsPerHour > 1; }
 
         /** Série composta por ponto (várias estações), não a de uma estação. */
-        public boolean composite() { return this == CEMADEN_PED; }
+        public boolean composite() { return this == CEMADEN_PED || this == CEMADEN_PED_MP; }
+
+        /** Regra da série do ponto que a fonte composta lê. */
+        public String pointRule() {
+            return this == CEMADEN_PED_MP ? "chuva-ponto-mp-v1" : "chuva-ponto-v4";
+        }
 
         /** Pluviômetro (sujeito ao raio do ADR 0018) ou reanálise. */
         public boolean measured() { return this != OPEN_METEO_ARCHIVE; }

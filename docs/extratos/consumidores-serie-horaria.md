@@ -6,25 +6,24 @@
 - **Decisão:** a série passa para `MAIS_PROXIMA`. O catálogo já usado nas Fases 13 a 15 não é reescrito; a versão nova fica ao
   lado, com a quebra datada, e o card mostra a estação e a distância.
 - **Antes de mudar:** esta lista vai para o Lucas.
-- **Cuidado:** o `POST /api/admin/point-rain/rebuild` (`PointRainServiceImpl`) **apaga e regrava** a faixa pedida. Trocar a
+- **Cuidado:** o `POST /api/admin/chuva-ponto/rebuild` (`PointRainServiceImpl`) **apaga e regrava** a faixa pedida. Trocar a
   regra ali sobrescreveria a série antiga. A versão nova precisa de lugar próprio: uma tabela ao lado ou uma coluna de método
   na chave.
 
-| # | Consumidor | Onde | Para que serve | Proposta |
-|---|---|---|---|---|
-| 1 | Card "chuva medida" (3, 6 e 24 h) | `GET /api/pontos/{slug}/chuva-medida` (`PointRainController`, `point_rain_accum_v`); front `features/points/hooks/useMeasuredRain.ts` e `features/map/hooks/useMeasuredRain.ts` | o que o usuário vê como chuva que já caiu no ponto | **trocar**, e mostrar a estação e a distância (o DTO já tem `stationId`/`distanceM` por hora) |
-| 2 | Análise de local (Minha rua) | `LocationAnalysisServiceImpl`, que usa o `PointRainComposer` no centro da célula | chuva medida de um endereço qualquer | **trocar junto com o card**: é a mesma pergunta do usuário |
-| 3 | Eventos de chuva (ADR 0017) e o resumo por tipo | `RainEventServiceImpl` (fonte `CEMADEN_PED`) | catálogo de eventos fortes por ponto | **versão nova ao lado** (fonte ou parâmetro `metodo`), com a quebra datada; a antiga fica |
-| 4 | Catálogo da reprodução (ADR 0034) | `SimulacaoRepository.chuvaDiaria`: total do dia da estação **mais chuvosa**, direto dos blocos | dias com relato e controles de 15 a 40 mm | **não muda** (é outra regra e são dias de calibração já olhados); anotar a regra no ADR 0034 |
-| 5 | Chuva medida da previsão ao vivo | `PointRainInputServiceImpl` ("com a regra do treino, chuva-ponto-v4"), chamado pelo `MapiServiceImpl` | entradas medidas dos modelos ao vivo | **manter o máximo** até um re-treino: trocar quebra a paridade entre treino e serviço |
-| 6 | Exportação para a IA (`/api/export/ia-dataset`) e a proveniência da chuva (V32, rótulo estratificado) | `DataExportServiceImpl` | contrato de treino (logreg_v3, que saiu em 20/11, e qualquer modelo novo) | **manter** a coluna atual e acrescentar a série nova como colunas ao lado, com nome próprio |
-| 7 | Entradas físicas por ponto e hora (V27) | `point_physical_inputs_v` sobre `point_rain_hourly` | entradas do modelo v3 (etapa A3) | **manter** até re-treino; a nova entra ao lado se algum modelo pedir |
-| 8 | Controle de qualidade ao vivo e unificação de estações | `LiveQualityControlImpl`, `StationUnificationServiceImpl` | usam a série **por estação** (`canonical_rain_hourly_v`), não a do ponto | **não muda** |
+Agrupados pelo que acontece com cada um (aprovado pelo Lucas em 30/11; implementado na V51):
 
-## Proposta de implementação (para aprovar)
+| O que acontece | Consumidores | Onde |
+|---|---|---|
+| **Passa a ler a série da estação mais próxima** (`point_rain_hourly_mp`), com a estação e a distância visíveis | card "chuva medida" (3, 6 e 24 h), na tela do ponto e no mapa; análise de local (Minha rua) | `GET /api/pontos/{slug}/chuva-medida` (`point_rain_accum_mp_v`); `LocationAnalysisServiceImpl`; front `useMeasuredRain` (pontos e mapa) |
+| **Ganha a versão nova ao lado**, com a quebra datada; a antiga fica | eventos de chuva (ADR 0017) e o resumo por tipo | `RainEventServiceImpl` |
+| **Fica no máximo até um re-treino** (paridade entre treino e serviço) | chuva medida da previsão ao vivo; exportação para a IA e a proveniência da chuva (V32); entradas físicas por ponto e hora (V27) | `PointRainInputServiceImpl`; `DataExportServiceImpl`; `point_physical_inputs_v` |
+| **Não muda** | catálogo da reprodução (ADR 0034): é outra regra, o total do dia da estação mais chuvosa, e são dias já usados; controle de qualidade ao vivo e unificação de estações: usam a série por estação | `SimulacaoRepository.chuvaDiaria`; `LiveQualityControlImpl`, `StationUnificationServiceImpl` |
 
-- **Tabela nova:** `point_rain_hourly_mp` (migração aditiva), com o mesmo formato e a estação e a distância de cada hora,
-  preenchida pela mesma rotina com o método `MAIS_PROXIMA`. Os itens 1, 2 e 3 passam a ler dela. Os itens 5, 6 e 7 continuam
-  na tabela atual.
-- **Quebra de série:** uma linha em `source_series_break` com a data e `affects = {card, eventos, minha_rua}`.
-- **Front:** o card mostra "estação X a Y km". O texto de origem diz "estação mais próxima" em vez de "maior valor".
+## Como ficou (V51, 30/11/2026)
+
+- **Tabela nova:** `point_rain_hourly_mp`, com a mesma forma e a regra `chuva-ponto-mp-v1`, preenchida pela mesma rotina com
+  `metodo=MAIS_PROXIMA`. Ela só escreve na tabela dela (`docs/INGESTAO.md`, exceção à regra de não sobrescrever).
+- **View:** `point_rain_accum_mp_v`, com os acumulados.
+- **Quebra:** `source_series_break` com `MUDANCA_DE_METODO`, 30/11/2026 17h12:38 UTC,
+  `affects = {alerta, card_chuva_medida, minha_rua, eventos_chuva}`.
+- **PED periódica:** recalcula as duas tabelas.

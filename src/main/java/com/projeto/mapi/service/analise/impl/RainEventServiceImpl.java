@@ -198,7 +198,7 @@ public class RainEventServiceImpl implements RainEventService {
             List<HourRow> rainRows;
             if (p.source().composite()) {
                 rainRows = new ArrayList<>();
-                for (var h : pointRain.pointHours(pt.getId(), PointRainService.RULE_VERSION, seriesFirst, seriesLast)) {
+                for (var h : pointRain.pointHours(pt.getId(), p.source().pointRule(), seriesFirst, seriesLast)) {
                     composite.put(h.hourEndUtc(), h);
                     rainRows.add(new HourRow(h.hourEndUtc(), h.value(), h.value() == null ? 0 : 1, 1, List.of(), 0));
                 }
@@ -268,7 +268,8 @@ public class RainEventServiceImpl implements RainEventService {
     private Optional<RainStation> rainStation(RainEventParams p, FloodPoint pt, double radiusM) {
         if (!p.source().measured()) return Optional.of(reanalysis(pt, "REANALYSIS"));
         if (p.source().composite()) {
-            return Optional.of(new RainStation(p.source().pipelineSource, null, null, "MEASURED_MAX_VALID", 1, false,
+            return Optional.of(new RainStation(p.source().pipelineSource, null, null,
+                    p.source() == RainEventParams.RainSource.CEMADEN_PED_MP ? "MEASURED_NEAREST_VALID" : "MEASURED_MAX_VALID", 1, false,
                     p.source().resolution));
         }
         var src = p.source();

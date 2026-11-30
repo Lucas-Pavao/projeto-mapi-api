@@ -28,6 +28,7 @@ class CemadenPedIncrementalTaskTest {
 
     private final List<IngestionRequest> requests = new ArrayList<>();
     private final List<Instant[]> rebuilds = new ArrayList<>();
+    private final List<com.projeto.mapi.service.alerta.PointRain10MinComposer.Metodo> metodos = new ArrayList<>();
     private String status = "OK";
 
     private CemadenPedIncrementalTask task(Instant lastPed) {
@@ -41,8 +42,9 @@ class CemadenPedIncrementalTaskTest {
             public IngestionRunView executePushed(String s, FetchedBatch b) { throw new UnsupportedOperationException(); }
             public Optional<IngestionRunView> findRun(UUID id) { return Optional.empty(); }
         };
-        PointRainService rain = (from, to) -> {
-            rebuilds.add(new Instant[]{from, to});
+        PointRainService rain = (from, to, m) -> {
+            if (m == com.projeto.mapi.service.alerta.PointRain10MinComposer.Metodo.MAXIMO) rebuilds.add(new Instant[]{from, to});
+            metodos.add(m);
             return new PointRainRebuildDTO(from, to, 0, 0, 0, Map.of(), Map.of(), 0, Map.of(), 0, Map.of(), List.of());
         };
         ObservationReadRepository obs = new ObservationReadRepository(null) {
@@ -67,6 +69,9 @@ class CemadenPedIncrementalTaskTest {
         // checagem é por mês inteiro: recalcula outubro todo, não só a cauda
         assertThat(rebuilds.get(0)[0]).isEqualTo(Instant.parse("2026-10-01T00:00:00Z"));
         assertThat(rebuilds.get(0)[1]).isEqualTo(Instant.parse("2026-11-16T10:00:00Z"));
+        // ADR 0037: a série da estação mais próxima (point_rain_hourly_mp) é recalculada junto, na tabela dela
+        assertThat(metodos).containsExactly(com.projeto.mapi.service.alerta.PointRain10MinComposer.Metodo.MAXIMO,
+                com.projeto.mapi.service.alerta.PointRain10MinComposer.Metodo.MAIS_PROXIMA);
     }
 
     @Test

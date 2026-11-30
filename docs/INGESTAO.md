@@ -111,6 +111,12 @@ Detalhes e números: `docs/REVISAO-INGESTAO-2026-11.md`.
 
 ## Cemaden histórico pela PED e chuva do ponto (2026-11-09, ADRs 0021 e 0022)
 
+> **Exceção à regra de não sobrescrever (30/11/2026).** `POST /api/admin/chuva-ponto/rebuild?metodo=` e a PED periódica
+> **apagam e regravam** a faixa pedida da tabela do método: `point_rain_hourly` (MAXIMO, que também regrava a checagem mensal
+> e o vínculo) ou `point_rain_hourly_mp` (MAIS_PROXIMA, só a série). São tabelas derivadas e recalculáveis do bruto. Uma não
+> mexe na outra: o teste `PointRainInputRealDayIntegrationTest.maisProximaEscreveSoNaTabelaDelaENaoMexeNaDoMaximo` confere,
+> linha a linha, que reconstruir MAIS_PROXIMA deixa a tabela do máximo idêntica.
+
 DADOS DA REDE OBSERVACIONAL DO CEMADEN/MCTIC (citação obrigatória, `docs/FONTES-E-LICENCAS.md` seção 6.1).
 
 ```mermaid
@@ -294,7 +300,7 @@ DADOS DA REDE OBSERVACIONAL DO CEMADEN/MCTIC.
 | Conferência semanal do rain_v1 | segunda 06h (Recife), contra a persistência, antes e depois de cada quebra | `rain_forecast_check` (V44); `GET /api/rain-forecast/weekly-check` | regra em `docs/PRE-REGISTRO-CONFERENCIA-SEMANAL-RAIN.md`; piora abre alerta `MODEL_CHECK` |
 | Relatório semanal do modo sombra | segunda 06h15 (Recife), por ponto: ciclos contra esperados, buracos, níveis, SEM_DADO por motivo, episódios | `shadow_weekly_report` (V49); `GET /api/alagamento/relatorio-semanal` (ADMIN) | rótulos lacrados; primeira semana medida (23/11) mostra o buraco de ~89 h da pilha parada |
 | Chuva do ponto em 10 min (alerta) | estação válida mais próxima a até 5 km (ADR 0037, aprovado em 30/11; antes, maior valor entre válidas, ADR 0022); `alert_point_cycle.rain_method` (V50) marca o método de cada ciclo | `PointRain10MinComposer`; `GET /api/alerta/serie-10min.csv?metodo=` | o máximo e o IDW ficam como sensibilidade |
-| Chuva medida acumulada por ponto | rota nova, maior valor por hora entre estações válidas (ADR 0023; ainda não trocada, `docs/extratos/limiares-por-serie.md`, item 13) | `GET /api/pontos/{slug}/chuva-medida` | card do ponto mostra 3, 6 e 24 h medidos (antes, Open-Meteo) |
+| Chuva medida acumulada por ponto | desde 30/11/2026, estação válida mais próxima por hora (`point_rain_hourly_mp`, V51, ADR 0037); a série do máximo (`point_rain_hourly`, ADR 0022) continua ao lado para a previsão ao vivo e a exportação (`docs/extratos/consumidores-serie-horaria.md`) | `GET /api/pontos/{slug}/chuva-medida` | card do ponto mostra 3, 6 e 24 h medidos (antes, Open-Meteo) |
 | Paridade treino × serviço do rain_v1 | estação sem leitura fica no denominador; 22 estações só ao vivo fora até o próximo treino | `mapi_ai/rain/serve.py` | teste de paridade em `tests/test_rain_paridade.py` |
 | Dados Vivos da SEDEC | **sem coletor**: os conjuntos pararam em 2021 e 2023 | `docs/ONDA16-FASE7-COLETA.md` | arquivos guardados no armazenamento lacrado |
 | Maré | tábua coberta até 31/12/2027 pela reserva harmônica | `docs/ONDA16-FASE7-COLETA.md` | maré ausente com refluxo no nível = SEM_DADO `MARE_AUSENTE` |
