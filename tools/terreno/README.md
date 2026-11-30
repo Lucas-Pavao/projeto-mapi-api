@@ -17,6 +17,10 @@ tools/terreno/run.sh            # todas as etapas, incluindo validar e testes; o
   Detalhes e conferência dos hashes: `docs/TERRENO-PE3D.md` §3.1.
 - `run.sh area_regras` (proposta da regra da área, `docs/PROPOSTA-REGRA-AREA-CONTRIBUICAO.md`): bacias por raio de snap e regras
   candidatas, com PNG por ponto. Usa `vias_osm/` (OSM, ODbL, baixado em 2026-11-21 com hash) e os GeoJSON do ESIG (`ESIG=<pasta>`).
+- `run.sh generico` (onda 16, Fase 14, `docs/PRE-REGISTRO-BALDE-GENERICO.md`): por coordenada, a cota da rua (raio de 3 m) e o
+  caminho D8 no MDT de 2 m até a primeira célula com área acumulada ≥ A_rede (candidatos 0,1 a 2,0 km²), com a conferência
+  contra os eixos de canal e rio do ESIG que escolhe A_rede. `COORDENADAS=<csv>` troca a lista. Saída: `OUT/generico/generico.json`
+  (cópia com hash em `docs/terreno/generico/`). Duas execuções dão o mesmo SHA-256.
 - Antes de cada etapa confere o disco: aborta com menos de 1,5 GB livres em `/home` ou se a
   saída passar de 1 GB.
 - Etapas: `altitude inventario vrt cobertura recortes atributos comparar estimativas validar testes`
