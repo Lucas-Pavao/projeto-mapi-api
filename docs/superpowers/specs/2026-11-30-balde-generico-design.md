@@ -1,6 +1,6 @@
 # Balde genérico: previsão só com dados que existem para qualquer ponto (desenho)
 
-- Status: proposto (aguarda a aprovação do Lucas)
+- Status: aprovado pelo Lucas em 30/11 ("aprovado, pode seguir com o plano começando por Ibura")
 - Data: 2026-11-30
 - Tarefa: O16-F14
 - Pedido do Lucas (30/11): "devemos focar nessa previsão para dados genéricos para todos os pontos, focando em um
