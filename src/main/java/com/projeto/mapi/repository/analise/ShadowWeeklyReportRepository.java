@@ -72,6 +72,13 @@ public class ShadowWeeklyReportRepository {
                 """, weeks);
     }
 
+    /** Primeiro ciclo do alerta com o método de chuva dado (V50); nulo se ainda não houve. Marca a quebra de série. */
+    public java.time.Instant firstCycleWithRainMethod(String method) {
+        java.time.OffsetDateTime t = jdbc.queryForObject("SELECT min(evaluated_at) FROM alert_point_cycle WHERE rain_method = ?",
+                java.time.OffsetDateTime.class, method);
+        return t == null ? null : t.toInstant();
+    }
+
     private String json(Map<String, Integer> m) {
         try {
             return mapper.writeValueAsString(m);

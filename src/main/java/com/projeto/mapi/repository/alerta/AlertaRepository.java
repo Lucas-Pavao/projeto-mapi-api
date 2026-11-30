@@ -31,7 +31,8 @@ public class AlertaRepository {
                              String pointFlood, String floodReason, Double probForte1h, Double rainTeMm, Double hNowMm,
                              Double hProjQ50MaxMm, Integer floodInMinutes, UUID eventId, Instant readingTs,
                              Instant readingReceivedAt, Instant readingIngestedAt, Instant cycleStartedAt,
-                             Instant aiRespondedAt, Instant stateWrittenAt, Boolean wetHour, Double bucketMs, boolean shadow) {}
+                             Instant aiRespondedAt, Instant stateWrittenAt, Boolean wetHour, Double bucketMs, boolean shadow,
+                             String rainMethod) {}
 
     public record Transition(long id, long floodPointId, String slug, Instant at, String field, String fromState,
                              String toState, String kind, String reason, UUID eventId, Double probForte1h, Double rainTeMm,
@@ -128,12 +129,12 @@ public class AlertaRepository {
                 INSERT INTO alert_point_cycle (cycle_id, flood_point_id, evaluated_at, rain_alert, rain_reason, point_flood,
                     flood_reason, prob_forte_1h, rain_te_mm, h_now_mm, h_proj_q50_max_mm, flood_in_minutes, event_id, reading_ts,
                     reading_received_at, reading_ingested_at, cycle_started_at, ai_responded_at, state_written_at, wet_hour,
-                    bucket_ms, shadow)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    bucket_ms, shadow, rain_method)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """, c.cycleId(), c.floodPointId(), utc(c.evaluatedAt()), c.rainAlert(), c.rainReason(), c.pointFlood(),
                 c.floodReason(), c.probForte1h(), c.rainTeMm(), c.hNowMm(), c.hProjQ50MaxMm(), c.floodInMinutes(), c.eventId(),
                 utc(c.readingTs()), utc(c.readingReceivedAt()), utc(c.readingIngestedAt()), utc(c.cycleStartedAt()),
-                utc(c.aiRespondedAt()), utc(c.stateWrittenAt()), c.wetHour(), c.bucketMs(), c.shadow());
+                utc(c.aiRespondedAt()), utc(c.stateWrittenAt()), c.wetHour(), c.bucketMs(), c.shadow(), c.rainMethod());
     }
 
     public void markSseSent(UUID cycleId, long floodPointId, Instant at) {

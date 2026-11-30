@@ -29,12 +29,12 @@ class MetodoChuvaPontoTest {
     }
 
     @Test
-    void producaoContinuaNoMaximo() throws Exception {
+    void producaoUsaAMaisProxima() throws Exception {
         List<PropertySource<?>> s = new YamlPropertySourceLoader().load("main", new FileSystemResource("src/main/resources/application.yml"));
         StandardEnvironment env = new StandardEnvironment();
         s.forEach(env.getPropertySources()::addLast);
         AlertaProperties.Rain r = Binder.get(env).bind("mapi.alerta.rain", AlertaProperties.Rain.class).get();
-        assertThat(r.getMetodoChuvaPonto()).isEqualTo(PointRain10MinComposer.Metodo.MAXIMO);
+        assertThat(r.getMetodoChuvaPonto()).isEqualTo(PointRain10MinComposer.Metodo.MAIS_PROXIMA);   // ADR 0037 aprovado (30/11)
     }
 
     @Test

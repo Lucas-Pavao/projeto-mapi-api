@@ -62,8 +62,23 @@ public class ShadowWeeklyReportServiceImpl implements ShadowWeeklyReportService 
         return rows.size();
     }
 
+    /** Nota fixa (decisão do Lucas, 30/11): os modos da Fase 13 por ponto foram escolhidos com a série antiga. */
+    static final String NOTA_MODOS = "modos da Fase 13 escolhidos com a chuva do ponto MAXIMO e, em Derby, Jaboatão e Mascarenhas, "
+            + "na posição antiga (antes de 21/11); o bloco D do dado genérico refaz a escolha pelo mesmo critério";
+    static final String NOTA_LATENCIA = "o dia molhado do relatório de latência (10 mm) continua com a chuva MAXIMO por escolha, "
+            + "não por esquecimento (decisão de 30/11)";
+
     @Override
     public List<Map<String, Object>> latest(int weeks) {
-        return repo.latestWeeks(weeks);
+        Instant troca = repo.firstCycleWithRainMethod("MAIS_PROXIMA");
+        String notaChuva = troca == null ? "chuva do ponto no alerta: ainda MAXIMO (ADR 0022)"
+                : "chuva do ponto no alerta: MAIS_PROXIMA a partir de " + troca + " (ADR 0037); antes, MAXIMO. Quebra de série: "
+                + "compare antes e depois separados";
+        List<String> notas = List.of(notaChuva, NOTA_MODOS, NOTA_LATENCIA);
+        return repo.latestWeeks(weeks).stream().map(r -> {
+            Map<String, Object> m = new java.util.LinkedHashMap<>(r);
+            m.put("notas", notas);
+            return (Map<String, Object>) m;
+        }).toList();
     }
 }

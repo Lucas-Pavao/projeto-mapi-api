@@ -1,7 +1,7 @@
 # 0037 — Método da chuva do ponto: mais próxima válida e IDW ao lado do máximo
 
-- Status: proposto. O código tem os três métodos; o padrão continua MAXIMO (ADR 0022) até o Lucas decidir com os números da
-  série nova.
+- Status: **aprovado** pelo Lucas em 30/11/2026: o padrão passa a `MAIS_PROXIMA` no ciclo do alerta, na conferência diária e na
+  exportação. Vale a partir do implante; cada ciclo grava o método em `alert_point_cycle.rain_method` (V50).
 - Data: 2026-11-30
 - Decisores: Claude (autor), Lucas
 - Tarefa: O16-F15 (etapa chuva)
@@ -79,3 +79,16 @@ chuva da Fase 15:
 
 - Conferência de campo mostrar que a estação mais próxima perde núcleos de chuva que alagaram o ponto.
 - Estação nova a menos de 1 km de algum ponto.
+
+## Emenda 1 (30/11/2026) — aprovação
+
+- **Decisão do Lucas:** trocar o padrão para `MAIS_PROXIMA`, com a troca registrada como quebra de série.
+- **Números da checagem da Fase 15** (`projeto-mapi-ai/reports/fase15/checagem_ibura.md`):
+  - com a mais próxima, os 5 pontos ficam entre 2.007 e 2.452 mm por ano (normal INMET 2.155,5); com o máximo, entre 3.614 e
+    5.445;
+  - Ibura em 06/02/2023: 98,4 mm;
+  - dias de chuva forte por ano caem de 9,5–16,9 para 3,2–4,6.
+- **Conferência:** com `MAXIMO` explícito, a série sai idêntica à antiga passo a passo (Ibura e CIn).
+- **Fora da troca:** a série horária do ponto (`point_rain_hourly`, card de 3/6/24 h e eventos) continua no máximo. Os números
+  que dependem da série estão em `docs/extratos/limiares-por-serie.md`.
+
