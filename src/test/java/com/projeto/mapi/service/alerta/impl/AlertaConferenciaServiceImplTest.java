@@ -22,7 +22,7 @@ class AlertaConferenciaServiceImplTest {
         List<PointRain10MinComposer.Slot> s = new ArrayList<>();
         for (int i = 1; i <= 60; i++) {
             double mm = (i >= 10 && i <= 15) ? 5.0 : 0.0;          // 30 mm de 01:40 a 02:30
-            s.add(new PointRain10MinComposer.Slot(at(i * 10), mm, "A", 1, false, 10, null));
+            s.add(new PointRain10MinComposer.Slot(at(i * 10), mm, "A", 1, false, 10, null, 1.0));
         }
         List<Instant> c = AlertaConferenciaServiceImpl.crossings(s, DAY);
         assertThat(c).containsExactly(at(150));                      // 25 mm no passo das 02:30
