@@ -522,3 +522,8 @@ Um branch e um PR por fase, nos três repositórios; modo sombra ligado a onda i
   - Front: linha "APAC" no bloco Hoje do card, para todos os perfis. Não entra em alerta.
 - **Testes:** API 619; vitest 644 (o `useAuth` é instável na suíte cheia e passa isolado).
 - **Radar R1** (ia #31) parado numa decisão, adiado para depois de 08/12.
+- **Prompt de 08/12 trocado (30/11, noite):** sem API paga; o Rainbow sai e o radar da APAC entra.
+  - B1: legenda com 15 classes; o CAPPI gravado é só de Chã Grande (eco até 252,8 km).
+  - B2: **PARE**. Nos mesmos 10 min, o acerto é 0,31 e a razão de volume 0,06; a mediana do radar é 0 em toda faixa do
+    pluviômetro, mesmo 4 linhas ao sul (ia #32, `reports/radar/CONFERENCIA.md`).
+  - B3 a B5 e o bloco C não rodaram.
