@@ -24,6 +24,17 @@ uso, com citação da fonte, os dados abertos da APAC. Peço três esclareciment
    legenda em dBZ (cor → refletividade), ou o produto em refletividade (dBZ) em formato de grade? Com ele seria possível
    converter para mm/h pela relação de Marshall–Palmer.
 
+   Ampliado em 2026-12-01 (apresentação de 08/12): a leitura da imagem por cor, comparada com os pluviômetros do Cemaden de
+   12 a 30/11/2026, acertou 0,06 contra o critério de 0,7, e a melhor separação ficou cerca de 3 km ao sul do pixel calculado
+   (`projeto-mapi-ai/reports/radar/CONFERENCIA.md` e `DIAGNOSTICO.md`). Peço, só do que já existe:
+
+   a. **Legenda oficial** da imagem CAPPI: o valor de cada cor em mm/h ou em dBZ, e a relação Z–R usada, se houver.
+   b. **Geometria da imagem:** sistema de referência, extensão (cantos) e tamanho do pixel, e se o produto publicado é só o
+      radar de Chã Grande ou um mosaico, com a altura do CAPPI.
+   c. **Termo de uso:** se as imagens podem ser guardadas e citadas numa dissertação, e se figuras derivadas podem ser
+      publicadas.
+   d. **Histórico do CAPPI:** se há arquivo das imagens (ou da grade) anteriores a novembro de 2026 para download, e o endereço.
+
 Os dados serão citados com a fonte na dissertação. Obrigado(a).
 
 [nome] · [e-mail institucional]

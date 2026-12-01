@@ -527,3 +527,23 @@ Um branch e um PR por fase, nos três repositórios; modo sombra ligado a onda i
   - B2: **PARE**. Nos mesmos 10 min, o acerto é 0,31 e a razão de volume 0,06; a mediana do radar é 0 em toda faixa do
     pluviômetro, mesmo 4 linhas ao sul (ia #32, `reports/radar/CONFERENCIA.md`).
   - B3 a B5 e o bloco C não rodaram.
+
+### Apresentação de 08/12 — implante do bloco A e diagnóstico do radar (30/11/2026, noite)
+
+- **Bloco A no ar:** api `38951c4` (V53) e front `0ec8b32`, às 23h10 UTC.
+  - `/health` UP.
+  - Chuva do mês de novembro nos 5 pontos: 0,2 a 6,6 mm, com 712 a 715 de 716 horas com dado; normal 29,1 mm.
+  - Print do card em `docs/apresentacao-0812/`.
+- **Radar, diagnóstico com regras escritas antes** (ia #33, `reports/radar/DIAGNOSTICO.md`): acerto 0,06 na segunda metade.
+  É resultado negativo pela regra (e).
+  - Descartados: hora (atraso 0), arquivo (6/6 SHA iguais ao painel), máscara (vazia) e cinza (4 de 72).
+  - Exploratório: eco a até 2 km em 42 de 72 blocos molhados; volume 0,67 a 0,83.
+  - Sem GIF e sem bloco C.
+- **Pendente:** revisão do Lucas no `docs/APRESENTACAO-0812.md`.
+
+### Apresentação de 08/12 — pedido 10 alinhado ao rascunho (01/12/2026)
+
+- O rascunho citava o pedido 10 à APAC com legenda, geometria, termo de uso e histórico do CAPPI, mas o texto do pedido só
+  pedia a legenda. Item 4 ampliado (a–d), com o resultado da conferência como motivo; README dos pedidos atualizado. Não enviado.
+- Descrição do PR api #94 atualizada (o `gh` falhou de novo sem saída; feito pela API REST com curl).
+- **Pendente:** revisão do Lucas no `docs/APRESENTACAO-0812.md` e no pedido 10 (campos entre colchetes).
