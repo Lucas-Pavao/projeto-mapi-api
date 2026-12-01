@@ -593,3 +593,7 @@ ia `7202b30`).
   agentes em paralelo, um por grupo de telas, com pastas exclusivas; front #38, empilhado. Fora por falta de dado/endpoint:
   geocodificação, canais e destinatários, ações de ingestão, parâmetros do balde (ADR 0014), online/offline, foto do relato, série de 10 min.
   Contraste: a pílula `.st.pr` do canvas fica abaixo de AA no claro; o texto foi escurecido um tom. vitest 663, Playwright do Modelo 4/4.
+- **Implante do front a partir do branch (01/12, 17h39–17h46 UTC; pedido do Lucas):** `scripts/implantar.sh mapi-front` com o
+  front em `onda17/telas-canvas` (`3b85fd8`, PRs #35 a #38 ainda sem merge). O `up --build` recriou também a api (`0c46575`, main +
+  docs) e a ia (`c9e4c43`, main + scripts/testes): sem mudança de serviço. Buraco do modo sombra de 17h45:12 a 17h46:55 UTC.
+  Para voltar ao visual antigo: implantar o front a partir da main.
