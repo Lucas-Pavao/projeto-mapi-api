@@ -588,3 +588,8 @@ ia `7202b30`).
 - **Testes:** ia 263 (pytest); front: vitest 663, lint sem erros, `tsc -b`, build; Playwright `e2e/modelo.spec.ts` (3 abas a
   1440 e 390 px, axe com contraste) com 4 passando. O Playwright do Modelo precisa do Vite com `VITE_MSW_ROLE=ADMIN`.
 - **PRs:** ia #35; front #35 → #36 → #37 (empilhados, nessa ordem de merge). Sem merge.
+- **Fidelidade ao canvas (01/12, pedido do Lucas: pranchas em `~/Downloads/MAPi — Telas-png` e o artifact do canvas):** tokens copiados
+  do `tokens.css` do canvas; Modelo, barra e card do ponto pela prancha (front #37). Depois "continua e edita todas as telas": oito
+  agentes em paralelo, um por grupo de telas, com pastas exclusivas; front #38, empilhado. Fora por falta de dado/endpoint:
+  geocodificação, canais e destinatários, ações de ingestão, parâmetros do balde (ADR 0014), online/offline, foto do relato, série de 10 min.
+  Contraste: a pílula `.st.pr` do canvas fica abaixo de AA no claro; o texto foi escurecido um tom. vitest 663, Playwright do Modelo 4/4.
