@@ -547,3 +547,17 @@ Um branch e um PR por fase, nos três repositórios; modo sombra ligado a onda i
   pedia a legenda. Item 4 ampliado (a–d), com o resultado da conferência como motivo; README dos pedidos atualizado. Não enviado.
 - Descrição do PR api #94 atualizada (o `gh` falhou de novo sem saída; feito pela API REST com curl).
 - **Pendente:** revisão do Lucas no `docs/APRESENTACAO-0812.md` e no pedido 10 (campos entre colchetes).
+
+**Operação em 01/12/2026 (pedido do Lucas: "faz o merge do #94 na main e abra os prs necessários garanta que tudo esta funcionando"):**
+- api #94 entrou na main por merge commit (`1a37019`), com o CI verde no PR e na main. É só documentação, então não houve implante.
+- PR aberto para o único branch com commits e sem PR: ia #34 (`onda16/dado-generico-c-notas`, nota no relatório do `rain_v3`).
+  - Ficam abertos de propósito: api #92 (espera o orientador), ia #30 (espera o dump no Drive e a autorização do build) e
+    ia #31 a #33 (radar, adiado para depois de 08/12).
+- **A pilha estava parada:** a máquina reiniciou em 01/12 às 08h21 (hora local), e os contêineres têm `restart: no`.
+  - Subida às 11h28 UTC sem rebuild.
+  - **Buraco do modo sombra:** o último ciclo foi em 30/11 às 23h47:30 UTC e o primeiro depois da subida em 01/12 às 11h29:16 UTC.
+    É o terceiro buraco, depois dos de 24 a 28/11 e de 28 a 29/11.
+  - Na subida, a recuperação estourou o limite da TabuaMare, e uma coleta da ANA (39370100) foi recusada pelo executor.
+    Depois das 11h31 não houve erro.
+  - Os ciclos seguem de 3 em 3 minutos. A IA está ok (`rain_v1`, `flood_reg_v3`) e o front responde 200.
+- O `gh` 2.86 segue saindo com código 1 e sem saída. As chamadas foram feitas pela API REST com `curl`.
