@@ -545,5 +545,5 @@ Um branch e um PR por fase, nos três repositórios; modo sombra ligado a onda i
 
 - O rascunho citava o pedido 10 à APAC com legenda, geometria, termo de uso e histórico do CAPPI, mas o texto do pedido só
   pedia a legenda. Item 4 ampliado (a–d), com o resultado da conferência como motivo; README dos pedidos atualizado. Não enviado.
-- PR aberto para o branch `onda16/apresentacao-0812`, sem merge.
+- Descrição do PR api #94 atualizada (o `gh` falhou de novo sem saída; feito pela API REST com curl).
 - **Pendente:** revisão do Lucas no `docs/APRESENTACAO-0812.md` e no pedido 10 (campos entre colchetes).
