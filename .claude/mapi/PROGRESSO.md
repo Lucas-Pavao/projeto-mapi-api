@@ -562,3 +562,18 @@ Um branch e um PR por fase, nos três repositórios; modo sombra ligado a onda i
     Depois das 11h31 não houve erro.
   - Os ciclos seguem de 3 em 3 minutos. A IA está ok (`rain_v1`, `flood_reg_v3`) e o front responde 200.
 - O `gh` 2.86 segue saindo com código 1 e sem saída. As chamadas foram feitas pela API REST com `curl`.
+
+**Implante da IA nova em 01/12/2026 (pedido do Lucas: "pode limpar as imagens e implantar a ia nova"):**
+- **Main locais:** os três repositórios foram atualizados por fast-forward depois dos merges feitos pelo Lucas: api `4724059`, ia `7202b30`
+  e front `0ec8b32`.
+- **Limpeza:** os 17 GB de imagens sem contêiner registrados antes já não existiam; das 8 imagens, 7 estão em uso pela pilha.
+  - Removidas a `testcontainers/ryuk:0.12.0` e todo o cache de build (9,98 GB).
+  - O disco passou de 5,3 GB livres para 13 GB.
+- **Antes do implante:** pytest da ia na main, 259 passaram. A ia não tem CI.
+- **Implante:** `scripts/implantar.sh mapi-ai`, das 11h43 às 11h51 UTC. O `/health` mostra `code_version` `7202b30`, sem alteração local.
+  - Sem TensorFlow na imagem, que caiu de 6,57 GB para 3,85 GB.
+  - `rain_shadow_version` = `rain_v3`.
+- **Achado:** desde a subida das 11h28, a API chamava `/v1/forecast/rain/sombra` e a IA antiga respondia 404 (72 vezes).
+  - Com a IA nova, essa rota responde 200, e não houve 404 depois do implante.
+  - O `rain_v3` em sombra começa a contar a partir de 01/12 às 11h52 UTC.
+- **Ainda em aberto:** a previsão de chuva dá 422 (série curta depois do buraco) até completar 6 h de série desde a subida.
