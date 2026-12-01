@@ -540,3 +540,10 @@ Um branch e um PR por fase, nos três repositórios; modo sombra ligado a onda i
   - Exploratório: eco a até 2 km em 42 de 72 blocos molhados; volume 0,67 a 0,83.
   - Sem GIF e sem bloco C.
 - **Pendente:** revisão do Lucas no `docs/APRESENTACAO-0812.md`.
+
+### Apresentação de 08/12 — pedido 10 alinhado ao rascunho (01/12/2026)
+
+- O rascunho citava o pedido 10 à APAC com legenda, geometria, termo de uso e histórico do CAPPI, mas o texto do pedido só
+  pedia a legenda. Item 4 ampliado (a–d), com o resultado da conferência como motivo; README dos pedidos atualizado. Não enviado.
+- PR aberto para o branch `onda16/apresentacao-0812`, sem merge.
+- **Pendente:** revisão do Lucas no `docs/APRESENTACAO-0812.md` e no pedido 10 (campos entre colchetes).

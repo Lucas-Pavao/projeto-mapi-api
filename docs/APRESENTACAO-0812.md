@@ -88,7 +88,7 @@ Não rodou. O bloco C dependia de a leitura do radar passar na conferência.
 
 ## 7. Depois de 08/12
 
-- Pedido 10 à APAC (ainda não enviado):
+- Pedido 10 à APAC (`docs/pedidos/10-apac-duas-unas-limiares-e-fuso.md`, item 4; ainda não enviado):
   - legenda oficial em mm/h ou dBZ;
   - geometria da imagem;
   - termo de uso;
