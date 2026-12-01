@@ -49,6 +49,9 @@ total. **Todo intervalo de proporção pelo método exato de Clopper–Pearson**
 4. Índices da Fase 5 (logística e EBM, ADR 0031), no mesmo limiar de marcação da regra de 25 mm.
 5. Variantes do alerta único, só para entender (não decidem o sucesso): sem refluxo; ATENÇÃO com uma só ponta pessimista
    (q95 com Q_max e q50 com Q_min), como proposto no relatório da Fase 4.4.
+- **Série das linhas de base 2 e 3 e dos controles negativos (seção 3):** chuva do ponto pela estação válida mais próxima
+  (`MAIS_PROXIMA`, ADR 0037). Emenda 1 do `PRE-REGISTRO-REGRA-SO-CHUVA-2027.md`, de 30/11/2026. O máximo fica só como
+  sensibilidade.
 6. **Candidatas só de chuva** (R60, chuva medida ≥ 25,15 mm em 60 min no ponto pela estação mais próxima; R-prev, o
    `rain_alert`) e a regra de decisão entre a R60 e o alerta único: `docs/PRE-REGISTRO-REGRA-SO-CHUVA-2027.md` (proposta de
    30/11, ADR 0038).

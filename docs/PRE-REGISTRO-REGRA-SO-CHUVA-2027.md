@@ -71,3 +71,58 @@
   (ADR 0037).
 - O balde fica como explicação na tela (fatores e "por quê").
 - Mudança neste documento depois do congelamento só entra como emenda datada, nunca depois de abrir os rótulos.
+
+## Emenda 1 (30/11/2026, antes do congelamento): séries, R-prev e motivação refeita
+
+Decisões do Lucas de 30/11/2026. Nenhum rótulo de 2027 foi lido. A regra de decisão da seção 3 **não muda**.
+
+### 1. Série de chuva de cada candidata e do alerta único
+
+| Quem | Série | Desde |
+|---|---|---|
+| R60 | chuva do ponto em 10 min pela estação válida mais próxima (`MAIS_PROXIMA`, ADR 0037) | já era a da seção 2 |
+| Alerta único (estado do balde e chuva medida do ciclo) | `MAIS_PROXIMA` (`mapi.alerta.rain.metodo-chuva-ponto`) | 30/11/2026 17h12:38 UTC, o primeiro ciclo com `alert_point_cycle.rain_method = MAIS_PROXIMA` |
+| Linhas de base "chuva medida em 6 h ≥ 25 mm" e persistência (`PRE-REGISTRO-VALIDACAO-2027.md`, seção 5) | `MAIS_PROXIMA` | nesta emenda |
+| Controles negativos (ponto-dia com 15 a 40 mm medidos e sem ocorrência a 500 m; validação, seção 3) | `MAIS_PROXIMA` | nesta emenda |
+
+- **`MAXIMO`** (ADR 0022) fica só como sensibilidade relatada na seção 4.
+- **Projeção do alerta único:** continua sendo a chuva prevista do `rain_v1`, que tem alvo `MAXIMO`
+  (`docs/extratos/limiares-por-serie.md`, item 3).
+- **Efeito da troca, declarado em números** (séries de set/2021 a out/2026, `docs/extratos/limiares-por-serie.md`):
+  - **Controles negativos:** dias por ano com 15 a 40 mm no ponto caem de 47–57 (máximo) para 25–34 (mais próxima), cerca de
+    metade. O intervalo da especificidade fica mais largo.
+  - **Linha de base "6 h ≥ 25 mm":** dias por ano caem de 33–52 para 14–20.
+  - **Chuva forte (60 min ≥ 25,15 mm):** dias por ano caem de 9,5–16,9 para 3,2–4,6.
+  - **Mínimo de 10 eventos** (validação, seção 6): conta eventos de **alagamento observado**, não de chuva, então a série não
+    o muda. A R60 liga em menos dias, por isso o risco de "inconclusivo" fica do lado do POD da R60, não do número de eventos.
+
+### 2. R-prev
+
+- **Modelo:** a R-prev é o `rain_alert` já gravado em cada ciclo, alimentado pelo **`rain_v1`**, com alvo `MAXIMO` (o maior
+  acumulado entre as estações a até 5 km) e `L_liga` = 0,1055. Ela mede um evento mais frequente que o da R60.
+- **Sensibilidade relatada, sem decidir:** o `rain_v3`, com a mesma série da R60 (`projeto-mapi-ai/reports/rain_v3/RELATORIO.md`;
+  em sombra na tabela `rain_forecast_shadow`).
+  - No teste da simulação do dado como chega, de 2025 em diante, tem 13 eventos de chuva forte, 4 avisados e antecedência
+    mediana de 0 min (IC 0 a 10). O `rain_v1` tem 28 eventos, 19 avisados e 20 min (IC 5 a 40).
+  - Com menos de 15 eventos, os IC são largos.
+- **Achado:** com a série da R60, a previsão por pluviômetro quase não dá antecedência. Nenhum dos dois modelos avisou antes de
+  começar a chover no ponto. Antecedência real depende de ver a chuva chegando do mar: radar e satélite (ADR 0033).
+
+### 3. A motivação (seção 1), refeita com a série nova
+
+Mesmos 400 pontos-dia da etapa 2 da Fase 14 (40 com relato, 360 sem relato; `projeto-mapi-ai/reports/generico/etapa2.json`),
+regra "chuva forte no ponto no dia de Recife", IC por bootstrap de dia (B = 2000, semente 20261130):
+
+| Série | POD | POFD | Peirce (IC 95%) |
+|---|---|---|---|
+| `MAXIMO`, série de 17/11 (a da motivação) | 20/40 = 0,500 | 75/360 = 0,208 | **0,292** (0,026 a 0,553) |
+| `MAXIMO`, posição atual dos pontos | 21/40 = 0,525 | 64/358 = 0,179 | 0,346 (0,080 a 0,624) |
+| **`MAIS_PROXIMA`** (a da R60) | 9/40 = 0,225 | 9/358 = 0,025 | **0,200** (0,069 a 0,356) |
+
+- **Nenhum desses números é prova.** São dias de calibração da Defesa Civil (2021–2024), já olhados antes (regra 1 da onda 16).
+- **Com a estação mais próxima,** a regra quase não dá alarme falso (9 em 358), mas acerta 9 de 40 dias com relato. O Peirce
+  fica abaixo do 0,292 da motivação, com IC que se sobrepõe ao do alerta de hoje (0,169; 0,021 a 0,332).
+
+### 4. O que não muda
+
+A regra de decisão da seção 3, os números marcados [fechar], o período e as fontes de rótulo.
