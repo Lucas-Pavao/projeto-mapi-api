@@ -1,6 +1,6 @@
 # Onda 19 — modelo replicável gatilho × lugar × saída, com Ibura como piloto (desenho)
 
-- Status: **proposto**, à espera do ponto de parada A. Data: 2026-12-05. Tarefa: O19-E0.
+- Status: **ponto A aprovado** pelo Lucas em 05/12 ("faça todos": as propostas 1 a 8 da seção 5 valem como escritas). Data: 2026-12-05. Tarefa: O19-E0.
 - Pedido: prompt da onda 19 colado pelo Lucas em 05/12 (base: main de 05/12, api `6f9124e`, ia `a3e508b`, front `f8ec382`,
   conferidos). Este documento diz o que se reaproveita, o que é novo e **o que no próprio pedido precisa de decisão antes da
   etapa 1** (seção 5).
@@ -112,6 +112,17 @@ Fonte: `projeto-mapi-ai/data/in1165/flood_occurrences.csv.gz`, período 01/09/20
    foi citado (`docs/extratos/hidrologia-recife.md`, linha 38). Antes do ponto C, eu procuro as listas e trago o que achar,
    com fonte e data de acesso. Se houver menos de ~60 lugares geocodificáveis dentro do MDT, a etapa 3 vira só descritiva.
 8. **Bombas e comportas** só têm fonte para Ibura e Derby. Para lugar novo, o descritor sai "sem informação", nunca "não tem".
+
+### Decisão do ponto A (Lucas, 05/12/2026)
+
+- "faça todos": valem as propostas 1 a 8 desta seção. Em resumo:
+  - tirar do treino as ocorrências a 2 km do ponto de fora;
+  - critério de sucesso em 3 dos 4 pontos com rótulo, mais o teto de alarmes falsos em Jaboatão;
+  - no máximo 3 coeficientes fixos e prior fixo no intercepto;
+  - só a versão "agora" no treino.
+- **Pedido novo:** validar se o `rain_v1` melhora com um raio menor que 5 km (3 km, 2 km). Pré-registro próprio,
+  `docs/PRE-REGISTRO-RAIO-RAIN.md`.
+- **Disco:** liberar espaço, podendo apagar as imagens e refazê-las depois das mudanças.
 
 ## 6. Ordem e branches
 

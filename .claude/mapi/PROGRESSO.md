@@ -657,3 +657,7 @@ Pedido: prompt da onda 19 colado pelo Lucas em 05/12. Base conferida: main de 05
   - O `rain_v1` mira o máximo entre as estações, e não há previsão fora da amostra para 2021–2024.
   - A lista dos 159 pontos da EMLURB não está no repositório.
 - Nada de código mudou. **Ponto de parada A.**
+- **Ponto A aprovado (05/12):** "faça todos" (propostas 1 a 8 do desenho). Pedidos novos:
+  - validar raio menor no `rain_v1` (3 e 2 km);
+  - liberar disco. O cache de build do Docker foi apagado (8,0 GB); `/` passou de 8,7 para 15 GB livres. As imagens da pilha
+    serão refeitas depois das mudanças.
