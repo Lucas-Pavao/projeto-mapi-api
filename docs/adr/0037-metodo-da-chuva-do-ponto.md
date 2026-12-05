@@ -92,3 +92,26 @@ chuva da Fase 15:
 - **Fora da troca:** a série horária do ponto (`point_rain_hourly`, card de 3/6/24 h e eventos) continua no máximo. Os números
   que dependem da série estão em `docs/extratos/limiares-por-serie.md`.
 
+
+## Emenda 2 (05/12/2026) — cadência seca do Cemaden no frescor do alerta
+
+- **Problema:** de 28/11 a 01/12 18h53 UTC, os ciclos em `SEM_DADO` foram 56,3% em Ibura e em Mascarenhas, 64,5% no Derby e
+  14,4% no CIn. Nesses quatro pontos, o motivo foi `LEITURA_VELHA` em 100% dos casos (fonte: query em `alert_point_cycle`,
+  05/12). Jaboatão fica em `SEM_ESTACAO_VALIDA` (sem estação válida a 5 km), um problema à parte.
+- **Causa:** com tempo seco, o Cemaden manda uma leitura por hora, com 0 mm cobrindo a hora anterior. Exemplo: Areias
+  (261160621A), 30/11, leituras às 12h40, 13h40 e 14h40 UTC (`observation`, fonte `CEMADEN_PED`, intervalo de 1 h). A regra
+  exigia leitura de até 15 min, então 45 de cada 60 min viravam "sem dado" em dia seco.
+- **Decisão (Claude, pela autorização de 10/10; pedido do Lucas em 05/12: "tirar Ibura do SEM DADOS"):** com a janela de
+  cancelamento seca (< 0,2 mm nos últimos 30 min), a leitura mais nova vale até **70 min**. É o mesmo limite que já separa
+  `LEITURA_VELHA` de `SEM_ESTACAO_VALIDA`. Com chuva, continuam valendo os 15 min.
+  - Config: `mapi.alerta.dry-cadence-minutes` (padrão 70; 0 volta à regra antiga). Código: `RainAlertRules.dryCadence`.
+  - Testes: `RainAlertRulesTest` (seca a 40 min vira NENHUM; molhada a 40 min continua `LEITURA_VELHA`; seca a 75 min continua
+    `SEM_DADO`; 0 mantém a regra antiga).
+- **Risco aceito:** se a estação parar no meio de um período seco, o ponto mostra "sem chuva" por até 70 min, em vez de "sem
+  dado". Com chuva, o Cemaden passa a mandar a cada 10 min, e a primeira leitura molhada volta a exigir os 15 min.
+- **Modo sombra:** é uma mudança de regra antes do congelamento (`docs/CONGELAMENTO-2027.md`). O relatório semanal separa
+  antes e depois do implante, como na troca de método da emenda 1.
+- **Fora daqui:** a R60 de 2027 é calculada depois, a partir da série de 10 min, e não usa o frescor. Não muda.
+- **Não feito:** o fallback em cadeia do relatório colado (mais próxima → máximo de ≥ 2 válidas a 10 km → Open-Meteo). A causa
+  não é falta de estação, já que Ibura tem 7 a até 5 km. Mais estações do mesmo Cemaden têm a mesma cadência, e o Open-Meteo
+  é modelo, não medida.

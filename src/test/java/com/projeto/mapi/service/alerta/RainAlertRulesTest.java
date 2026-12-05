@@ -93,6 +93,46 @@ class RainAlertRulesTest {
         assertThat(d.floodReason()).isEqualTo(SemDadoMotivo.LEITURA_VELHA);
     }
 
+    // Onda 18: o Cemaden manda de hora em hora com tempo seco (leitura 0 cobrindo a hora anterior). Ibura ficava ~50% dos
+    // ciclos em SEM_DADO/LEITURA_VELHA em dia seco (alert_point_cycle, 28/11 a 01/12).
+    static Params paramsCadenciaSeca() {
+        return new Params(L_ON, Double.NaN, 0, 60, 30, 0.2, 60, 15, 5.0, 10.0, 150.0, 60, 70);
+    }
+
+    @Test
+    void leituraSecaDe40MinNaoViraSemDadoComCadenciaSeca() {
+        Measured seca = new Measured(NOW.minusSeconds(40 * 60), 0.0, 0.0, 0.0, false);
+        Decision d = RainAlertRules.decide(NOW, seca, prob(0.01), dryBucket(), TerrainStatus.OK, Previous.initial(),
+                paramsCadenciaSeca());
+        assertThat(d.rain()).isEqualTo(RainAlertLevel.NENHUM);
+        assertThat(d.rainReason()).isNull();
+    }
+
+    @Test
+    void leituraMolhadaDe40MinContinuaLeituraVelha() {
+        Measured molhada = new Measured(NOW.minusSeconds(40 * 60), 3.0, 1.0, 0.5, false);
+        Decision d = RainAlertRules.decide(NOW, molhada, prob(0.01), dryBucket(), TerrainStatus.OK, Previous.initial(),
+                paramsCadenciaSeca());
+        assertThat(d.rain()).isEqualTo(RainAlertLevel.SEM_DADO);
+        assertThat(d.rainReason()).isEqualTo(SemDadoMotivo.LEITURA_VELHA);
+    }
+
+    @Test
+    void leituraSecaAlemDaCadenciaContinuaSemDado() {
+        Measured seca = new Measured(NOW.minusSeconds(75 * 60), 0.0, 0.0, 0.0, false);
+        Decision d = RainAlertRules.decide(NOW, seca, prob(0.01), dryBucket(), TerrainStatus.OK, Previous.initial(),
+                paramsCadenciaSeca());
+        assertThat(d.rain()).isEqualTo(RainAlertLevel.SEM_DADO);
+    }
+
+    @Test
+    void cadenciaSecaZeradaMantemORegraAntiga() {
+        Measured seca = new Measured(NOW.minusSeconds(40 * 60), 0.0, 0.0, 0.0, false);
+        Decision d = RainAlertRules.decide(NOW, seca, prob(0.01), dryBucket(), TerrainStatus.OK, Previous.initial(),
+                params());
+        assertThat(d.rainReason()).isEqualTo(SemDadoMotivo.LEITURA_VELHA);
+    }
+
     @Test
     void semEstacaoValidaViraSemDado() {
         Decision d = decide(new Measured(null, null, null, null, false), prob(0.01), dryBucket(), TerrainStatus.OK,

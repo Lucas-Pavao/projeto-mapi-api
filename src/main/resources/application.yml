@@ -322,6 +322,8 @@ mapi:
     # ADR 0026. Modo sombra ligado: só o Lucas desliga.
     shadow: ${ALERTA_SHADOW:true}
     freshness-minutes: 15
+    # Cadência seca (onda 18, ADR 0037 emenda 1): últimos 30 min secos = leitura vale até 70 min. 0 desliga.
+    dry-cadence-minutes: ${ALERTA_DRY_CADENCE_MINUTES:70}
     rain:
       # L_liga: nulo = o limiar de maior CSI que a IA devolve (1 h: 0,1055, models/v4/rain/metadata.json).
       # L_desliga = 0,3 x L_liga e duração mínima 0: escolhidos na VALIDAÇÃO da simulação do dado como chega, pela regra

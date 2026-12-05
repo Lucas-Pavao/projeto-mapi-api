@@ -32,9 +32,20 @@ public final class RainAlertRules {
         return idfMmH(trYears, teMinutes) * teMinutes / 60.0;
     }
 
+    /**
+     * {@code dryCadenceMinutes}: com a janela de cancelamento seca, a leitura mais nova vale até esta idade, porque o Cemaden
+     * transmite de hora em hora sem chuva e a cada 10 min com chuva (onda 18; ADR 0037, emenda 1). 0 desliga.
+     */
     public record Params(double probOn, double probOff, int minDurationMinutes, int expiryMinutes, int cancelDryMinutes,
                          double dryMm, int eventGapMinutes, int freshnessMinutes, double trYears, double teMinutes,
-                         double hcritMm, int horizonMinutes) {}
+                         double hcritMm, int horizonMinutes, int dryCadenceMinutes) {
+        public Params(double probOn, double probOff, int minDurationMinutes, int expiryMinutes, int cancelDryMinutes,
+                      double dryMm, int eventGapMinutes, int freshnessMinutes, double trYears, double teMinutes,
+                      double hcritMm, int horizonMinutes) {
+            this(probOn, probOff, minDurationMinutes, expiryMinutes, cancelDryMinutes, dryMm, eventGapMinutes,
+                    freshnessMinutes, trYears, teMinutes, hcritMm, horizonMinutes, 0);
+        }
+    }
 
     /** Previsão do rain_v1 no ciclo. {@code failure} não nulo = sem previsão. */
     public record Forecast(Double probForte1h, Double q50_1h, Double q80_1h, Double threshold, String modelVersion,
@@ -96,13 +107,19 @@ public final class RainAlertRules {
                            Instant rainSince, Instant lastRenewedAt, UUID eventId, Instant eventLastActiveAt,
                            Integer floodInMinutes, String trigger, List<Transition> transitions, Double ageMinutes) {}
 
+    /** Leitura seca dentro da cadência horária de tempo seco do Cemaden: não é leitura velha. */
+    static boolean dryCadence(double ageMinutes, Measured m, Params p) {
+        return p.dryCadenceMinutes() > 0 && ageMinutes <= p.dryCadenceMinutes()
+                && m.rainCancelWindowMm() != null && m.rainCancelWindowMm() < p.dryMm();
+    }
+
     public static Decision decide(Instant now, Measured m, Forecast f, Bucket b, TerrainStatus terrain, Previous prev,
                                   Params p) {
         Double age = m.newestReading() == null ? null : Duration.between(m.newestReading(), now).toSeconds() / 60.0;
         SemDadoMotivo measuredFailure = null;
         if (m.newestReading() == null || age > 70) measuredFailure = SemDadoMotivo.SEM_ESTACAO_VALIDA;
         else if (m.sourceStale()) measuredFailure = SemDadoMotivo.FONTE_PARADA;
-        else if (age > p.freshnessMinutes()) measuredFailure = SemDadoMotivo.LEITURA_VELHA;
+        else if (age > p.freshnessMinutes() && !dryCadence(age, m, p)) measuredFailure = SemDadoMotivo.LEITURA_VELHA;
         else if (m.rainTeMm() == null) measuredFailure = SemDadoMotivo.SEM_ESTACAO_VALIDA;
 
         // ---------------- rain_alert ----------------
