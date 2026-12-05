@@ -709,3 +709,14 @@ Pedido: prompt da onda 19 colado pelo Lucas em 05/12. Base conferida: main de 05
   - emendas nos ADRs 0036 e 0038;
   - nota no `PRE-REGISTRO-VALIDACAO-2027.md` (o modelo replicável não vira candidato);
   - `FONTES-E-LICENCAS.md` §13, `PARAMETROS-MODELO-FISICO.md`, `API.md` §3.5 e `docs/COMO-UM-PONTO-NOVO-ENTRA.md`.
+- **Implante (05/12, 17h45–17h54 UTC):**
+  - `scripts/implantar.sh mapi-ai mapi-api`: api `d1ee994` (branch `onda19/etapa7-docs`), ia `3ba9623` (branch
+    `onda19/relatorios-datasets`). O front não mudou (`b10ce9a`).
+  - O banco foi recriado pela mudança de `restart` no compose: buraco curto no modo sombra nesse intervalo.
+  - **Conferência:**
+    - `/health` ok, com o commit certo;
+    - `/v1/relatorios` lista 17 relatórios;
+    - `/v1/datasets` lista 9 datasets, todos disponíveis;
+    - `GET /api/relatorios` sem login dá 403.
+  - Suíte da api: 630 testes, 0 falhas. Ia: 276 passando.
+  - Imagens antigas e cache de build apagados depois do rebuild.
