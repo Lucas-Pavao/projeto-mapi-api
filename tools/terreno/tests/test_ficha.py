@@ -86,3 +86,9 @@ def test_emenda1_exutorio_nao_cai_no_canal():
     (i, j), motivo = F.exutorio_regra_c(acc, np.zeros_like(acc), np.zeros_like(acc), np.ones_like(acc, bool),
                                         dist_canal=np.array([[1.0, 8.0]]))
     assert (i, j) == (0, 1) and motivo is None
+
+
+def test_emenda2_trava_da_area():
+    assert F.trava_area(781276.0, 11000.0) is True
+    assert F.trava_area(30384.0, 29000.0) is False
+    assert F.trava_area(None, 5.0) is False

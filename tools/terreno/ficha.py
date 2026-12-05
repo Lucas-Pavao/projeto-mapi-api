@@ -33,7 +33,9 @@ RAIO_DEPRESSAO_M = 5.0
 SNAP_C_M = 20.0              # regra (c) da Fase 3
 VIA_C_M = 6.0
 SNAP_SEM_VIA_M = 10.0
-FORA_DO_CANAL_M = 3.0         # emenda 1: exutório não pode ser célula de canal/rio do ESIG
+FORA_DO_CANAL_M = 3.0
+TRAVA_SNAP_M = 5.0            # emenda 2: trava da área da Fase 3, regra (a): A(20 m) / A(5 m)
+TRAVA_RAZAO = 10.0         # emenda 1: exutório não pode ser célula de canal/rio do ESIG
 MONTANTE_M = 50.0
 BACIA_JANELA_M = 2000.0      # lado da janela da bacia para o volume
 LAMINA_M = 0.15
@@ -74,22 +76,27 @@ def rua_menos_preamar(cota_rua_m: float | None) -> float | None:
     return None if cota_rua_m is None else round(cota_rua_m + DELTA_NR_M - PREAMAR_MEDIA_NR_M, 3)
 
 
-def exutorio_regra_c(acc, dist_ponto, dist_via, valido, dist_canal=None):
+def exutorio_regra_c(acc, dist_ponto, dist_via, valido, dist_canal=None, snap_m=SNAP_C_M):
     """Índice (i, j) da célula de maior acumulação a <= SNAP_C_M do ponto entre as a <= VIA_C_M de uma via; sem nenhuma,
     a de maior acumulação a <= SNAP_SEM_VIA_M. Emenda 1: células a <= FORA_DO_CANAL_M do eixo de canal/rio do ESIG ficam
     de fora (são canal, não rua). Devolve ((i, j) ou None, motivo)."""
     if dist_canal is not None:
         valido = valido & (dist_canal > FORA_DO_CANAL_M)
-    cand = valido & (dist_ponto <= SNAP_C_M) & (dist_via <= VIA_C_M)
+    cand = valido & (dist_ponto <= snap_m) & (dist_via <= VIA_C_M)
     motivo = None
     if not cand.any():
-        cand = valido & (dist_ponto <= SNAP_SEM_VIA_M)
+        cand = valido & (dist_ponto <= min(SNAP_SEM_VIA_M, snap_m))
         motivo = "SNAP_10M_SEM_VIA"
     if not cand.any():
         return None, "SEM_TERRENO"
     a = np.where(cand, acc, -1.0)
     k = int(np.argmax(a))          # empate: a primeira em ordem de linha (determinístico)
     return np.unravel_index(k, acc.shape), motivo
+
+
+def trava_area(a20, a5):
+    """Emenda 2 (trava da Fase 3): área instável se A(20 m) / A(5 m) > TRAVA_RAZAO."""
+    return a20 is not None and a5 is not None and a5 > 0 and a20 / a5 > TRAVA_RAZAO
 
 
 def bacia(ptr, alvo):
@@ -324,6 +331,11 @@ def ficha_de(p, R, vias, canais, canais_nomes, bls, tabela):
         else:
             out["area_ponto_m2"] = float(acc[exu] * RES * RES)
             mot["area_ponto_m2"] = motivo
+            e5, _ = exutorio_regra_c(acc, dp, dv, val, dc, snap_m=TRAVA_SNAP_M)
+            a5 = float(acc[e5] * RES * RES) if e5 is not None else None
+            out["area_5m_m2"] = a5
+            if trava_area(out["area_ponto_m2"], a5):
+                mot["area_ponto_m2"] = "TRAVA_AREA"
             mm = val & (dp <= MONTANTE_M)
             out["area_montante_50m_m2"] = float(acc[mm].max() * RES * RES)
             b = bacia(np.rint(ptr).astype(np.int64), exu)
@@ -407,7 +419,7 @@ def cmd_pontos():
         linhas.append({"slug": p["slug"], "latitude": p["latitude"], "longitude": p["longitude"], **f})
         print(p["slug"], {k: f[k] for k in COLUNAS}, flush=True)
     os.makedirs(os.path.dirname(saida), exist_ok=True)
-    campos = ["slug", "latitude", "longitude"] + COLUNAS + ["canal_nome", "bacia_toca_janela"] + [f"{c}_motivo" for c in COLUNAS]
+    campos = ["slug", "latitude", "longitude"] + COLUNAS + ["canal_nome", "bacia_toca_janela", "area_5m_m2"] + [f"{c}_motivo" for c in COLUNAS]
     with open(saida, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=campos, extrasaction="ignore", lineterminator="\n")
         w.writeheader()

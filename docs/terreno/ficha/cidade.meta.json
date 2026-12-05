@@ -1,0 +1,17 @@
+{
+ "a_rede_m2": 2000000.0,
+ "gdal": "3.10.0",
+ "imagem_gdal": "ghcr.io/osgeo/gdal:ubuntu-small-3.10.0@sha256:383e17c221d48031c5ac4fe7500d95adccb05d719a9685542c1e8d2d84ef50e0",
+ "rasters": {
+  "acc2.tif": "42ea14282254b21e6138faf965c6cf131ba7e6176692423703997e72075fb30c",
+  "dem2.tif": "f10f67133b7864174c71aea05747554dce6d1ffac9e4d228fd0c845e7234e826",
+  "fill2.tif": "3c1e8dea3103c28a514c6238e01fa630a0817c6366a1133cdbd83a4e4f7358ff",
+  "hand2.tif": "d9e5cebfe2f60a678f22c95c901f933221a2ea939462da5d0184772178b805d2",
+  "ptr2.tif": "7a7e3864533f0cd8b2deab94a53eb51ba76604080a383a684dd7201823b37d45",
+  "slope2.tif": "264c8be9430e49e5ad7c50ff899d6e19e838b3d582ee1c44e0cb2888ee202da3"
+ },
+ "res_m": 2.0,
+ "vrt": "/terreno/mosaico.vrt",
+ "vrt_sha256": "100e44ae18b3c714092f9ce31b73cb7bc4772db35b5f681a53bb5a8b26592d47",
+ "whitebox": "WhiteboxTools v2.4.0 (c) Dr. John Lindsay 2017-2023"
+}

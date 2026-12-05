@@ -56,3 +56,52 @@
 - Não usa nome de ponto, notícia nem rótulo.
 - Não corrige nada por ponto.
 - O cano do cadastro e a cota de fundo ficam de fora: estão vazios em mais de 90% da cidade (`RELATORIO-PREENCHIMENTO.md`).
+
+## 5. Emendas feitas depois de olhar Ibura (piloto), valendo para todos
+
+- **Emenda 1:** o exutório da regra (c) não pode cair a ≤ 3 m do eixo de canal ou rio do ESIG. Fora da cobertura do ESIG do
+  Recife, o canal sai como `SEM_CADASTRO_MA`, e não como `SEM_CANAL_1KM`. Em Ibura, isso não mudou nada: o canal fica a 32 m
+  das células em questão.
+- **Emenda 2 (trava da área da Fase 3):**
+  - grava-se também `area_5m_m2` (exutório a ≤ 5 m);
+  - se A(20 m) / A(5 m) > 10, `area_ponto_m2_motivo = TRAVA_AREA`;
+  - o mesmo limite de 10 de `tools/terreno/trava_area.py`.
+- Saída depois das emendas: `docs/terreno/ficha/ficha.csv` (SHA-256 `32b88aa0…`). Duas execuções dão o mesmo arquivo.
+
+## 6. Os 5 pontos (05/12/2026), lado a lado com o que já se sabia
+
+| Ponto | Ficha automática | O que já se sabia | Confere? |
+|---|---|---|---|
+| Ibura | rua 1,31 m; depressão 0,28 m; área 781 mil m² (**TRAVA**), 10,9 mil m² a 5 m; HAND 0,78 m; canal Cabeceira do Aeroporto a 13,4 m; rua 0,05 m acima da preamar média; 8 bocas de lobo a 100 m; bomba SIM | rua 1,31 m; canal a 13 m, rua 5 cm abaixo da margem (`CANAIS-LEVANTAMENTO.md`); regra (c) a 1 m = 10.879 m², trava 111 (`area_regras.csv`); soleira genérica 0,529 m → HAND 0,78 m (`generico.json`); 3 bombas (literatura) | sim, com a trava |
+| Mascarenhas | rua 2,18 m; depressão 0,28 m; área 30,4 mil m²; 100 m³ até 15 cm; HAND 0,72 m; canal da Malária a 497 m | depressão 0,197 m no pixel e 0,28 m a 5 m (`ONDA16-FASE3-PONTOS.md`); 40.159 m² e 113 m³ (`fase15/checagem_mascarenhas.md`); canal a 496 m | sim |
+| Derby | rua 2,43 m; sem depressão (0,003 m); área 4,8 mil m² (**TRAVA**, 28 m² a 5 m); canal Derby–Tacaruna a 24 m; bomba e comporta SIM | depressão 0; trava 415 (`ALINHAMENTO-PONTOS.md`); canal a 23,9 m; comportas e 6 bombas (literatura) | sim |
+| CIn | rua 7,68 m; área 85,6 mil m²; HAND 3,77 m; canal do Cavouco a 231 m; 0 bocas de lobo a 100 m | regra (c) 82.483 m²; boca de lobo mais próxima a 105 m (`area_regras.csv`); canal a 231 m | sim |
+| Jaboatão | rua 41,6 m; HAND 4,59 m; drenagem a 254 m; `SEM_CADASTRO_MI` e `SEM_CADASTRO_MA` | fora do ESIG do Recife; ponto em revisão pela posição | sim (sem cadastro) |
+
+## 7. Discordâncias em Ibura e o que virou cada uma
+
+1. **Área 781 mil m² contra 10,9 mil m² a 1 m:**
+   - as células de maior acumulação a ≤ 20 m são da pista oposta da Av. Recife, 19 cm mais baixa, a 19 m do ponto, onde corre
+     o escoamento de uma bacia de 0,78 km²;
+   - na grade de 2 m, o raio de 20 m alcança essa pista; na de 1 m, não alcançava;
+   - **virou a emenda 2 (trava)** e a limitação abaixo. Os modelos das etapas 3 e 4 não usam `area_ponto_m2` quando travada;
+     usam `area_5m_m2` e `area_montante_50m_m2`.
+2. **Volume até 15 cm de 5.890 m³ contra os 5,9 m³ da Fase 14:**
+   - é a mesma causa: a bacia do exutório travado inclui a pista oposta;
+   - **limitação declarada.** `vol_15cm_m3` só vale onde a área não está travada.
+3. **Desnível até o canal de 0,21 m contra 0,40 m (rua − leito, `canais_pontos.csv`):**
+   - o leito aqui é o menor valor do MDT a ≤ 10 m do ponto projetado no eixo do MA_c2; lá era a menor cota a meia largura do
+     eixo do trecho;
+   - o canal é coberto em parte, e o MDT vê a laje;
+   - **limitação declarada.**
+4. **Bombas:** a ficha marca SIM pelo nome do canal. A posição exata da estação na avenida não tem fonte (pedidos 06 e 12).
+   **Limitação.**
+5. **Bolsão e maré:**
+   - a rua fica 0,05 m acima da preamar média (2,082 m NR), o que é coerente com "a maré sozinha alaga a Av. Recife" (EMLURB,
+     citada no relatório de 05/12);
+   - com o viés de −0,37 m do ADR 0009, ficaria abaixo;
+   - **limitação** (datum).
+
+## 8. Conferência na rua
+
+Campos novos da ficha de campo: `docs/campo/FICHA-BOCAS-DE-LOBO.md`, seção 6.
