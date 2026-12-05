@@ -563,17 +563,37 @@ Um branch e um PR por fase, nos três repositórios; modo sombra ligado a onda i
   - Os ciclos seguem de 3 em 3 minutos. A IA está ok (`rain_v1`, `flood_reg_v3`) e o front responde 200.
 - O `gh` 2.86 segue saindo com código 1 e sem saída. As chamadas foram feitas pela API REST com `curl`.
 
-**Implante da IA nova em 01/12/2026 (pedido do Lucas: "pode limpar as imagens e implantar a ia nova"):**
-- **Main locais:** os três repositórios foram atualizados por fast-forward depois dos merges feitos pelo Lucas: api `4724059`, ia `7202b30`
-  e front `0ec8b32`.
-- **Limpeza:** os 17 GB de imagens sem contêiner registrados antes já não existiam; das 8 imagens, 7 estão em uso pela pilha.
-  - Removidas a `testcontainers/ryuk:0.12.0` e todo o cache de build (9,98 GB).
-  - O disco passou de 5,3 GB livres para 13 GB.
-- **Antes do implante:** pytest da ia na main, 259 passaram. A ia não tem CI.
-- **Implante:** `scripts/implantar.sh mapi-ai`, das 11h43 às 11h51 UTC. O `/health` mostra `code_version` `7202b30`, sem alteração local.
-  - Sem TensorFlow na imagem, que caiu de 6,57 GB para 3,85 GB.
-  - `rain_shadow_version` = `rain_v3`.
-- **Achado:** desde a subida das 11h28, a API chamava `/v1/forecast/rain/sombra` e a IA antiga respondia 404 (72 vezes).
-  - Com a IA nova, essa rota responde 200, e não houve 404 depois do implante.
-  - O `rain_v3` em sombra começa a contar a partir de 01/12 às 11h52 UTC.
-- **Ainda em aberto:** a previsão de chuva dá 422 (série curta depois do buraco) até completar 6 h de série desde a subida.
+### Onda 17 — tela Modelo, troca de pele e ajustes do front (01/12/2026)
+
+Pedido: `PROMPT-front-modelo-01-12.md`, com `DESIGN.md` e `PRODUCT.md` (base: main de 01/12; front `0ec8b32`, api `4724059`,
+ia `7202b30`).
+
+- **PARE 1 (números do relatório antes de desenhar):** `modelo_card.json` gerado por `projeto-mapi-ai/scripts/modelo_card.py`
+  (chamado pelo `cartoes_modelo.py`), sem número digitado. Divergências do prompt, valendo o relatório:
+  - Mascarenhas no ar é a regra B: 21,7 dias de alerta por ano contra 11,3 de chuva forte (não passa); o 77,6 é da regra anterior.
+  - Derby, segunda rodada: 9,7 dias, não 3,4.
+  - A chuva do ponto no ciclo já é `MAIS_PROXIMA` (`application.yml`): a pílula "troca do padrão: decisão do Lucas" saiu.
+  - A regra C é o modo da limpeza no código (`Fisica.Ponto.limpezaModo`): uma coluna "C · Limpeza".
+- **Decisões do Lucas (01/12):**
+  - PARE 2: o índice caixa branca **não** aparece para quem não é ADMIN (aval do orientador pendente, ADR 0031).
+  - "os outros dois faça a melhor opção": Mascarenhas com 21,7 (regra no ar); C e limpeza numa coluna só.
+  - O visual do `DESIGN.md` não estava no código: "Trocar a pele do app agora". Canvas v55 inacessível (só pelo `/design-sync`):
+    "Sigo pelo texto".
+- **Troca de pele** (front #35): tokens novos nos dois temas, claro como padrão; Poppins pelo npm (sem Google Fonts); cartões de
+  20 px com sombra; barra branca com pílula escura; rótulos sem caixa alta. `tools/contrast.mjs`: 42 pares passam nos dois
+  temas. **Desvio:** teal do claro `#14b8a6` → `#0d9488` (2,49:1 no cartão branco).
+- **Tela Modelo** (front #36, empilhado): 5 abas pelo cartão; acerto dos 30 dias mantido em Detalhes; sai o cartão de 20/11.
+- **Ajustes** (front #37, empilhado): faixa "Hoje" do card do ponto, aba Por quê no visual novo, faixa âmbar do simulador,
+  fonte do app dentro do mapa. Tabelas: nenhum `map` em `<tbody>` sem `<tr key>`; teste novo segura isso.
+- **Testes:** ia 263 (pytest); front: vitest 663, lint sem erros, `tsc -b`, build; Playwright `e2e/modelo.spec.ts` (3 abas a
+  1440 e 390 px, axe com contraste) com 4 passando. O Playwright do Modelo precisa do Vite com `VITE_MSW_ROLE=ADMIN`.
+- **PRs:** ia #35; front #35 → #36 → #37 (empilhados, nessa ordem de merge). Sem merge.
+- **Fidelidade ao canvas (01/12, pedido do Lucas: pranchas em `~/Downloads/MAPi — Telas-png` e o artifact do canvas):** tokens copiados
+  do `tokens.css` do canvas; Modelo, barra e card do ponto pela prancha (front #37). Depois "continua e edita todas as telas": oito
+  agentes em paralelo, um por grupo de telas, com pastas exclusivas; front #38, empilhado. Fora por falta de dado/endpoint:
+  geocodificação, canais e destinatários, ações de ingestão, parâmetros do balde (ADR 0014), online/offline, foto do relato, série de 10 min.
+  Contraste: a pílula `.st.pr` do canvas fica abaixo de AA no claro; o texto foi escurecido um tom. vitest 663, Playwright do Modelo 4/4.
+- **Implante do front a partir do branch (01/12, 17h39–17h46 UTC; pedido do Lucas):** `scripts/implantar.sh mapi-front` com o
+  front em `onda17/telas-canvas` (`3b85fd8`, PRs #35 a #38 ainda sem merge). O `up --build` recriou também a api (`0c46575`, main +
+  docs) e a ia (`c9e4c43`, main + scripts/testes): sem mudança de serviço. Buraco do modo sombra de 17h45:12 a 17h46:55 UTC.
+  Para voltar ao visual antigo: implantar o front a partir da main.
