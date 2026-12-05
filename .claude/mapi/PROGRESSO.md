@@ -597,3 +597,48 @@ ia `7202b30`).
   front em `onda17/telas-canvas` (`3b85fd8`, PRs #35 a #38 ainda sem merge). O `up --build` recriou também a api (`0c46575`, main +
   docs) e a ia (`c9e4c43`, main + scripts/testes): sem mudança de serviço. Buraco do modo sombra de 17h45:12 a 17h46:55 UTC.
   Para voltar ao visual antigo: implantar o front a partir da main.
+
+### Onda 18 — Ibura: maré, bombas e o que falta para uma previsão mínima (05/12/2026)
+
+Pedido do Lucas: "vamos fazer o que é dito aqui", sobre um relatório de pesquisa colado na sessão ("MAPi – Ibura (Av. Recife):
+o que falta…"). Branches: api `onda18/ibura-mare-bombas` (empilhado sobre `onda17/progresso-tela-modelo`), ia `onda18/ibura-v0`
+(sobre a main). O plano contra o que já existia está em `docs/IBURA-PLANO-0812.md`.
+
+- **Pilha parada de novo:** de 01/12 18h53 UTC (desligamento da máquina às 15h53 local) a 05/12 ~14h UTC, com `restart: no`.
+  É o quarto buraco do modo sombra e o maior (~3 dias e 19 h). Subida sem rebuild (`docker start`) e `docker update --restart
+  unless-stopped` nos 6 contêineres; depois, `restart: unless-stopped` e healthcheck da ia no `docker-compose.yml`.
+- **"SEM DADO" em Ibura (decisão minha, ADR 0037 emenda 2):** de 28/11 a 01/12, 56% dos ciclos de Ibura e Mascarenhas, 64% do
+  Derby e 14% do CIn ficaram em `LEITURA_VELHA`. A causa é que o Cemaden manda uma leitura por hora com tempo seco. Agora, com
+  os últimos 30 min secos, a leitura vale até 70 min (`mapi.alerta.dry-cadence-minutes`). O fallback em cadeia do relatório não
+  foi feito: Ibura tem 7 estações a até 5 km, todas com a mesma cadência.
+  - Mudança de regra do modo sombra antes do congelamento; o relatório semanal separa antes e depois.
+- **Ibura v0** (pré-registro `docs/PRE-REGISTRO-IBURA-V0.md`, commit `40e62cf`, gravado antes de rodar; ia
+  `reports/ibura_v0/`): **resultado negativo.**
+  - Maré máxima nas 6 h seguintes: razão 0,70 por 0,5 m (IC95 0,28–2,07).
+  - A v0 fica abaixo da regra de 25 mm/6 h em PR-AUC: −0,042 (IC95 −0,095 a −0,001).
+  - 38 positivos, todos com chuva (≥ 19,7 mm/6 h): o rótulo diário não tem como mostrar maré.
+- **Escada nos 8 eventos de notícia** (`docs/CATALOGO-EVENTOS-IBURA.md`; catálogo, não rótulo):
+  - 24/04/2026 **não** é "sem chuva": 92 mm nas 24 h anteriores, e a preamar de 1,86 m fica abaixo da mediana de 2,10 m;
+  - o único dia seco (11/07/2022) é a pane das bombas;
+  - a R60 disparou em 2 de 7 eventos com chuva e a regra de 6 h em 6 de 7;
+  - um limiar "só maré" de 1,86 m dispararia em 223 dias por ano.
+- **Feeds "Dados Vivos" do CKAN** (156, SEDEC solicitações e vistorias): **parados** desde 23/01/2025, 29/03/2023 e
+  25/10/2021, contra a descrição "dia atual". Arquivador ligado mesmo assim (V54, a cada 15 min, grava só quando o SHA muda);
+  ver `docs/extratos/ckan-dados-vivos.md`.
+- **Coluna `ckanOccurrenceSameDay` falsa nas 4.408 linhas:** `occurrence_point_match` está vazia. Não recarreguei, porque o
+  raio de casamento é decisão de critério (ADR 0025). **Pendente: Lucas.**
+- **Pedidos LAI:** 12 (operação das bombas da Av. Recife) e 13 (CTTU, COP e Waze) novos; 10 ampliado com o histórico de avisos.
+  Nada enviado.
+- **Apresentação:** seções 6 e 6a no `docs/APRESENTACAO-0812.md`.
+- **Testes:**
+  - api: 625 na suíte inteira, com 1 falha esperada (o teste de integração usava leitura seca de 30 min para provocar
+    `LEITURA_VELHA`); corrigido, e caso seco acrescentado. `AlertaIntegrationTest` 7/7, `RainAlertRulesTest` 32/32,
+    `CkanVivoArchiveServiceImplTest` 2/2, ArchUnit 6/6.
+  - ia: `test_ibura_escada.py` 3/3.
+- **Implante:** só a api (`docker compose up -d --build --no-deps mapi-api`, 14h22 UTC), commit `0254767` do branch. A ia e o
+  front ficam como estavam (front ainda em `onda17/telas-canvas`).
+- **PRs:** não abertos.
+- **Conferência pós-implante (14h25 UTC):**
+  - V54 aplicada; o arquivador gravou os 3 CSVs com o mesmo SHA do download manual (`e26f80dd…`, `38f27586…`, `0e1fb9ec…`).
+  - Nos primeiros ciclos, Ibura, Derby, CIn e Mascarenhas estão em `NENHUM`.
+  - Jaboatão segue em `SEM_ESTACAO_VALIDA`: problema à parte, sem estação válida a 5 km.
