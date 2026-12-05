@@ -7,6 +7,9 @@ services:
     # está no dump conferido ../snapshots/tide_db-2026-11-08-pre-recarga.dump (SHA-256 no .sha256 ao lado).
     image: timescale/timescaledb-ha:pg16.15-ts2.30.2
     container_name: mapi-db
+    # Volta sozinho depois de reiniciar a máquina (a pilha ficou parada de 01/12 18h53 a 05/12 ~14h UTC com
+    # "restart: no"; PROGRESSO, onda 18). "docker compose stop" continua parando de vez.
+    restart: unless-stopped
     environment:
       - POSTGRES_DB=mapi_db
       - POSTGRES_USER=mapi_user
@@ -31,6 +34,7 @@ services:
         GIT_COMMIT: ${AI_GIT_COMMIT:-unknown-build-without-git}
         GIT_DIRTY: ${AI_GIT_DIRTY:-unknown}
     container_name: mapi-ai
+    restart: unless-stopped
     environment:
       - DB_HOST=postgres
       - DB_PORT=5432
@@ -41,6 +45,13 @@ services:
     ports:
       # Só localhost: a API chama a IA pela rede interna do compose (mapi-ai:8000).
       - "127.0.0.1:8000:8000"
+    healthcheck:
+      # Sem curl na imagem: o próprio Python lê o /health.
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
     depends_on:
       postgres:
         condition: service_healthy
@@ -54,6 +65,7 @@ services:
         GIT_DIRTY: ${GIT_DIRTY:-unknown}
         GIT_BRANCH: ${GIT_BRANCH:-unknown}
     container_name: mapi-api
+    restart: unless-stopped
     environment:
       - POSTGRES_URL=jdbc:postgresql://postgres:5432/mapi_db
       - POSTGRES_USER=mapi_user
@@ -116,6 +128,7 @@ services:
   prometheus:
     image: prom/prometheus:v2.55.1
     container_name: mapi-prometheus
+    restart: unless-stopped
     # Comando completo do entrypoint padrão da imagem + --web.enable-remote-write-receiver:
     # necessário pro k6 (serviço abaixo) empurrar métricas de load test direto via remote-write,
     # sem precisar de um segundo scrape target.
@@ -145,6 +158,7 @@ services:
   grafana:
     image: grafana/grafana:11.3.1
     container_name: mapi-grafana
+    restart: unless-stopped
     environment:
       - GF_SECURITY_ADMIN_USER=${GRAFANA_ADMIN_USER:-admin}
       # Mesmo padrão do JWT_SECRET acima: valor só para o stack local de desenvolvimento. Em
@@ -232,6 +246,7 @@ services:
         GIT_COMMIT: ${FRONT_GIT_COMMIT:-unknown-build-without-git}
         GIT_DIRTY: ${FRONT_GIT_DIRTY:-unknown}
     container_name: mapi-front
+    restart: unless-stopped
     # Tiles da camada de terreno (ADR 0008): o .pmtiles (≈ 21 MB) fica fora da imagem (.dockerignore) e
     # é servido pelo nginx em /terrain/ a partir deste volume somente leitura. Gerar com
     # tools/terreno/run.sh tiles e copiar para ../projeto-mapi-front/public/terrain/.
