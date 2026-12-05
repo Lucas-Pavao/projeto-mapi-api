@@ -85,9 +85,34 @@ Não rodou. O bloco C dependia de a leitura do radar passar na conferência.
 - **`rain_v3`** (estação mais próxima, `reports/rain_v3/RELATORIO.md`): 4 de 13 eventos avisados e antecedência mediana de 0 min
   (0 a 10), contra 19 de 28 e 20 min do `rain_v1`.
 - **Radar da APAC lido pela imagem** (seção 3): acerto 0,06 contra o critério de 0,7.
+- **Ibura v0, chuva × maré prevista** (onda 18, `projeto-mapi-ai/reports/ibura_v0/RELATORIO.md`; pré-registro
+  `docs/PRE-REGISTRO-IBURA-V0.md`, gravado antes de rodar): maré máxima nas 6 h seguintes sem efeito (razão 0,70 por 0,5 m,
+  IC95 0,28 a 2,07). A v0 fica abaixo da regra de 25 mm em 6 h em PR-AUC (−0,042, IC95 −0,095 a −0,001). Ajuste dentro da
+  amostra, não validação.
+
+## 6a. Ibura: o que alaga a Av. Recife (onda 18)
+
+Resumo em `docs/IBURA-PLANO-0812.md`; eventos em `docs/CATALOGO-EVENTOS-IBURA.md`.
+
+- **Verificado com dado:**
+  - os 38 dias-ponto da Defesa Civil têm todos chuva (≥ 19,7 mm em 6 h);
+  - nos 8 eventos de notícia, 7 têm chuva longa (37 a 212 mm em 24 h);
+  - o único dia seco (11/07/2022) foi pane das bombas, com maré comum;
+  - em 24/04/2026, que a notícia trata como "sem chuva", caíram 92 mm na noite anterior, e a preamar (1,86 m) ficou abaixo
+    da mediana.
+- **Hipótese, sem dado para testar:** a maré alta atrasa o esvaziamento do bolsão pela saída para o Tejipió (EMLURB, citada
+  no relatório). O rótulo diário a 2 km não separa isso.
+- **A R60 disparou em 2 de 7 eventos com chuva**, e a regra de 6 h em 6 de 7. Isso vale como argumento para fechar a R60 com
+  o orientador.
+- **O que falta é dado, não modelo:** o registro de operação das bombas (pedido 12) e o rótulo com hora (pedidos 05 e 13).
+  Os feeds "tempo real" do 156/SEDEC estão parados desde 2021–2025 (`docs/extratos/ckan-dados-vivos.md`). Mesmo assim, há
+  um arquivador ligado (V54).
+
+![Curva da v0-A: P(registro) por chuva de 6 h em três níveis de maré](../../projeto-mapi-ai/reports/ibura_v0/curva_chuva_mare.png)
 
 ## 7. Depois de 08/12
 
+- Pedidos 12 (operação das bombas da Av. Recife) e 13 (CTTU, COP e Waze), rascunhados em 05/12; não enviados.
 - Pedido 10 à APAC (`docs/pedidos/10-apac-duas-unas-limiares-e-fuso.md`, item 4; ainda não enviado):
   - legenda oficial em mm/h ou dBZ;
   - geometria da imagem;

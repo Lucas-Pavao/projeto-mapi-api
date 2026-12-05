@@ -21,6 +21,11 @@ public class AlertaProperties {
     private boolean shadow = true;
     /** Frescor do alerta (item 2.2): leitura mais nova do ponto com no máximo 15 min. Os 70 min servem à série. */
     private int freshnessMinutes = 15;
+    /**
+     * Onda 18 (ADR 0037, emenda 1): com os últimos 30 min secos, a leitura vale até 70 min (o Cemaden manda de hora em hora
+     * sem chuva). 0 volta à regra só dos 15 min.
+     */
+    private int dryCadenceMinutes = 70;
 
     private Rain rain = new Rain();
     private Capacity capacity = new Capacity();

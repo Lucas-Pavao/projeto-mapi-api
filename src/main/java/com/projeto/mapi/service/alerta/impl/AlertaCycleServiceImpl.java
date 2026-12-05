@@ -449,7 +449,7 @@ public class AlertaCycleServiceImpl implements AlertaCycleService {
                 rp.getProbOff() == null ? Double.NaN : rp.getProbOff(), rp.getMinDurationMinutes(), rp.getExpiryMinutes(),
                 rp.getCancelDryMinutes(), rp.getDryMm(), rp.getEventGapMinutes(), props.getFreshnessMinutes(),
                 props.getCapacity().getTrYears(), props.getCapacity().getTeMinutes(), props.getFlood().getHcritMm(),
-                props.getFlood().getHorizonMinutes());
+                props.getFlood().getHorizonMinutes(), props.getDryCadenceMinutes());
     }
 
     private static Double nan(double v) {

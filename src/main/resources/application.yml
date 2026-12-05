@@ -322,6 +322,8 @@ mapi:
     # ADR 0026. Modo sombra ligado: só o Lucas desliga.
     shadow: ${ALERTA_SHADOW:true}
     freshness-minutes: 15
+    # Cadência seca (onda 18, ADR 0037 emenda 1): últimos 30 min secos = leitura vale até 70 min. 0 desliga.
+    dry-cadence-minutes: ${ALERTA_DRY_CADENCE_MINUTES:70}
     rain:
       # L_liga: nulo = o limiar de maior CSI que a IA devolve (1 h: 0,1055, models/v4/rain/metadata.json).
       # L_desliga = 0,3 x L_liga e duração mínima 0: escolhidos na VALIDAÇÃO da simulação do dado como chega, pela regra
@@ -369,6 +371,10 @@ mapi:
     # Gravação das imagens do radar da APAC (V33). Volume próprio montado em /data/radar (docker-compose).
     enabled: ${RADAR_COLLECTOR_ENABLED:true}
     directory: ${RADAR_DIRECTORY:/data/radar}
+  # Feeds "Dados Vivos" do CKAN do Recife (onda 18, V54): 156 EMLURB, SEDEC solicitações e vistorias. Guarda o conteúdo
+  # quando muda. Em 05/12/2026 os três estavam parados (docs/extratos/ckan-dados-vivos.md).
+  ckan-vivo:
+    enabled: ${CKAN_VIVO_ENABLED:true}
   ingestion:
     # Cemaden PED (ADR 0021): credenciais só pelo ambiente, nunca versionadas (como ANA_IDENTIFICADOR/ANA_SENHA).
     cemaden-ped:
