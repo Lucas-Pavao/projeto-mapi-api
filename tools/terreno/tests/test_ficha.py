@@ -79,3 +79,10 @@ def test_bomba_so_com_canal_da_tabela_e_perto():
 def test_distancia_a_segmentos_e_projecao():
     d, k, proj = F.dist_ponto_segmentos(1.0, 2.0, [(0.0, 0.0, 10.0, 0.0), (0.0, 5.0, 10.0, 5.0)])
     assert d == pytest.approx(2.0) and k == 0 and proj == (1.0, 0.0)
+
+
+def test_emenda1_exutorio_nao_cai_no_canal():
+    acc = np.array([[900.0, 40.0]])                  # a célula de 900 é o canal ao lado da rua
+    (i, j), motivo = F.exutorio_regra_c(acc, np.zeros_like(acc), np.zeros_like(acc), np.ones_like(acc, bool),
+                                        dist_canal=np.array([[1.0, 8.0]]))
+    assert (i, j) == (0, 1) and motivo is None

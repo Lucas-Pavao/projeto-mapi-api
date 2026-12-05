@@ -33,6 +33,7 @@ RAIO_DEPRESSAO_M = 5.0
 SNAP_C_M = 20.0              # regra (c) da Fase 3
 VIA_C_M = 6.0
 SNAP_SEM_VIA_M = 10.0
+FORA_DO_CANAL_M = 3.0         # emenda 1: exutório não pode ser célula de canal/rio do ESIG
 MONTANTE_M = 50.0
 BACIA_JANELA_M = 2000.0      # lado da janela da bacia para o volume
 LAMINA_M = 0.15
@@ -73,9 +74,12 @@ def rua_menos_preamar(cota_rua_m: float | None) -> float | None:
     return None if cota_rua_m is None else round(cota_rua_m + DELTA_NR_M - PREAMAR_MEDIA_NR_M, 3)
 
 
-def exutorio_regra_c(acc, dist_ponto, dist_via, valido):
+def exutorio_regra_c(acc, dist_ponto, dist_via, valido, dist_canal=None):
     """Índice (i, j) da célula de maior acumulação a <= SNAP_C_M do ponto entre as a <= VIA_C_M de uma via; sem nenhuma,
-    a de maior acumulação a <= SNAP_SEM_VIA_M. Devolve ((i, j) ou None, motivo)."""
+    a de maior acumulação a <= SNAP_SEM_VIA_M. Emenda 1: células a <= FORA_DO_CANAL_M do eixo de canal/rio do ESIG ficam
+    de fora (são canal, não rua). Devolve ((i, j) ou None, motivo)."""
+    if dist_canal is not None:
+        valido = valido & (dist_canal > FORA_DO_CANAL_M)
     cand = valido & (dist_ponto <= SNAP_C_M) & (dist_via <= VIA_C_M)
     motivo = None
     if not cand.any():
@@ -197,7 +201,8 @@ def cmd_cidade():
               ("str2.tif", ["-r=ExtractStreams", "--flow_accum=acc2.tif", "-o=str2.tif",
                             f"--threshold={int(A_REDE_M2 / (RES * RES))}"]),
               ("hand2.tif", ["-r=ElevationAboveStream", "--dem=fillfix2.tif", "--streams=str2.tif", "-o=hand2.tif"])]
-    for saida, args in passos:
+    prontos = all(os.path.exists(f"{CID}/{t}") for t in ("fill2.tif", "ptr2.tif", "acc2.tif", "hand2.tif"))
+    for saida, args in ([] if prontos else passos):
         if not os.path.exists(f"{CID}/{saida}"):
             print("whitebox:", args[0], flush=True)
             wb(*args)
@@ -312,7 +317,8 @@ def ficha_de(p, R, vias, canais, canais_nomes, bls, tabela):
         if not r5.any():
             mot["prof_depressao_m"] = "SEM_TERRENO"
         dv = dist_via_grade(X2, Y2, vias, x, y, SNAP_C_M + VIA_C_M + 5)
-        exu, motivo = exutorio_regra_c(acc, dp, dv, val)
+        dc = dist_via_grade(X2, Y2, canais, x, y, SNAP_C_M + FORA_DO_CANAL_M + 5)
+        exu, motivo = exutorio_regra_c(acc, dp, dv, val, dc)
         if exu is None:
             falta(["area_ponto_m2", "area_montante_50m_m2", "vol_15cm_m3", "hand_m", "dist_drenagem_m"], "SEM_TERRENO")
         else:
@@ -341,10 +347,14 @@ def ficha_de(p, R, vias, canais, canais_nomes, bls, tabela):
         out["declividade_pct_50m"] = round(float(sl[ms].mean()), 2) if ms.any() else None
         if not ms.any():
             mot["declividade_pct_50m"] = "SEM_TERRENO"
-    # canal
+    # canal (emenda 1: fora da cobertura do ESIG do Recife, "sem cadastro", não "sem canal")
+    out["bl_100m"], mot["bl_100m"] = conta_bl(x, y, bls, BL_RAIO_M, BL_COBERTURA_M)
     d, k, proj = dist_ponto_segmentos(x, y, canais)
     nome = canais_nomes[k] if k is not None else None
-    if d is None or d > CANAL_MAX_M:
+    if mot["bl_100m"] == "SEM_CADASTRO_MI":
+        falta(["dist_canal_m", "desnivel_canal_m"], "SEM_CADASTRO_MA")
+        nome = None
+    elif d is None or d > CANAL_MAX_M:
         falta(["dist_canal_m", "desnivel_canal_m"], "SEM_CANAL_1KM")
         nome = None
     else:
@@ -357,7 +367,6 @@ def ficha_de(p, R, vias, canais, canais_nomes, bls, tabela):
         else:
             mot["desnivel_canal_m"] = "SEM_TERRENO"
     out["canal_nome"] = nome
-    out["bl_100m"], mot["bl_100m"] = conta_bl(x, y, bls, BL_RAIO_M, BL_COBERTURA_M)
     out["bomba_comporta"] = bomba_comporta(nome, out["dist_canal_m"], tabela)
     for c in COLUNAS:
         out[f"{c}_motivo"] = mot[c]
