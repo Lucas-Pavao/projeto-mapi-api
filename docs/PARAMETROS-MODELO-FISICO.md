@@ -158,3 +158,11 @@ Ação proposta: pedido formal à EMLURB/SESAN (via Lei de Acesso à Informaçã
 2. Capacidade da galeria e soleira: varrer a faixa "sem fonte" e reportar o balde como família de curvas, não como um ponto.
 3. Se C e CN forem usados juntos, escolher um (C no balde racional; CN se o balde usar perda inicial). Não aplicar C e Ia ao mesmo tempo sem justificar.
 4. Nenhum dos valores acima pode ser recalibrado com os positivos de teste; calibração só no treino, e o balde só entra como feature se isso for respeitado (MODELAGEM-IA, A.2.1).
+
+
+## Onda 19 — parâmetros da ficha do lugar e do modelo replicável
+
+- **Ficha:** todos os números (raios, A_rede de 2,0 km², trava de 10, preamar média de 2,082 m NR, Δ = 0,821 m) estão em
+  `docs/FICHA-DO-LUGAR.md`, com a fonte, e no `ficha.meta.json`.
+- **Modelo replicável:** a forma, os priors e os coeficientes finais estão em
+  `docs/PRE-REGISTRO-MODELO-REPLICAVEL.md` e `projeto-mapi-ai/models/replicavel/`. O modelo não foi adotado (ADR 0039).
