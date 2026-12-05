@@ -34,6 +34,9 @@ uso, com citação da fonte, os dados abertos da APAC. Peço três esclareciment
    c. **Termo de uso:** se as imagens podem ser guardadas e citadas numa dissertação, e se figuras derivadas podem ser
       publicadas.
    d. **Histórico do CAPPI:** se há arquivo das imagens (ou da grade) anteriores a novembro de 2026 para download, e o endereço.
+5. **Avisos meteorológicos** (acrescentado em 2026-12-05, onda 18): o histórico dos avisos emitidos pela APAC para a Região
+   Metropolitana do Recife de 2021 até hoje (nível Observação, Atenção ou Alerta; data e hora de emissão e de validade;
+   municípios), em CSV, se existir. Serve para medir quanto antes o aviso da véspera chegou nos dias de alagamento.
 
 Os dados serão citados com a fonte na dissertação. Obrigado(a).
 
