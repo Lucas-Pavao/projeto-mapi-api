@@ -21,6 +21,7 @@ nível lá fora confirmadas pelo Lucas contra a formulação do modelo estocást
 | Ficha | Unidade discreta da rede de Petri e do balde: 1 ficha = 5 mm de lâmina/volume equivalente. Não é o degrau de 5 cm da curva cota-volume (ver nota abaixo). | 5 mm | — |
 | Lâmina máxima do dia (`S`) | `S(p, d) = máx` de `h_p(t)` sobre as horas do dia local `d`, em mm. Alerta do balde: `S ≥ h_crit`. | mm | — (modelo) |
 | Razão de demanda (`R`) | `R(p, d) = máx` de `P(t)` no dia ÷ `(f · i_T)`. Desempate do escore lexicográfico quando `S = 0`. | — | — (modelo) |
+| Ficha do lugar | Tabela de descritores de terreno e drenagem de uma coordenada, calculada pela mesma receita para qualquer ponto (`tools/terreno/ficha.py`, onda 19). Não confundir com a ficha da rede de Petri (5 mm). | — | — |
 | Lâmina crítica (`h_crit`) | Lâmina a partir da qual o ponto é contado como alagamento: 15 cm (= 30 fichas), faixa 10–30 cm (PARAMETROS, linha 9). | cm (= 30 fichas) | — (modelo) |
 | Fração da capacidade (`f`) | Fração da capacidade de projeto da galeria: `q_p = f · C · i_T · A_p / 1000`. Valor central 1,0, hipótese declarada (`[sem fonte]`); só faixa de sensibilidade. | — | — (modelo) |
 | Intensidade de projeto (`i_T`) | `i(TR, 60 min)`: intensidade de chuva de projeto para o tempo de retorno `TR` e duração de 60 min (Silva e Araújo, 2013, Eq. 16). Valor central 60,1 mm/h. | mm/h | — (modelo) |

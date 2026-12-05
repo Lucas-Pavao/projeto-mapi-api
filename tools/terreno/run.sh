@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # MAPi — terreno PE3D: reproduz inventário, mosaico, recortes COG, atributos por ponto e comparação.
 # Uso: tools/terreno/run.sh [etapa ...]   (sem argumentos roda todas)
-# Etapas: altitude inventario vrt cobertura recortes atributos comparar estimativas validar testes cog3857 tiles grade_altitude area_regras canais captacao generico (whitebox roda sozinho dentro de atributos e validar)
+# Etapas: altitude inventario vrt cobertura recortes atributos comparar estimativas validar testes cog3857 tiles grade_altitude area_regras canais captacao generico ficha_cidade ficha (whitebox roda sozinho dentro de atributos e validar)
 # Requer: docker, curl. Nunca descompacta os zips (lê por /vsizip). Saídas em ../terreno (fora do git).
 set -euo pipefail
 AQUI="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -116,6 +116,20 @@ etapa_generico() {
   docker run --rm -u "$(id -u):$(id -g)" -e GDAL_IMAGE="$IMG_TAG@$IMG_DIGEST" ${COORDENADAS:+-e COORDENADAS="$COORDENADAS"} \
     -v "$DADOS":/dados:ro ${MONTA2[@]+"${MONTA2[@]}"} -v "$OUT":/terreno -v "$AQUI":/tools/terreno:ro -v "$E":/esig:ro "$IMG" \
     python3 -I /tools/terreno/generico.py
+}
+
+# ficha (onda 19, etapa 1; docs/FICHA-DO-LUGAR.md): rasters da cidade a 2 m (ficha_cidade, uma vez) e a ficha do lugar para
+# qualquer lista (ficha; COORDENADAS=<csv slug,latitude,longitude em tools/terreno>). Use OUT=$RAIZ/terreno/com-jaboatao e
+# DADOS_JABOATAO. Saídas: $OUT/ficha/cidade/ e $OUT/ficha/ficha.csv.
+etapa_ficha_cidade() {
+  etapa_whitebox
+  docker run --rm -u "$(id -u):$(id -g)" -e GDAL_IMAGE="$IMG_TAG@$IMG_DIGEST" -v "$DADOS":/dados:ro ${MONTA2[@]+"${MONTA2[@]}"} \
+    -v "$OUT":/terreno -v "$AQUI":/tools/terreno:ro "$IMG" python3 -I /tools/terreno/ficha.py cidade
+}
+etapa_ficha() {
+  docker run --rm -u "$(id -u):$(id -g)" -e GDAL_IMAGE="$IMG_TAG@$IMG_DIGEST" ${COORDENADAS:+-e COORDENADAS="$COORDENADAS"} \
+    ${FICHA_SAIDA:+-e FICHA_SAIDA="$FICHA_SAIDA"} -v "$DADOS":/dados:ro ${MONTA2[@]+"${MONTA2[@]}"} -v "$OUT":/terreno \
+    -v "$AQUI":/tools/terreno:ro -v "$AQUI/../../docs/extratos":/extratos:ro "$IMG" python3 -I /tools/terreno/ficha.py pontos
 }
 
 # onda16_fase3 (onda 16, Fase 3; diagnóstico): ponto baixo de Mascarenhas e posição nova de Jaboatão pelo lugar das fontes.
