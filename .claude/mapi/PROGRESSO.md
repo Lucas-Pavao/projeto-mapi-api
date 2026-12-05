@@ -642,3 +642,18 @@ o que falta…"). Branches: api `onda18/ibura-mare-bombas` (empilhado sobre `ond
   - V54 aplicada; o arquivador gravou os 3 CSVs com o mesmo SHA do download manual (`e26f80dd…`, `38f27586…`, `0e1fb9ec…`).
   - Nos primeiros ciclos, Ibura, Derby, CIn e Mascarenhas estão em `NENHUM`.
   - Jaboatão segue em `SEM_ESTACAO_VALIDA`: problema à parte, sem estação válida a 5 km.
+
+## Onda 19 — modelo replicável gatilho × lugar × saída, Ibura como piloto
+
+Pedido: prompt da onda 19 colado pelo Lucas em 05/12. Base conferida: main de 05/12 (api `6f9124e`, ia `a3e508b`, front `f8ec382`).
+
+### Etapa 0 — estado e desenho (05/12/2026)
+
+- Desenho em `docs/superpowers/specs/2026-12-05-modelo-replicavel-design.md`; ADR 0039 proposto.
+- **Achados que pedem decisão no ponto A** (seção 5 do desenho):
+  - Ibura e Mascarenhas (1,73 km) dividem 21 ocorrências do rótulo de 2 km: 43 em Ibura, 27 em Mascarenhas.
+  - Jaboatão tem 0 ocorrências (o CKAN é só do Recife).
+  - As 224 ocorrências caem em 17 dias, o que dá no máximo ~3 coeficientes.
+  - O `rain_v1` mira o máximo entre as estações, e não há previsão fora da amostra para 2021–2024.
+  - A lista dos 159 pontos da EMLURB não está no repositório.
+- Nada de código mudou. **Ponto de parada A.**
