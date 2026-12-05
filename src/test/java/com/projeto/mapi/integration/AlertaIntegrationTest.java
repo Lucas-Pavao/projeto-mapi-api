@@ -212,9 +212,11 @@ class AlertaIntegrationTest extends AbstractTimescaleIntegrationTest {
 
     @Test
     void leituraVelhaViraSemDadoESemEstacaoTambem() {
-        // último bloco há 30 min: frescor de 15 min estourado
+        // último bloco há 30 min, com chuva nos últimos 30 min: frescor de 15 min estourado. Seco, valeria a cadência
+        // horária do Cemaden (ADR 0037, emenda 2; caso em leituraSecaDe30MinValePelaCadenciaSeca).
         for (int k = 41; k >= 3; k--) {
-            ObservationFixtures.precipitation(jdbc, live, "CEMADEN", "AL_EST", "PT10M", lastBlock.minus(Duration.ofMinutes(10L * k)), 0.0, "ACTIVE");
+            ObservationFixtures.precipitation(jdbc, live, "CEMADEN", "AL_EST", "PT10M", lastBlock.minus(Duration.ofMinutes(10L * k)),
+                    k <= 5 ? 0.5 : 0.0, "ACTIVE");
         }
         when(rainClient.forecastOutcome(anyDouble(), anyDouble(), anyList(), any())).thenReturn(forecast(0.01));
         cycle.run("teste");
@@ -229,6 +231,18 @@ class AlertaIntegrationTest extends AbstractTimescaleIntegrationTest {
         assertThat(ok.rainReason()).isEqualTo("SEM_ESTACAO_VALIDA");
         assertThat(jdbc.queryForObject("SELECT count(*) FROM alert_point_state WHERE rain_alert = 'NENHUM' OR point_flood = 'NAO'",
                 Integer.class)).isZero();
+    }
+
+    @Test
+    void leituraSecaDe30MinValePelaCadenciaSeca() {
+        for (int k = 41; k >= 3; k--) {
+            ObservationFixtures.precipitation(jdbc, live, "CEMADEN", "AL_EST", "PT10M", lastBlock.minus(Duration.ofMinutes(10L * k)), 0.0, "ACTIVE");
+        }
+        when(rainClient.forecastOutcome(anyDouble(), anyDouble(), anyList(), any())).thenReturn(forecast(0.01));
+        cycle.run("teste");
+        AlertaPontoDTO ok = controller.current(admin()).getBody().stream().filter(x -> x.slug().equals("AL_OK")).findFirst().orElseThrow();
+        assertThat(ok.rainAlert()).isEqualTo("NENHUM");
+        assertThat(ok.rainReason()).isNull();
     }
 
     @Test
