@@ -87,3 +87,8 @@
 - Um dado de ligação com o mar (bomba, comporta) que exista para a região inteira.
 - Mais dias com relato com hora (a ATENÇÃO e o i_eq dependem do passo de 10 min, e o rótulo só tem o dia).
 - A validação de 2027 mostrar o modelo de hoje abaixo da regra só de chuva.
+
+## Emenda 2 (05/12/2026) — onda 19
+
+O caminho que o ADR 0039 tentou depois deste (aprender, a partir dos dados, como o lugar muda o efeito da chuva, sem parâmetro
+físico global) também não passou no seu critério: 2 de 4 pontos. O balde continua como explicação na tela.

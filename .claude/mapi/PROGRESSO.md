@@ -676,3 +676,47 @@ Pedido: prompt da onda 19 colado pelo Lucas em 05/12. Base conferida: main de 05
   - Hipótese a conferir: o canal coberto faz a avenida ser o talvegue no MDT a 2 m.
   - **Pendente:** decidir entre corrigir a receita (por exemplo, a regra (c) no MDT de 1 m) e declarar como limitação.
 - Disco: `/home` com 3,2 GB livres depois de recomprimir.
+- **Etapa 1 concluída (05/12):**
+  - emenda 2 da ficha (trava da área da Fase 3). Com ela, Ibura e Derby ficam travados como na Fase 3, e a área de Ibura a
+    5 m (10.912 m²) bate com a regra (c) a 1 m (10.879 m²);
+  - ficha dos 5 pontos em `docs/terreno/ficha/ficha.csv`;
+  - discordâncias e limitações em `docs/FICHA-DO-LUGAR.md`, seções 5 a 7;
+  - campos de campo na seção 6 da ficha de bocas de lobo.
+
+### Etapas 2 a 7 (05/12/2026; pedido do Lucas: "use elas e vá até o final de todas as fases, crie endpoint de relatórios e dataset")
+
+- **Etapa 2:** `mapi_ai/replicavel/gatilho.py` (ia `onda19/etapa2-gatilho`). A versão "previsão" usa o `rain_v3`, pelo
+  resultado do raio.
+- **Etapa 3** (pré-registro `b4455f3`, antes de geocodificar):
+  - 14 matérias lidas; 36 itens entram, 33 são geocodificados e viram **28 lugares**, contra 376 pontos de comparação.
+  - Três páginas da LeiaJá deram 403, e a lista de 2012 não abriu.
+  - Com < 60 lugares, a etapa é descritiva, pela regra. **Vence o HAND:** AUC 0,775 [0,707; 0,835].
+  - Suscetibilidade: Ibura 0,89, Mascarenhas 0,90, Derby 0,85, CIn 0,28, Jaboatão 0,22.
+- **Etapas 4 e 5** (pré-registro `e8952b7`, antes de treinar):
+  - **Ibura:** Peirce +0,021 sobre a regra de 6 h, com metade dos falsos;
+  - **Mascarenhas:** empate;
+  - **Derby:** −0,005;
+  - **CIn:** o modelo nunca alerta;
+  - **Jaboatão:** dentro do teto de falsos.
+  - 2 de 4 pontos com rótulo contra 3 pedidos: **resultado negativo**. Com τ = 2 passaria; fica registrado como
+    sensibilidade, sem mudar o resultado.
+- **Etapa 6 não feita:** sem sombra, sem migração e sem tela, pela regra do prompt.
+- **Endpoints de relatórios e datasets** (pedido do Lucas):
+  - api `GET /api/relatorios[/{nome}[/arquivos/{arquivo}]]` e `GET /api/datasets[/{nome}]`, só ADMIN;
+  - ia `/v1/relatorios` e `/v1/datasets`, com catálogo fechado.
+- **Etapa 7:**
+  - ADR 0039 rejeitado como alerta, com o resultado;
+  - emendas nos ADRs 0036 e 0038;
+  - nota no `PRE-REGISTRO-VALIDACAO-2027.md` (o modelo replicável não vira candidato);
+  - `FONTES-E-LICENCAS.md` §13, `PARAMETROS-MODELO-FISICO.md`, `API.md` §3.5 e `docs/COMO-UM-PONTO-NOVO-ENTRA.md`.
+- **Implante (05/12, 17h45–17h54 UTC):**
+  - `scripts/implantar.sh mapi-ai mapi-api`: api `d1ee994` (branch `onda19/etapa7-docs`), ia `3ba9623` (branch
+    `onda19/relatorios-datasets`). O front não mudou (`b10ce9a`).
+  - O banco foi recriado pela mudança de `restart` no compose: buraco curto no modo sombra nesse intervalo.
+  - **Conferência:**
+    - `/health` ok, com o commit certo;
+    - `/v1/relatorios` lista 17 relatórios;
+    - `/v1/datasets` lista 9 datasets, todos disponíveis;
+    - `GET /api/relatorios` sem login dá 403.
+  - Suíte da api: 630 testes, 0 falhas. Ia: 276 passando.
+  - Imagens antigas e cache de build apagados depois do rebuild.

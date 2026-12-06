@@ -269,3 +269,28 @@ Formato sugerido, um item por fonte:
 10. CARTO: os limites de uso gratuito conflitam entre as cláusulas 12.c (5.000.000 por mês) e 12.d (1.000.000 por mês). Confirmar com a CARTO e registrar a chave de API própria no ambiente de produção.
 11. OpenStreetMap: a forma exata de atribuição muda entre a página de copyright e o guia de 2021. Escolher uma forma e aplicar de forma uniforme no front e na dissertação.
 12. Nominatim: a política foi lida. Confirmar a taxa efetiva do MAPi (1 req/s) e a existência de cache local antes de qualquer carga de geocodificação em lote.
+
+## 13. Fontes novas da onda 19 (2026-12-05)
+
+### 13.1 Listas de pontos de alagamento da CTTU publicadas na imprensa
+
+- **Onde:** Folha de Pernambuco, Diario de Pernambuco e Portal de Prefeitura (14 matérias de 2022 a 2026; URLs em
+  `docs/extratos/lugares-alagamento/itens.csv`).
+- **Uso:** **só o lugar** (logradouro, número, cruzamento, referência), geocodificado no eixo da via.
+- **Não usado:** datas, contagens e intensidade, que não viram valor de modelo.
+- **Licença:** texto jornalístico, citado em trecho curto com a fonte. Só a coordenada derivada é publicada.
+- Três páginas da LeiaJá recusaram o acesso automático (403). A lista de 2012 da Prefeitura não respondeu.
+
+### 13.2 OpenStreetMap: vias e endereços da cidade (Overpass)
+
+- **O que é:**
+  - vias de veículo no retângulo do MDT (`docs/extratos/ficha-cidade/vias_osm_mosaico.json.gz`, 42.052 vias);
+  - endereços `addr:housenumber` da Av. Mascarenhas (`enderecos_osm_mascarenhas.json`).
+- **Licença:** ODbL, com atribuição "© OpenStreetMap contributors".
+- **Nominatim:** 1 pedido por segundo, com cache gravado (`nominatim_cache.json`).
+
+### 13.3 ESIG do Recife: bocas de lobo da cidade inteira
+
+- `BASES_DRENAGEM_RECIFE_MI`, camada 0, `TIPO='BL'`: 15.889 pontos.
+- Arquivo em `docs/extratos/ficha-cidade/MI_c0_BL.geojson`, com manifesto. Licença igual à da seção 12.2 (dado público da
+  Prefeitura, citado com a fonte).

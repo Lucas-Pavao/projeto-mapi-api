@@ -68,3 +68,13 @@ Opção A.
 - O pedido 06 trazer cadastro de drenagem e regra de bombas e comportas, ou o pedido 03 fechar o datum.
 - Rótulos com hora mostrarem alagamento sem chuva forte no ponto, por exemplo maré ou rio.
 - A validação de 2027 dar "nenhum adotado".
+
+## Emenda (05/12/2026) — onda 19
+
+- **Teste de deixar um ponto de fora** (ADR 0039): a regra "chuva de 6 h ≥ 25 mm" continua difícil de bater. O modelo
+  replicável só a superou em Ibura.
+- **A R60 ficou muito abaixo nos 4 pontos com rótulo:** Peirce de 0,09 a 0,26, contra 0,68 a 0,94 da regra de 6 h.
+  - O rótulo é diário (`projeto-mapi-ai/reports/replicavel/`).
+  - Nos eventos de notícia de Ibura, a R60 disparou em 2 de 7 (onda 18).
+  - Isso pesa ao fechar os [fechar] do pré-registro de 2027 com o orientador.
+  - Nada no pré-registro foi mudado aqui.
