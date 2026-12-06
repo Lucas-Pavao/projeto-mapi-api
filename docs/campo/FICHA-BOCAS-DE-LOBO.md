@@ -72,3 +72,15 @@ Cuidados:
   entupimento. Tabela, tipo e endpoint separados.
 - Foto pode mostrar pessoa ou placa de carro: borrar no servidor antes de guardar (LGPD).
 - Relato de usuário é entupimento percebido, como a 156: entra como limite inferior, com peso menor que a ficha de campo.
+
+## 6. Conferência da ficha do lugar (onda 19, etapa 1)
+
+Para cada ponto, além das bocas de lobo, anotar:
+
+| Campo | Como medir | Confere qual descritor |
+|---|---|---|
+| Pista mais baixa no cruzamento (qual lado acumula água) | olhar o meio-fio e as marcas de água; foto de cada pista | `area_ponto_m2` × `area_5m_m2` (trava) |
+| Canal: aberto ou coberto no trecho a ≤ 50 m; largura; altura da laje ou margem acima da rua | trena; foto | `dist_canal_m`, `desnivel_canal_m` |
+| Estação de bombeamento ou comporta à vista: posição (GPS), número de bombas, placa | foto e GPS | `bomba_comporta` |
+| Depressão: diferença entre a rua no ponto e a rua 20 m antes e depois | nível de bolha ou trena com mangueira | `prof_depressao_m` |
+| Bocas de lobo a ≤ 100 m (contagem) | caminhar 100 m em cada sentido | `bl_100m` |

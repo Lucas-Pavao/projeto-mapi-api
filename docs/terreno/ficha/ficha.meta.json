@@ -1,0 +1,56 @@
+{
+ "cidade": {
+  "a_rede_m2": 2000000.0,
+  "gdal": "3.10.0",
+  "imagem_gdal": "ghcr.io/osgeo/gdal:ubuntu-small-3.10.0@sha256:383e17c221d48031c5ac4fe7500d95adccb05d719a9685542c1e8d2d84ef50e0",
+  "rasters": {
+   "acc2.tif": "42ea14282254b21e6138faf965c6cf131ba7e6176692423703997e72075fb30c",
+   "dem2.tif": "f10f67133b7864174c71aea05747554dce6d1ffac9e4d228fd0c845e7234e826",
+   "fill2.tif": "3c1e8dea3103c28a514c6238e01fa630a0817c6366a1133cdbd83a4e4f7358ff",
+   "hand2.tif": "d9e5cebfe2f60a678f22c95c901f933221a2ea939462da5d0184772178b805d2",
+   "ptr2.tif": "7a7e3864533f0cd8b2deab94a53eb51ba76604080a383a684dd7201823b37d45",
+   "slope2.tif": "264c8be9430e49e5ad7c50ff899d6e19e838b3d582ee1c44e0cb2888ee202da3"
+  },
+  "res_m": 2.0,
+  "vrt": "/terreno/mosaico.vrt",
+  "vrt_sha256": "100e44ae18b3c714092f9ce31b73cb7bc4772db35b5f681a53bb5a8b26592d47",
+  "whitebox": "WhiteboxTools v2.4.0 (c) Dr. John Lindsay 2017-2023"
+ },
+ "entradas": {
+  "bl": "9ea984043f10088919dc9530d9d36262d516e8231822f683c791ade7211ab09c",
+  "bombas": "45cd205deca4ac2ff4f15d17c146711194374190b85eb86d1a72534bf5f668a9",
+  "canais": "7e52b67298d3eadaaddf95d56e717d88b0a386960d3b84142ec38b90cb985616",
+  "coordenadas": "e2094ce1c48db41652fd4ebaa48d726ec026c1e5fdd208b9773f777f64139c69",
+  "rios": "2f5db2e0f88d702690b89cf6b2f58329a014006fe0a163a497d9469aa60a47ac",
+  "vias": "d97d30ef560abc071c64bc00ebe3bf15a57d15be135ff5ac6fec4412e5ff51cc"
+ },
+ "n": 5,
+ "parametros": {
+  "A_REDE_M2": 2000000.0,
+  "BACIA_JANELA_M": 2000.0,
+  "BL_COBERTURA_M": 500.0,
+  "BL_RAIO_M": 100.0,
+  "CANAL_BOMBA_M": 100.0,
+  "CANAL_MAX_M": 1000.0,
+  "DECL_RAIO_M": 50.0,
+  "DELTA_NR_M": 0.821,
+  "FORA_DO_CANAL_M": 3.0,
+  "JANELA_CAMINHO_M": 12000.0,
+  "LAMINA_M": 0.15,
+  "LEITO_RAIO_M": 10.0,
+  "MAX_CAMINHO_M": 5000.0,
+  "MONTANTE_M": 50.0,
+  "ND": -9999.0,
+  "PREAMAR_MEDIA_NR_M": 2.082,
+  "RAIO_DEPRESSAO_M": 5.0,
+  "RAIO_RUA_M": 3.0,
+  "RES": 2.0,
+  "SNAP_C_M": 20.0,
+  "SNAP_SEM_VIA_M": 10.0,
+  "TRAVA_RAZAO": 10.0,
+  "TRAVA_SNAP_M": 5.0,
+  "VIA_C_M": 6.0
+ },
+ "receita": "docs/FICHA-DO-LUGAR.md",
+ "saida_sha256": "32b88aa00a09c7833d83ce22ec59cf7b004e83dea9cf0e317db7f6987780e03a"
+}

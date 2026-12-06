@@ -661,3 +661,18 @@ Pedido: prompt da onda 19 colado pelo Lucas em 05/12. Base conferida: main de 05
   - validar raio menor no `rain_v1` (3 e 2 km);
   - liberar disco. O cache de build do Docker foi apagado (8,0 GB); `/` passou de 8,7 para 15 GB livres. As imagens da pilha
     serão refeitas depois das mudanças.
+- **Validação do raio do rain (05/12):** pré-registro api #101, resultado ia #37 (`reports/rain_raio/`).
+  - 3 km empata com 5 km, e 2 km piora.
+  - A estação mais próxima (`rain_v3`) melhora o pinball em 28% na régua comum (IC todo abaixo de 0).
+  - Nada foi ao ar.
+
+### Etapa 1 — ficha do lugar (05/12/2026, em andamento; ponto B não apresentado)
+
+- Receita em `docs/FICHA-DO-LUGAR.md` e `tools/terreno/ficha.py`, commitada antes de rodar. Rasters da cidade a 2 m em
+  `terreno/com-jaboatao/ficha/cidade/` (~2,1 GB, recomprimidos). Testes 50/50. Duas execuções dão o mesmo SHA (`de6469b3…`).
+- Os 5 pontos batem com o que se sabia (Mascarenhas: depressão 0,28 m, 100 m³ contra 113 m³; CIn: área 85,6 mil m²; Ibura:
+  canal a 13,4 m, HAND 0,78 m), **menos Ibura na área**: 781 mil m² contra 10,9 mil m² da regra (c) a 1 m.
+  - A emenda 1 (exutório fora de 3 m do eixo de canal) não mudou o número.
+  - Hipótese a conferir: o canal coberto faz a avenida ser o talvegue no MDT a 2 m.
+  - **Pendente:** decidir entre corrigir a receita (por exemplo, a regra (c) no MDT de 1 m) e declarar como limitação.
+- Disco: `/home` com 3,2 GB livres depois de recomprimir.
