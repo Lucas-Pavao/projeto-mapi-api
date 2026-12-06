@@ -1,0 +1,451 @@
+{
+ "{\"city\": \"Recife\", \"state\": \"Pernambuco\", \"street\": \"1200 Avenida Marechal Mascarenhas de Morais\"}": [],
+ "{\"city\": \"Recife\", \"state\": \"Pernambuco\", \"street\": \"1268 Avenida Marechal Mascarenhas de Morais\"}": [],
+ "{\"city\": \"Recife\", \"state\": \"Pernambuco\", \"street\": \"1681 Avenida Marechal Mascarenhas de Morais\"}": [],
+ "{\"city\": \"Recife\", \"state\": \"Pernambuco\", \"street\": \"1967 Avenida Marechal Mascarenhas de Morais\"}": [],
+ "{\"city\": \"Recife\", \"state\": \"Pernambuco\", \"street\": \"2100 Avenida Marechal Mascarenhas de Morais\"}": [],
+ "{\"city\": \"Recife\", \"state\": \"Pernambuco\", \"street\": \"2244 Avenida Marechal Mascarenhas de Morais\"}": [],
+ "{\"city\": \"Recife\", \"state\": \"Pernambuco\", \"street\": \"2454 Avenida Marechal Mascarenhas de Morais\"}": [],
+ "{\"city\": \"Recife\", \"state\": \"Pernambuco\", \"street\": \"2525 Avenida Marechal Mascarenhas de Morais\"}": [],
+ "{\"city\": \"Recife\", \"state\": \"Pernambuco\", \"street\": \"2557 Avenida Marechal Mascarenhas de Morais\"}": [],
+ "{\"city\": \"Recife\", \"state\": \"Pernambuco\", \"street\": \"2686 Avenida Marechal Mascarenhas de Morais\"}": [],
+ "{\"city\": \"Recife\", \"state\": \"Pernambuco\", \"street\": \"2722 Avenida Marechal Mascarenhas de Morais\"}": [],
+ "{\"city\": \"Recife\", \"state\": \"Pernambuco\", \"street\": \"2857 Avenida Marechal Mascarenhas de Morais\"}": [],
+ "{\"city\": \"Recife\", \"state\": \"Pernambuco\", \"street\": \"413 Avenida Marechal Mascarenhas de Morais\"}": [],
+ "{\"q\": \"Avenida Marechal Mascarenhas de Morais, 1200, Recife\"}": [],
+ "{\"q\": \"Avenida Marechal Mascarenhas de Morais, 1268, Recife\"}": [],
+ "{\"q\": \"Avenida Marechal Mascarenhas de Morais, 1681, Recife\"}": [],
+ "{\"q\": \"Avenida Marechal Mascarenhas de Morais, 1967, Recife\"}": [],
+ "{\"q\": \"Avenida Marechal Mascarenhas de Morais, 2100, Recife\"}": [],
+ "{\"q\": \"Avenida Marechal Mascarenhas de Morais, 2244, Recife\"}": [],
+ "{\"q\": \"Avenida Marechal Mascarenhas de Morais, 2454, Recife\"}": [],
+ "{\"q\": \"Avenida Marechal Mascarenhas de Morais, 2525, Recife\"}": [],
+ "{\"q\": \"Avenida Marechal Mascarenhas de Morais, 2557, Recife\"}": [],
+ "{\"q\": \"Avenida Marechal Mascarenhas de Morais, 2686, Recife\"}": [],
+ "{\"q\": \"Avenida Marechal Mascarenhas de Morais, 2722, Recife\"}": [],
+ "{\"q\": \"Avenida Marechal Mascarenhas de Morais, 2857, Recife\"}": [],
+ "{\"q\": \"Avenida Marechal Mascarenhas de Morais, 413, Recife\"}": [],
+ "{\"q\": \"Clinical Boa Viagem Recife\"}": [],
+ "{\"q\": \"Colégio Americano Batista Recife\"}": [
+  {
+   "addresstype": "amenity",
+   "boundingbox": [
+    "-8.0530167",
+    "-8.0526347",
+    "-34.8955272",
+    "-34.8950679"
+   ],
+   "category": "amenity",
+   "display_name": "Colégio Americano Batista, 13, Rua Dom Bosco, Boa Vista, Recife, Pernambuco, Região Nordeste, 50070-070, Brasil",
+   "importance": 6.983978027003918e-05,
+   "lat": "-8.0528216",
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "lon": "-34.8952641",
+   "name": "Colégio Americano Batista",
+   "osm_id": 380681159,
+   "osm_type": "way",
+   "place_id": 14697265,
+   "place_rank": 30,
+   "type": "school"
+  }
+ ],
+ "{\"q\": \"Colégio Visão Recife\"}": [
+  {
+   "addresstype": "amenity",
+   "boundingbox": [
+    "-8.0853410",
+    "-8.0843588",
+    "-34.9280277",
+    "-34.9267801"
+   ],
+   "category": "amenity",
+   "display_name": "Colégio Visão, 241, Rua João Teixeira, Iraque, Jiquiá, Recife, Pernambuco, Região Nordeste, 50771-335, Brasil",
+   "importance": 6.983978027003918e-05,
+   "lat": "-8.0848498",
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "lon": "-34.9274039",
+   "name": "Colégio Visão",
+   "osm_id": 1568586910,
+   "osm_type": "way",
+   "place_id": 430001609,
+   "place_rank": 30,
+   "type": "school"
+  }
+ ],
+ "{\"q\": \"Estácio Recife\"}": [
+  {
+   "addresstype": "amenity",
+   "boundingbox": [
+    "-8.0623240",
+    "-8.0613541",
+    "-34.9172832",
+    "-34.9158062"
+   ],
+   "category": "amenity",
+   "display_name": "Estácio (Antiga FIR), Avenida Engenheiro Abdias de Carvalho, Prado, Recife, Pernambuco, Região Nordeste, 50751-000, Brasil",
+   "importance": 6.983978027003918e-05,
+   "lat": "-8.0619197",
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "lon": "-34.9164508",
+   "name": "Estácio (Antiga FIR)",
+   "osm_id": 44118745,
+   "osm_type": "way",
+   "place_id": 15058746,
+   "place_rank": 30,
+   "type": "university"
+  },
+  {
+   "addresstype": "building",
+   "boundingbox": [
+    "-8.0622023",
+    "-8.0619738",
+    "-34.9165588",
+    "-34.9159994"
+   ],
+   "category": "building",
+   "display_name": "Estácio, Avenida Engenheiro Abdias de Carvalho, Prado, Recife, Pernambuco, Região Nordeste, 50751-000, Brasil",
+   "importance": 6.983978027003918e-05,
+   "lat": "-8.0620915",
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "lon": "-34.9162797",
+   "name": "Estácio",
+   "osm_id": 632878101,
+   "osm_type": "way",
+   "place_id": 14736039,
+   "place_rank": 30,
+   "type": "school"
+  },
+  {
+   "addresstype": "amenity",
+   "boundingbox": [
+    "-8.0629242",
+    "-8.0626029",
+    "-34.9167762",
+    "-34.9164570"
+   ],
+   "category": "amenity",
+   "display_name": "Estácio, Avenida Engenheiro Abdias de Carvalho, Prado, Recife, Pernambuco, Região Nordeste, 50761-650, Brasil",
+   "importance": 6.983978027003918e-05,
+   "lat": "-8.0627609",
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "lon": "-34.9166160",
+   "name": "Estácio",
+   "osm_id": 592221461,
+   "osm_type": "way",
+   "place_id": 14657848,
+   "place_rank": 30,
+   "type": "university"
+  }
+ ],
+ "{\"q\": \"Faculdade Boa Viagem Recife\"}": [
+  {
+   "addresstype": "amenity",
+   "boundingbox": [
+    "-8.1077314",
+    "-8.1056400",
+    "-34.9158679",
+    "-34.9138889"
+   ],
+   "category": "amenity",
+   "display_name": "UniFBV | Wyden, 422, Rua Jean Emile Favre, Loteamento Sítio Grande, Ipsep, Recife, Pernambuco, Região Nordeste, 51190-450, Brasil",
+   "importance": 6.983978027003918e-05,
+   "lat": "-8.1072080",
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "lon": "-34.9155529",
+   "name": "UniFBV | Wyden",
+   "osm_id": 368495980,
+   "osm_type": "way",
+   "place_id": 14712157,
+   "place_rank": 30,
+   "type": "university"
+  }
+ ],
+ "{\"q\": \"Ginásio Geraldão Recife\"}": [
+  {
+   "addresstype": "leisure",
+   "boundingbox": [
+    "-8.1175012",
+    "-8.1166960",
+    "-34.9129451",
+    "-34.9121133"
+   ],
+   "category": "leisure",
+   "display_name": "Geraldão - Ginásio de Esportes Geraldo Magalhães, 7787, Avenida Marechal Mascarenhas de Moraes, Imbiribeira, Recife, Pernambuco, Região Nordeste, 51150-902, Brasil",
+   "importance": 0.2328416436185146,
+   "lat": "-8.1170879",
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "lon": "-34.9125277",
+   "name": "Geraldão - Ginásio de Esportes Geraldo Magalhães",
+   "osm_id": 9656816,
+   "osm_type": "relation",
+   "place_id": 14679241,
+   "place_rank": 30,
+   "type": "sports_centre"
+  },
+  {
+   "addresstype": "leisure",
+   "boundingbox": [
+    "-8.1171617",
+    "-8.1170617",
+    "-34.9125739",
+    "-34.9124739"
+   ],
+   "category": "leisure",
+   "display_name": "Geraldão - Ginásio de Esportes Geraldo Magalhães, 7787, Avenida Marechal Mascarenhas de Moraes, Imbiribeira, Recife, Pernambuco, Região Nordeste, 51150-902, Brasil",
+   "importance": 6.983978027003918e-05,
+   "lat": "-8.1171117",
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "lon": "-34.9125239",
+   "name": "Geraldão - Ginásio de Esportes Geraldo Magalhães",
+   "osm_id": 6525254706,
+   "osm_type": "node",
+   "place_id": 14691741,
+   "place_rank": 30,
+   "type": "sports_centre"
+  }
+ ],
+ "{\"q\": \"Hospital da Restauração Recife\"}": [
+  {
+   "addresstype": "amenity",
+   "boundingbox": [
+    "-8.0546896",
+    "-8.0528632",
+    "-34.8987133",
+    "-34.8968120"
+   ],
+   "category": "amenity",
+   "display_name": "Hospital da Restauração, Avenida Agamenon Magalhães - Pista Local, Derby, Recife, Pernambuco, Região Nordeste, 52011-000, Brasil",
+   "importance": 0.17283327415591612,
+   "lat": "-8.0537261",
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "lon": "-34.8978444",
+   "name": "Hospital da Restauração",
+   "osm_id": 247488808,
+   "osm_type": "way",
+   "place_id": 14581264,
+   "place_rank": 30,
+   "type": "hospital"
+  },
+  {
+   "addresstype": "amenity",
+   "boundingbox": [
+    "-8.0540350",
+    "-8.0530885",
+    "-34.8975693",
+    "-34.8968120"
+   ],
+   "category": "amenity",
+   "display_name": "Hospital da Restauração, Avenida Governador Agamenon Magalhães, Derby, Recife, Pernambuco, Região Nordeste, 52010-903, Brasil",
+   "importance": 6.983978027003918e-05,
+   "lat": "-8.0536169",
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "lon": "-34.8972498",
+   "name": "Hospital da Restauração",
+   "osm_id": 384770616,
+   "osm_type": "way",
+   "place_id": 14573439,
+   "place_rank": 30,
+   "type": "parking"
+  },
+  {
+   "addresstype": "highway",
+   "boundingbox": [
+    "-8.0546379",
+    "-8.0545379",
+    "-34.8977663",
+    "-34.8976663"
+   ],
+   "category": "highway",
+   "display_name": "Hospital da Restauração, Avenida Governador Agamenon Magalhães, Derby, Recife, Pernambuco, Região Nordeste, 52010-903, Brasil",
+   "importance": 6.983978027003918e-05,
+   "lat": "-8.0545879",
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "lon": "-34.8977163",
+   "name": "Hospital da Restauração",
+   "osm_id": 7352232389,
+   "osm_type": "node",
+   "place_id": 14495676,
+   "place_rank": 30,
+   "type": "bus_stop"
+  }
+ ],
+ "{\"q\": \"Mercado Público de Afogados\"}": [],
+ "{\"q\": \"Mercado de Nova Descoberta\"}": [
+  {
+   "addresstype": "amenity",
+   "boundingbox": [
+    "-8.0009721",
+    "-8.0001148",
+    "-34.9235846",
+    "-34.9224646"
+   ],
+   "category": "amenity",
+   "display_name": "Feira Nova Descoberta, Rua Nova Descoberta, Vila Alto do Refúgio - Vila Canaã - Vila Rica - Chagas Ferreira, Brejo de Beberibe, Recife, Pernambuco, Região Nordeste, 52090-197, Brasil",
+   "importance": 6.983978027003918e-05,
+   "lat": "-8.0005465",
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "lon": "-34.9229050",
+   "name": "Feira Nova Descoberta",
+   "osm_id": 1011041380,
+   "osm_type": "way",
+   "place_id": 14882878,
+   "place_rank": 30,
+   "type": "marketplace"
+  }
+ ],
+ "{\"q\": \"Parque Dona Lindu\"}": [
+  {
+   "addresstype": "pedestrian",
+   "boundingbox": [
+    "-8.1419728",
+    "-8.1409770",
+    "-34.9041187",
+    "-34.9033346"
+   ],
+   "category": "highway",
+   "display_name": "Parque Dona Lindu, Boa Viagem, Recife, Pernambuco, Região Nordeste, 51130-330, Brasil",
+   "importance": 0.05336833524071104,
+   "lat": "-8.1414379",
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "lon": "-34.9037950",
+   "name": "Parque Dona Lindu",
+   "osm_id": 223088442,
+   "osm_type": "way",
+   "place_id": 14717511,
+   "place_rank": 26,
+   "type": "pedestrian"
+  },
+  {
+   "addresstype": "amenity",
+   "boundingbox": [
+    "-8.1423153",
+    "-8.1422153",
+    "-34.9037344",
+    "-34.9036344"
+   ],
+   "category": "amenity",
+   "display_name": "Parque Dona Lindu, Praia Boa Viagem, Boa Viagem, Recife, Pernambuco, Região Nordeste, 51130-330, Brasil",
+   "importance": 3.500190737769158e-05,
+   "lat": "-8.1422653",
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "lon": "-34.9036844",
+   "name": "Parque Dona Lindu",
+   "osm_id": 7204299983,
+   "osm_type": "node",
+   "place_id": 14722606,
+   "place_rank": 30,
+   "type": "bicycle_rental"
+  }
+ ],
+ "{\"q\": \"Reitoria UFPE\"}": [
+  {
+   "addresstype": "amenity",
+   "boundingbox": [
+    "-8.0522820",
+    "-8.0521820",
+    "-34.9457500",
+    "-34.9456500"
+   ],
+   "category": "amenity",
+   "display_name": "Reitoria UFPE, Girador da Reitoria da UFPE, Cidade Universitária, Recife, Pernambuco, Região Nordeste, 50740-710, Brasil",
+   "importance": 6.983978027003918e-05,
+   "lat": "-8.0522320",
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "lon": "-34.9457000",
+   "name": "Reitoria UFPE",
+   "osm_id": 13112921109,
+   "osm_type": "node",
+   "place_id": 14700569,
+   "place_rank": 30,
+   "type": "bicycle_parking"
+  },
+  {
+   "addresstype": "building",
+   "boundingbox": [
+    "-8.0523218",
+    "-8.0522218",
+    "-34.9457261",
+    "-34.9456261"
+   ],
+   "category": "building",
+   "display_name": "Reitoria UFPE, Girador da Reitoria da UFPE, Cidade Universitária, Recife, Pernambuco, Região Nordeste, 50740-710, Brasil",
+   "importance": 6.983978027003918e-05,
+   "lat": "-8.0522718",
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "lon": "-34.9456761",
+   "name": "Reitoria UFPE",
+   "osm_id": 3547938956,
+   "osm_type": "node",
+   "place_id": 14717609,
+   "place_rank": 30,
+   "type": "university"
+  }
+ ],
+ "{\"q\": \"SESI Ibura Recife\"}": [
+  {
+   "addresstype": "leisure",
+   "boundingbox": [
+    "-8.1102858",
+    "-8.1085599",
+    "-34.9387998",
+    "-34.9371932"
+   ],
+   "category": "leisure",
+   "display_name": "Sesi Ibura, 228, Avenida Ministro Oliveira Salazar, Parque Aeronáutica, Ibura de Baixo, Ibura, Recife, Pernambuco, Região Nordeste, 51220-040, Brasil",
+   "importance": 6.983978027003918e-05,
+   "lat": "-8.1091456",
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "lon": "-34.9382055",
+   "name": "Sesi Ibura",
+   "osm_id": 428111848,
+   "osm_type": "way",
+   "place_id": 14670490,
+   "place_rank": 30,
+   "type": "sports_centre"
+  },
+  {
+   "addresstype": "suburb",
+   "boundingbox": [
+    "-8.1311223",
+    "-8.0911223",
+    "-34.9626323",
+    "-34.9226323"
+   ],
+   "category": "place",
+   "display_name": "Vila do Sesi, Ibura, Recife, Pernambuco, Região Nordeste, 51230-220, Brasil",
+   "importance": 0.1467365064469367,
+   "lat": "-8.1111223",
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "lon": "-34.9426323",
+   "name": "Vila do Sesi",
+   "osm_id": 4272548928,
+   "osm_type": "node",
+   "place_id": 14678287,
+   "place_rank": 19,
+   "type": "suburb"
+  }
+ ],
+ "{\"q\": \"Tribunal Regional Eleitoral de Pernambuco\"}": [
+  {
+   "addresstype": "office",
+   "boundingbox": [
+    "-8.0518491",
+    "-8.0517491",
+    "-34.8960661",
+    "-34.8959661"
+   ],
+   "category": "office",
+   "display_name": "Tribunal Regional Eleitoral, Avenida Governador Agamenon Magalhães, Graças, Recife, Pernambuco, Região Nordeste, 52020-000, Brasil",
+   "importance": 6.983978027003918e-05,
+   "lat": "-8.0517991",
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "lon": "-34.8960161",
+   "name": "Tribunal Regional Eleitoral",
+   "osm_id": 4925589021,
+   "osm_type": "node",
+   "place_id": 14709485,
+   "place_rank": 30,
+   "type": "government"
+  }
+ ]
+}

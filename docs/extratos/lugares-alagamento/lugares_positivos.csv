@@ -1,0 +1,29 @@
+slug,latitude,longitude,incerteza_m,via,ids
+POS_L01,-8.107984,-34.927161,30.0,Avenida Dom Hélder Câmara,L01
+POS_L02,-8.06253,-34.932306,30.0,Avenida Engenheiro Abdias de Carvalho,L02
+POS_L03,-8.062356,-34.916462,150.0,Avenida Engenheiro Abdias de Carvalho,L03
+POS_L04,-8.093868,-34.9092,85.0,Avenida Marechal Mascarenhas de Morais,L04
+POS_L05,-8.098758,-34.910003,274.0,Avenida Marechal Mascarenhas de Morais,L05
+POS_L06,-8.110318,-34.912247,118.0,Avenida Marechal Mascarenhas de Morais,L06 L09 L12
+POS_L07,-8.108032,-34.911795,121.0,Avenida Marechal Mascarenhas de Morais,L07 L08
+POS_L10,-8.105864,-34.911369,60.0,Avenida Marechal Mascarenhas de Morais,L10 L13
+POS_L11,-8.0865,-34.907567,60.0,Avenida Marechal Mascarenhas de Morais,L11
+POS_L14,-8.116926,-34.913363,150.0,Avenida Marechal Mascarenhas de Morais,L14
+POS_L15,-8.079605,-34.93377,30.0,Avenida Recife,L15
+POS_L16,-8.106991,-34.927281,30.0,Avenida Recife,L16 L34
+POS_L17,-8.110391,-34.93687,150.0,Avenida Dois Rios,L17
+POS_L18,-8.084464,-34.927538,150.0,Avenida Doutor José Rufino,L18
+POS_L20,-8.068963,-34.908462,30.0,Estrada dos Remédios,L20
+POS_L21,-8.046649,-34.878189,30.0,Avenida Norte Miguel Arraes de Alencar,L21
+POS_L22,-8.037438,-34.893991,30.0,Avenida Norte Miguel Arraes de Alencar,L22
+POS_L23,-8.095212,-34.885811,30.0,Avenida Engenheiro Domingos Ferreira,L23
+POS_L24,-8.121648,-34.899124,30.0,Avenida Engenheiro Domingos Ferreira,L24
+POS_L25,-8.066293,-34.889401,30.0,Rua dos Coelhos,L25
+POS_L26,-8.051949,-34.895802,150.0,Avenida Governador Agamenon Magalhães,L26
+POS_L27,-8.054091,-34.897321,150.0,Avenida Governador Agamenon Magalhães,L27
+POS_L28,-8.089564,-34.882755,30.0,Avenida Antônio de Góes,L28
+POS_L29,-8.053589,-34.896291,150.0,Rua Dom Bosco,L29
+POS_L30,-8.000757,-34.922806,150.0,Rua Nova Descoberta,L30
+POS_L31,-8.141576,-34.903449,150.0,Avenida Boa Viagem,L31
+POS_L33,-8.051963,-34.945876,150.0,Avenida Professor Moraes Rego,L33
+POS_L35,-8.107399,-34.91538,150.0,Rua Jean Emile Favre,L35

@@ -1,6 +1,7 @@
 # 0039 — Modelo replicável: gatilho × lugar × saída
 
-- Status: **proposto**
+- Status: **rejeitado como alerta pelo critério pré-registrado** (05/12/2026: 2 de 4 pontos com rótulo, contra 3 exigidos). A
+  receita da ficha (etapa 1) e o resultado da suscetibilidade (etapa 3) ficam como achado e ferramenta
 - Data: 2026-12-05
 - Decisores: Claude (autor), Lucas; orientador (pendente)
 - Tarefa: O19-E0. Desenho: `docs/superpowers/specs/2026-12-05-modelo-replicavel-design.md`
@@ -68,3 +69,28 @@ deixar um ponto de fora (etapa 5), pelo critério escrito antes.
 - A etapa 3 achar menos de ~60 lugares positivos geocodificáveis dentro do MDT: a suscetibilidade vira só descritiva.
 - O teste de deixar um de fora não passar: o modelo não vai à sombra, e o resultado entra como negativo.
 - Chegar rótulo com hora (pedidos 05 e 13) ou o registro das bombas (pedido 12).
+
+## Resultado (05/12/2026)
+
+- **Etapa 1, ficha do lugar** (`docs/FICHA-DO-LUGAR.md`):
+  - 13 descritores para qualquer coordenada;
+  - duas emendas depois do piloto Ibura (exutório fora do canal; trava da área), valendo para todos;
+  - os 5 pontos batem com o que se sabia, com Ibura e Derby travados como na Fase 3.
+- **Etapa 2, gatilho:** `mapi_ai/replicavel/gatilho.py`.
+  - A validação do raio do `rain` (`PRE-REGISTRO-RAIO-RAIN.md`) mostrou que a versão "previsão" deve usar o `rain_v3`.
+- **Etapa 3:** 28 lugares citados pela CTTU contra 376 pontos sorteados; descritiva, pela regra.
+  - **O HAND separa melhor:** AUC 0,775 [0,707; 0,835].
+  - Suscetibilidade: Ibura 0,89, Mascarenhas 0,90, Derby 0,85, CIn 0,28, Jaboatão 0,22
+    (`projeto-mapi-ai/reports/suscetibilidade/`).
+- **Etapas 4 e 5, deixar um ponto de fora** (`projeto-mapi-ai/reports/replicavel/`):
+  - **Ibura:** Peirce +0,021 sobre a regra de 6 h, com metade dos falsos;
+  - **Mascarenhas:** empate;
+  - **Derby:** −0,005;
+  - **CIn:** nunca alerta (HAND alto, −0,941);
+  - **Jaboatão:** dentro do teto de falsos.
+  - **Não passou.**
+- **Etapa 6 não feita:** sem sombra, sem migração e sem tela, pela regra.
+- **Consequência:**
+  - continuam a regra de 6 h, a R60 e o alerta único como candidatos de 2027;
+  - a receita funciona no tipo de lugar que a lista conhece (planície baixa perto de canal);
+  - um ponto novo de outro tipo não pode receber o modelo sem conferência.

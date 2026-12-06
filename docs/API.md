@@ -237,6 +237,20 @@ DADOS DA REDE OBSERVACIONAL DO CEMADEN/MCTIC.
 - `POST /api/admin/terrain/runs`: carrega o terreno do diretório configurado. Idempotente: o mesmo conteúdo (SHA-256 dos 3 arquivos) devolve o run existente (200); conteúdo novo cria `terrain_run` e o torna vigente (201). `TerrainLoadResultDTO`: `runId, created, current, inputSha256, curveRows, pointsOk, pointsNoData, slugsNotFound[]`.
 - `align-events` está desativado (410); o alinhamento ao pico de chuva criava rótulo circular (ADR 0006).
 
+### 3.5 Relatórios e datasets (onda 19) — só ADMIN
+
+| Rota | O que devolve |
+|---|---|
+| `GET /api/relatorios` | lista: `nome`, `titulo`, `arquivos` (todo `projeto-mapi-ai/reports/**/RELATORIO.md`) |
+| `GET /api/relatorios/{nome}` | `markdown` do relatório e a lista de `arquivos` da pasta |
+| `GET /api/relatorios/{nome}/arquivos/{arquivo}` | o arquivo (md, json, csv, png, txt), como anexo |
+| `GET /api/datasets` | catálogo: `nome`, `descricao`, `linhas`, `bytes`, `sha256`, `disponivel` |
+| `GET /api/datasets/{nome}` | o arquivo do dataset, como anexo (ex.: `replicavel_ponto_dia`, `ficha_lugares_etapa3`, `chuva_10min_av_recife_ibura`) |
+
+- A API repassa à IA (`/v1/relatorios`, `/v1/datasets`, `mapi_ai/relatorios.py`).
+- A IA só serve o que está no catálogo dela; o nome pedido nunca vira caminho.
+- 404 quando o nome não existe; 503 quando a IA está fora.
+
 ## 4. Diferenças em relação ao snapshot da Fase 1
 
 Contagem: 46 operações (Fase 1) contra 52 (integração Fase 2). 7 adicionadas, 1 removida, 4 alteradas (fonte: script de comparação sobre os dois JSON, método + caminho).

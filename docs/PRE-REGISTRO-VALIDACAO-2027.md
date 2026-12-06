@@ -90,3 +90,9 @@ Toda segunda, automático (`shadow_weekly_report`, V49; `GET /api/alagamento/rel
 feitos contra esperados, maior buraco sem ciclo, ciclos por nível, SEM_DADO por motivo e episódios de ALERTA e de ALERTA ou
 ATENÇÃO (episódios separados por pelo menos 3 h sem alerta, como na seção 2). A comparação com os rótulos lacrados só depois
 do fim do período (`docs/CONGELAMENTO-2027.md`); até lá o campo `rotulos` diz "LACRADOS".
+
+## Nota (05/12/2026, onda 19) — modelo replicável fora da lista de candidatos
+
+O prompt da onda 19 previa o modelo replicável (ADR 0039) como terceiro candidato se passasse no teste de deixar um ponto
+de fora. Ele não passou (2 de 4), então **não entra** como candidato. Os candidatos seguem sendo o alerta único e a R60
+(`PRE-REGISTRO-REGRA-SO-CHUVA-2027.md`).

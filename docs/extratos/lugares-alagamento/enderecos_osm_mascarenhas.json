@@ -1,0 +1,4126 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-05T17:30:34Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 3718523017,
+  "lat": -8.0928491,
+  "lon": -34.9091199,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1128",
+    "addr:postcode": "51170-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "amenity": "restaurant",
+    "cuisine": "regional",
+    "name": "Restaurante a Gauchinha",
+    "phone": "+55 81 3428-3192",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3718586631,
+  "lat": -8.0922089,
+  "lon": -34.9089999,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1062",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "amenity": "college",
+    "email": "recife-imbiribeira@grautecnico.com.br",
+    "name": "Grau Técnico",
+    "phone": "+55 81 3035-0010",
+    "website": "https://www.grautecnico.com.br/"
+  }
+},
+{
+  "type": "node",
+  "id": 3723512600,
+  "lat": -8.1073128,
+  "lon": -34.9118664,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2722",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "atm": "yes",
+    "phone": "+55 81 4004-1748",
+    "ref": "8322"
+  }
+},
+{
+  "type": "node",
+  "id": 3723548609,
+  "lat": -8.1083447,
+  "lon": -34.9115045,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2697",
+    "addr:postcode": "51150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira"
+  }
+},
+{
+  "type": "node",
+  "id": 5745976705,
+  "lat": -8.1384321,
+  "lon": -34.9168505,
+  "tags": {
+    "addr:housenumber": "6211",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5745976906,
+  "lat": -8.1414602,
+  "lon": -34.9173798,
+  "tags": {
+    "addr:housenumber": "6345",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5745976908,
+  "lat": -8.1410294,
+  "lon": -34.9173838,
+  "tags": {
+    "addr:housenumber": "7955",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5745976911,
+  "lat": -8.1408820,
+  "lon": -34.9173263,
+  "tags": {
+    "addr:housenumber": "7935",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5745976916,
+  "lat": -8.1399030,
+  "lon": -34.9172668,
+  "tags": {
+    "addr:housenumber": "7935",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5745976918,
+  "lat": -8.1405317,
+  "lon": -34.9171719,
+  "tags": {
+    "addr:housenumber": "7935",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5745976920,
+  "lat": -8.1367792,
+  "lon": -34.9159938,
+  "tags": {
+    "addr:housenumber": "6057",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5745976922,
+  "lat": -8.1355312,
+  "lon": -34.9157366,
+  "tags": {
+    "addr:housenumber": "5875",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5745976924,
+  "lat": -8.1349496,
+  "lon": -34.9156468,
+  "tags": {
+    "addr:housenumber": "5855",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5745976926,
+  "lat": -8.1346168,
+  "lon": -34.9162371,
+  "tags": {
+    "addr:housenumber": "5803",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5745976936,
+  "lat": -8.1428198,
+  "lon": -34.9176707,
+  "tags": {
+    "addr:housenumber": "6997",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5745976942,
+  "lat": -8.1423371,
+  "lon": -34.9176484,
+  "tags": {
+    "addr:housenumber": "6393",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5745976946,
+  "lat": -8.1422041,
+  "lon": -34.9175835,
+  "tags": {
+    "addr:housenumber": "6383",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5745976950,
+  "lat": -8.1420593,
+  "lon": -34.9175434,
+  "tags": {
+    "addr:housenumber": "6369",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5745976955,
+  "lat": -8.1419155,
+  "lon": -34.9175330,
+  "tags": {
+    "addr:housenumber": "6351",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5745976956,
+  "lat": -8.1417960,
+  "lon": -34.9175063,
+  "tags": {
+    "addr:housenumber": "6347",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5745977477,
+  "lat": -8.1373280,
+  "lon": -34.9164942,
+  "tags": {
+    "addr:housenumber": "6133",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5746162718,
+  "lat": -8.1302146,
+  "lon": -34.9155875,
+  "tags": {
+    "addr:housenumber": "5137",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5746162741,
+  "lat": -8.1306082,
+  "lon": -34.9157109,
+  "tags": {
+    "addr:housenumber": "5193",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5746162742,
+  "lat": -8.1307187,
+  "lon": -34.9155143,
+  "tags": {
+    "addr:housenumber": "165",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5746162743,
+  "lat": -8.1306745,
+  "lon": -34.9157202,
+  "tags": {
+    "addr:housenumber": "5199",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5746162746,
+  "lat": -8.1307528,
+  "lon": -34.9157343,
+  "tags": {
+    "addr:housenumber": "5209",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5746162756,
+  "lat": -8.1314476,
+  "lon": -34.9157055,
+  "tags": {
+    "addr:housenumber": "5293",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5746162761,
+  "lat": -8.1315011,
+  "lon": -34.9157192,
+  "tags": {
+    "addr:housenumber": "5297",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760945253,
+  "lat": -8.0958805,
+  "lon": -34.9098629,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1472",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760945264,
+  "lat": -8.0963196,
+  "lon": -34.9100000,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1482",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760945266,
+  "lat": -8.0955613,
+  "lon": -34.9097920,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1380",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760945267,
+  "lat": -8.0953026,
+  "lon": -34.9097345,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1310",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760945268,
+  "lat": -8.0947444,
+  "lon": -34.9096104,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1180",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760945269,
+  "lat": -8.0949783,
+  "lon": -34.9096624,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1302",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760948060,
+  "lat": -8.0918892,
+  "lon": -34.9089900,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1038",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760948079,
+  "lat": -8.0920062,
+  "lon": -34.9090112,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1048",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760948100,
+  "lat": -8.0921522,
+  "lon": -34.9090377,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1062",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760948112,
+  "lat": -8.0922875,
+  "lon": -34.9090623,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1080",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760948122,
+  "lat": -8.0924186,
+  "lon": -34.9090861,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1096",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760948132,
+  "lat": -8.0929327,
+  "lon": -34.9091795,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1138",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760948141,
+  "lat": -8.0925547,
+  "lon": -34.9091108,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1108",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760948194,
+  "lat": -8.0930575,
+  "lon": -34.9092022,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1148",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760948213,
+  "lat": -8.0933425,
+  "lon": -34.9092754,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1178",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760948529,
+  "lat": -8.0934914,
+  "lon": -34.9093449,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1190",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760948537,
+  "lat": -8.0936075,
+  "lon": -34.9093143,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1200",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760948545,
+  "lat": -8.0937382,
+  "lon": -34.9093892,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1220",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760948557,
+  "lat": -8.0938594,
+  "lon": -34.9094110,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1246",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760948570,
+  "lat": -8.0940442,
+  "lon": -34.9094595,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1268",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760948593,
+  "lat": -8.0942911,
+  "lon": -34.9095242,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1288",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760948620,
+  "lat": -8.0946323,
+  "lon": -34.9090448,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1413",
+    "addr:postcode": "51170-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760948702,
+  "lat": -8.0952466,
+  "lon": -34.9091825,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1481",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760948711,
+  "lat": -8.0968596,
+  "lon": -34.9095209,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1681",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "natural": "tree",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760948747,
+  "lat": -8.0956837,
+  "lon": -34.9092806,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1499",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760948756,
+  "lat": -8.0957690,
+  "lon": -34.9092997,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1511",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760948770,
+  "lat": -8.0958868,
+  "lon": -34.9093261,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1523",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760948788,
+  "lat": -8.0959846,
+  "lon": -34.9093480,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1535",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760948799,
+  "lat": -8.0962170,
+  "lon": -34.9094002,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1571",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760948851,
+  "lat": -8.0965341,
+  "lon": -34.9100749,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1528",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760948871,
+  "lat": -8.0969538,
+  "lon": -34.9100759,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1736",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760948910,
+  "lat": -8.0974150,
+  "lon": -34.9101680,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1776",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760948951,
+  "lat": -8.0982896,
+  "lon": -34.9104903,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1818",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760948996,
+  "lat": -8.1143349,
+  "lon": -34.9135888,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "3402",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760949018,
+  "lat": -8.1133131,
+  "lon": -34.9123487,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2381",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760949231,
+  "lat": -8.1080128,
+  "lon": -34.9114465,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2683",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760949247,
+  "lat": -8.1064501,
+  "lon": -34.9111347,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2727",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760949251,
+  "lat": -8.1068016,
+  "lon": -34.9118410,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2508",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760949256,
+  "lat": -8.1068369,
+  "lon": -34.9111416,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2557",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760949270,
+  "lat": -8.1070808,
+  "lon": -34.9112288,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2837",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760949298,
+  "lat": -8.1071308,
+  "lon": -34.9118682,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2560",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760949313,
+  "lat": -8.1074407,
+  "lon": -34.9119665,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2454",
+    "addr:postcode": "51150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760949314,
+  "lat": -8.1075189,
+  "lon": -34.9113312,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2857",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760949531,
+  "lat": -8.1080950,
+  "lon": -34.9120067,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2662",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "amenity": "fuel",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760949532,
+  "lat": -8.1077915,
+  "lon": -34.9113948,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2657",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760949593,
+  "lat": -8.1083076,
+  "lon": -34.9114609,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2697",
+    "addr:postcode": "51150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760949618,
+  "lat": -8.1085703,
+  "lon": -34.9113450,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2713",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760949966,
+  "lat": -8.1088010,
+  "lon": -34.9115983,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2809",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760949984,
+  "lat": -8.1090772,
+  "lon": -34.9122329,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2080",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760950078,
+  "lat": -8.1094222,
+  "lon": -34.9123029,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2084",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760950080,
+  "lat": -8.1095706,
+  "lon": -34.9123331,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2092",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760950090,
+  "lat": -8.1095574,
+  "lon": -34.9117292,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2097",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760950124,
+  "lat": -8.1097582,
+  "lon": -34.9123711,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2100",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760950140,
+  "lat": -8.1099147,
+  "lon": -34.9118383,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2513",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760950192,
+  "lat": -8.1103087,
+  "lon": -34.9124447,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2160",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760950235,
+  "lat": -8.1103502,
+  "lon": -34.9118536,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2525",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760950260,
+  "lat": -8.1105050,
+  "lon": -34.9118942,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2555",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760950262,
+  "lat": -8.1107192,
+  "lon": -34.9119647,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2560",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760950309,
+  "lat": -8.1107748,
+  "lon": -34.9125999,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2244",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760950318,
+  "lat": -8.1109892,
+  "lon": -34.9126458,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2252",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760950319,
+  "lat": -8.1109140,
+  "lon": -34.9120333,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2629",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760950349,
+  "lat": -8.1112112,
+  "lon": -34.9126869,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2284",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760950429,
+  "lat": -8.1120758,
+  "lon": -34.9128438,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "3110",
+    "addr:postcode": "51150-905",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760950479,
+  "lat": -8.1123430,
+  "lon": -34.9128771,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "3214",
+    "addr:postcode": "51150-905",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760950486,
+  "lat": -8.1124581,
+  "lon": -34.9123093,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2309",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760950501,
+  "lat": -8.1125474,
+  "lon": -34.9123156,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2313",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760950510,
+  "lat": -8.1126504,
+  "lon": -34.9123357,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "3175",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760950624,
+  "lat": -8.1127563,
+  "lon": -34.9123388,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2337",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760950634,
+  "lat": -8.1128629,
+  "lon": -34.9123592,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2351",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760950664,
+  "lat": -8.1135591,
+  "lon": -34.9135033,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2414",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760950710,
+  "lat": -8.1139724,
+  "lon": -34.9125754,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2471",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760950722,
+  "lat": -8.1144088,
+  "lon": -34.9127033,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2505",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760950735,
+  "lat": -8.1150372,
+  "lon": -34.9127358,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "3421",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760950748,
+  "lat": -8.1152419,
+  "lon": -34.9135839,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "3468",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "amenity": "fuel",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760950830,
+  "lat": -8.1248675,
+  "lon": -34.9152667,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4524",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760950833,
+  "lat": -8.1249829,
+  "lon": -34.9152895,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4536",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760950834,
+  "lat": -8.1251962,
+  "lon": -34.9153318,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4704",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760950862,
+  "lat": -8.1255564,
+  "lon": -34.9148626,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4715",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760950878,
+  "lat": -8.1255880,
+  "lon": -34.9154093,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4746",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760950892,
+  "lat": -8.1257378,
+  "lon": -34.9154390,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4754",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760950899,
+  "lat": -8.1257632,
+  "lon": -34.9149132,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4741",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760950906,
+  "lat": -8.1258453,
+  "lon": -34.9149246,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4745",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760950907,
+  "lat": -8.1259051,
+  "lon": -34.9154721,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4762",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760950916,
+  "lat": -8.1259520,
+  "lon": -34.9149393,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4759",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760951045,
+  "lat": -8.1261204,
+  "lon": -34.9149212,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4773",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760951051,
+  "lat": -8.1262145,
+  "lon": -34.9155000,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4780",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760951064,
+  "lat": -8.1263195,
+  "lon": -34.9155180,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4792",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760951068,
+  "lat": -8.1264196,
+  "lon": -34.9155352,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4788",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760951069,
+  "lat": -8.1263570,
+  "lon": -34.9149954,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4797",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760951075,
+  "lat": -8.1265144,
+  "lon": -34.9155515,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4800",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760951093,
+  "lat": -8.1266901,
+  "lon": -34.9155817,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4890",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 5760951099,
+  "lat": -8.1266355,
+  "lon": -34.9150340,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4805",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760951324,
+  "lat": -8.1272132,
+  "lon": -34.9156715,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4900",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760951330,
+  "lat": -8.1269078,
+  "lon": -34.9156190,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4896",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760951334,
+  "lat": -8.1268933,
+  "lon": -34.9150611,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4809",
+    "addr:postcode": "51150-004",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "loc_name": "Motudo Shineray",
+    "name": "Shineray Imbiribeira | Motudo Concessionária de Motos em Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760951346,
+  "lat": -8.1270143,
+  "lon": -34.9150865,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4815",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760951361,
+  "lat": -8.1272971,
+  "lon": -34.9151256,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4831",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760951392,
+  "lat": -8.1277743,
+  "lon": -34.9151917,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4861",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760951413,
+  "lat": -8.1284684,
+  "lon": -34.9152879,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4989",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760951648,
+  "lat": -8.1218616,
+  "lon": -34.9131805,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4223",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760951649,
+  "lat": -8.1214898,
+  "lon": -34.9147397,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4270",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760951671,
+  "lat": -8.1156343,
+  "lon": -34.9135157,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2666",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760951672,
+  "lat": -8.1160453,
+  "lon": -34.9135866,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2716",
+    "addr:postcode": "51150-902",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "source": "Prefeitura do Recife",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 5760951673,
+  "lat": -8.1157528,
+  "lon": -34.9135362,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2682",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760951674,
+  "lat": -8.1157262,
+  "lon": -34.9129030,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2671",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760951681,
+  "lat": -8.1158693,
+  "lon": -34.9129306,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "3547",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760951685,
+  "lat": -8.1158811,
+  "lon": -34.9135583,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2700",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760951694,
+  "lat": -8.1160740,
+  "lon": -34.9129709,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "3563",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760951716,
+  "lat": -8.1168265,
+  "lon": -34.9140449,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2778",
+    "addr:postcode": "51150-902",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760951816,
+  "lat": -8.1182978,
+  "lon": -34.9142490,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "3930",
+    "addr:postcode": "51150-902",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952065,
+  "lat": -8.1187557,
+  "lon": -34.9141390,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4000",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952096,
+  "lat": -8.1189005,
+  "lon": -34.9136068,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4019",
+    "addr:postcode": "51150-902",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952102,
+  "lat": -8.1190697,
+  "lon": -34.9142252,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4030",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952235,
+  "lat": -8.1192681,
+  "lon": -34.9142567,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4052",
+    "addr:postcode": "51150-902",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952268,
+  "lat": -8.1197426,
+  "lon": -34.9143867,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4080",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952292,
+  "lat": -8.1204660,
+  "lon": -34.9144995,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4152",
+    "addr:postcode": "51150-902",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952294,
+  "lat": -8.1202288,
+  "lon": -34.9135274,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4115",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952299,
+  "lat": -8.1204701,
+  "lon": -34.9137950,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4135",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952315,
+  "lat": -8.1210451,
+  "lon": -34.9146077,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4204",
+    "addr:postcode": "51150-902",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952331,
+  "lat": -8.1236039,
+  "lon": -34.9144154,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4455",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952332,
+  "lat": -8.1242276,
+  "lon": -34.9145228,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4555",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952333,
+  "lat": -8.1239463,
+  "lon": -34.9144744,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4537",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952338,
+  "lat": -8.1245094,
+  "lon": -34.9145712,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4561",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952347,
+  "lat": -8.1251638,
+  "lon": -34.9144980,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4651",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952404,
+  "lat": -8.0843168,
+  "lon": -34.9074127,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "40",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952413,
+  "lat": -8.0845253,
+  "lon": -34.9074064,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "56",
+    "addr:postcode": "50770-110",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Afogados",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952442,
+  "lat": -8.0849797,
+  "lon": -34.9074100,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "250",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952452,
+  "lat": -8.0850998,
+  "lon": -34.9074372,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "262",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952460,
+  "lat": -8.0852064,
+  "lon": -34.9074613,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "274",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952473,
+  "lat": -8.0853145,
+  "lon": -34.9074858,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "286",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952487,
+  "lat": -8.0854220,
+  "lon": -34.9075102,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "298",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952498,
+  "lat": -8.0855406,
+  "lon": -34.9075371,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "310",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952533,
+  "lat": -8.0858015,
+  "lon": -34.9075962,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "344",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952549,
+  "lat": -8.0859223,
+  "lon": -34.9076236,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "356",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952557,
+  "lat": -8.0860313,
+  "lon": -34.9076483,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "368",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952570,
+  "lat": -8.0861384,
+  "lon": -34.9076726,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "380",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952595,
+  "lat": -8.0862456,
+  "lon": -34.9076969,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "392",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952607,
+  "lat": -8.0863533,
+  "lon": -34.9077213,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "404",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952616,
+  "lat": -8.0864577,
+  "lon": -34.9077449,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "416",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952634,
+  "lat": -8.0865650,
+  "lon": -34.9077692,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "428",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952651,
+  "lat": -8.0866942,
+  "lon": -34.9077985,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "440",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952654,
+  "lat": -8.0871820,
+  "lon": -34.9079157,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "498",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952689,
+  "lat": -8.0869550,
+  "lon": -34.9078675,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "474",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952707,
+  "lat": -8.0870741,
+  "lon": -34.9078925,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "486",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952732,
+  "lat": -8.0872885,
+  "lon": -34.9079378,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "510",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952746,
+  "lat": -8.0874475,
+  "lon": -34.9079754,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "522",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952777,
+  "lat": -8.0876098,
+  "lon": -34.9080105,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "546",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952807,
+  "lat": -8.0881192,
+  "lon": -34.9080993,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "606",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952812,
+  "lat": -8.0882337,
+  "lon": -34.9081244,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "618",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952819,
+  "lat": -8.0883383,
+  "lon": -34.9081473,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "630",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952826,
+  "lat": -8.0884432,
+  "lon": -34.9081704,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "642",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952833,
+  "lat": -8.0885490,
+  "lon": -34.9081936,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "654",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952838,
+  "lat": -8.0889642,
+  "lon": -34.9082847,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "702",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952840,
+  "lat": -8.0886516,
+  "lon": -34.9082161,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "666",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952846,
+  "lat": -8.0887562,
+  "lon": -34.9082390,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "678",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952850,
+  "lat": -8.0888609,
+  "lon": -34.9082620,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "690",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952858,
+  "lat": -8.0890683,
+  "lon": -34.9083075,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "714",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952862,
+  "lat": -8.0891819,
+  "lon": -34.9083324,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "726",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952872,
+  "lat": -8.0894462,
+  "lon": -34.9083904,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "760",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952879,
+  "lat": -8.0895677,
+  "lon": -34.9084171,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "772",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952885,
+  "lat": -8.0896778,
+  "lon": -34.9084413,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "784",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952889,
+  "lat": -8.0897882,
+  "lon": -34.9084655,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "796",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952892,
+  "lat": -8.0898975,
+  "lon": -34.9084895,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "808",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952898,
+  "lat": -8.0900241,
+  "lon": -34.9085172,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "820",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952902,
+  "lat": -8.0903002,
+  "lon": -34.9086120,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "850",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952907,
+  "lat": -8.0904287,
+  "lon": -34.9086351,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "884",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952909,
+  "lat": -8.0905429,
+  "lon": -34.9086556,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "884",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952911,
+  "lat": -8.0908209,
+  "lon": -34.9087054,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "898",
+    "addr:postcode": "51150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "amenity": "fuel",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952912,
+  "lat": -8.1030889,
+  "lon": -34.9115966,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2156",
+    "addr:postcode": "51150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952914,
+  "lat": -8.1002701,
+  "lon": -34.9099068,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1967",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952915,
+  "lat": -8.0988149,
+  "lon": -34.9104337,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1854",
+    "addr:postcode": "51150-258",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952916,
+  "lat": -8.0995560,
+  "lon": -34.9111074,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1920",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952917,
+  "lat": -8.1008059,
+  "lon": -34.9098656,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1999",
+    "addr:postcode": "51150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760952920,
+  "lat": -8.1000868,
+  "lon": -34.9116138,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1788",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760953168,
+  "lat": -8.1005670,
+  "lon": -34.9110597,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1856",
+    "addr:postcode": "51150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760953170,
+  "lat": -8.1018820,
+  "lon": -34.9108390,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1968",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760953171,
+  "lat": -8.1027555,
+  "lon": -34.9098733,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2159",
+    "addr:postcode": "51150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "amenity": "school",
+    "name": "Universidade Salgado de Oliveira, Universo Recife Campus",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760953173,
+  "lat": -8.1022499,
+  "lon": -34.9114239,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2028",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760953178,
+  "lat": -8.1038356,
+  "lon": -34.9113612,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2200",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760953191,
+  "lat": -8.1041122,
+  "lon": -34.9112556,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2284",
+    "addr:postcode": "51150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760953198,
+  "lat": -8.1044387,
+  "lon": -34.9107554,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2871",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760953199,
+  "lat": -8.1045115,
+  "lon": -34.9113335,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2314",
+    "addr:postcode": "51150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760953209,
+  "lat": -8.1047941,
+  "lon": -34.9106818,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2885",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760953213,
+  "lat": -8.1048085,
+  "lon": -34.9108423,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2725",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760953217,
+  "lat": -8.1051359,
+  "lon": -34.9114468,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2364",
+    "addr:postcode": "51150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760953323,
+  "lat": -8.1051735,
+  "lon": -34.9108800,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2931",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760953334,
+  "lat": -8.1054434,
+  "lon": -34.9115460,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2384",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760953335,
+  "lat": -8.1054354,
+  "lon": -34.9109262,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2755",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760953343,
+  "lat": -8.1055938,
+  "lon": -34.9115832,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2392",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760953345,
+  "lat": -8.1056370,
+  "lon": -34.9109885,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2777",
+    "addr:postcode": "51150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760953349,
+  "lat": -8.1058101,
+  "lon": -34.9116317,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2686",
+    "addr:postcode": "51150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira"
+  }
+},
+{
+  "type": "node",
+  "id": 5760953350,
+  "lat": -8.1058783,
+  "lon": -34.9110045,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2785",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760953353,
+  "lat": -8.1060508,
+  "lon": -34.9110350,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2455",
+    "addr:postcode": "55150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "alt_name": "Newvia Refife; Bajaj; Bajaj Recife",
+    "brand": "Bajaj",
+    "brand:wikidata": "Q10910065",
+    "contact:mobile": "+55 81 9 8944-2747",
+    "contact:website": "https://bajaj.com.br/",
+    "name": "Bajaj Newvia",
+    "opening_hours": "Mo-Fr 08:00-18:00; Sa 08:00-16:00; PH off; Su off",
+    "shop": "motorcycle",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760953357,
+  "lat": -8.1060178,
+  "lon": -34.9116721,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2712",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760953360,
+  "lat": -8.1061730,
+  "lon": -34.9117046,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2728",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760956249,
+  "lat": -8.1283420,
+  "lon": -34.9165014,
+  "tags": {
+    "addr:housenumber": "4930",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760956252,
+  "lat": -8.0850103,
+  "lon": -34.9069377,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "291",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760956523,
+  "lat": -8.0875395,
+  "lon": -34.9074866,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "533",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760956565,
+  "lat": -8.0882301,
+  "lon": -34.9076443,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "459",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 5760962296,
+  "lat": -8.0857412,
+  "lon": -34.9070992,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "291",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 6525254706,
+  "lat": -8.1171117,
+  "lon": -34.9125239,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "7787",
+    "addr:postcode": "51150-902",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "building": "roof",
+    "description": "Ginásio de Esportes Geraldo Magalhães chamado de Geraldão é um ginásio poliesportivo localizado no bairro da Imbiribeira em Recife foi fundado no dia 12 de novembro de 1970 por Geraldo Magalhães Melo ex-prefeito do Recife.",
+    "leisure": "sports_centre",
+    "name": "Geraldão - Ginásio de Esportes Geraldo Magalhães",
+    "phone": "+55 81 98847 8553",
+    "sport": "basketball;volleyball",
+    "start_date": "12 de novembro de 1970"
+  }
+},
+{
+  "type": "node",
+  "id": 7297314385,
+  "lat": -8.0850227,
+  "lon": -34.9073935,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "205",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Afogados",
+    "name": "Imbiribeira Pallets & Móveis Sustentáveis",
+    "shop": "furniture"
+  }
+},
+{
+  "type": "node",
+  "id": 8140111351,
+  "lat": -8.0853386,
+  "lon": -34.9069150,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "291",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "air_conditioning": "yes",
+    "internet_access": "yes",
+    "name": "IBRA ITV Inspeção Veicular",
+    "opening_hours": "Mo-Sa 07:15-17:00",
+    "payment:cash": "yes",
+    "phone": "+558131261574",
+    "shop": "yes",
+    "website": "www.ibraitv.com.br",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9349742889,
+  "lat": -8.1144499,
+  "lon": -34.9135737,
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "3402",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "name": "BrasilNET",
+    "shop": "electronics",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "node",
+  "id": 13057154669,
+  "lat": -8.1006971,
+  "lon": -34.9100633,
+  "tags": {
+    "addr:housenumber": "1999",
+    "addr:postcode": "51160-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Morais",
+    "addr:suburb": "Imbiribeira",
+    "description": "CNEFE 2022 Centro Automotivo",
+    "fixme": "Verificar coordenadas",
+    "note": "Sem setor ou quadra no bayface do IBGE 0523-0357P-4-3",
+    "shop": "car_repair"
+  }
+},
+{
+  "type": "node",
+  "id": 13057154670,
+  "lat": -8.1006952,
+  "lon": -34.9100673,
+  "tags": {
+    "addr:housenumber": "1967",
+    "addr:postcode": "51160-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Morais",
+    "addr:suburb": "Imbiribeira",
+    "fixme": "Verificar coordenadas",
+    "name": "Concessionária de Veículos",
+    "note": "Sem setor ou quadra no bayface do IBGE 0523-0357P-4-3",
+    "shop": "car"
+  }
+},
+{
+  "type": "node",
+  "id": 13057154671,
+  "lat": -8.1007416,
+  "lon": -34.9104754,
+  "tags": {
+    "addr:housenumber": "1860",
+    "addr:postcode": "51150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Morais",
+    "addr:suburb": "Imbiribeira",
+    "name": "Concessionária Sael"
+  }
+},
+{
+  "type": "node",
+  "id": 13057154672,
+  "lat": -8.0996724,
+  "lon": -34.9104014,
+  "tags": {
+    "addr:housenumber": "1920",
+    "addr:postcode": "51150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Morais",
+    "addr:suburb": "Imbiribeira",
+    "name": "Concessionária Hyundai"
+  }
+},
+{
+  "type": "node",
+  "id": 13057154673,
+  "lat": -8.1006752,
+  "lon": -34.9100833,
+  "tags": {
+    "addr:housenumber": "1919",
+    "addr:postcode": "51160-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Morais",
+    "addr:suburb": "Imbiribeira",
+    "amenity": "school",
+    "fixme": "Verificar coordenadas",
+    "name": "Faculdade",
+    "note": "Sem setor ou quadra no bayface do IBGE 0523-0357P-4-3"
+  }
+},
+{
+  "type": "node",
+  "id": 13057155024,
+  "lat": -8.0988512,
+  "lon": -34.9097983,
+  "tags": {
+    "addr:housenumber": "6997 B",
+    "addr:postcode": "51150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Morais",
+    "addr:suburb": "Imbiribeira",
+    "fixme": "Verificar coordenadas",
+    "healthcare": "yes",
+    "name": "Usf Cafesópolis",
+    "note": "Sem setor ou quadra no bayface do IBGE 0523-0357P-3-6"
+  }
+},
+{
+  "type": "node",
+  "id": 13057155071,
+  "lat": -8.0985805,
+  "lon": -34.9099228,
+  "tags": {
+    "addr:housenumber": "44",
+    "addr:postcode": "51150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Morais",
+    "addr:suburb": "Imbiribeira",
+    "description": "CNEFE 2022 Borracharia",
+    "repair": "yes",
+    "shop": "tyres"
+  }
+},
+{
+  "type": "node",
+  "id": 13057155073,
+  "lat": -8.0985399,
+  "lon": -34.9098924,
+  "tags": {
+    "addr:housenumber": "1801",
+    "addr:postcode": "51150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Morais",
+    "addr:suburb": "Imbiribeira",
+    "name": "Granvia"
+  }
+},
+{
+  "type": "node",
+  "id": 13057155074,
+  "lat": -8.0985377,
+  "lon": -34.9098908,
+  "tags": {
+    "addr:housenumber": "44 A",
+    "addr:postcode": "51150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Morais",
+    "addr:suburb": "Imbiribeira",
+    "description": "CNEFE 2022 Oficina de Bicicleta",
+    "repair": "yes",
+    "shop": "bicycle"
+  }
+},
+{
+  "type": "way",
+  "id": 156132767,
+  "center": {
+    "lat": -8.1000704,
+    "lon": -34.9095154
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1919",
+    "addr:postcode": "51150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "amenity": "courthouse",
+    "description": "Juizado Especial Civil",
+    "name": "Fórum Desembargador Benildes de Souza Ribeiro",
+    "phone": "+55 81 3183-1550",
+    "source": "Prefeitura do Recife",
+    "website": "https://tjpe.jus.br/"
+  }
+},
+{
+  "type": "way",
+  "id": 179272352,
+  "center": {
+    "lat": -8.1342093,
+    "lon": -34.9158729
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "5777",
+    "addr:postcode": "51210-001",
+    "addr:street": "Avenida Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "amenity": "bank",
+    "brand": "Caixa Econômica Federal",
+    "brand:wikidata": "Q835283",
+    "brand:wikipedia": "pt:Caixa Econômica Federal",
+    "building": "yes",
+    "name": "Caixa Econômica Federal",
+    "opening_hours": "Mo-Fr 10:00-16:00",
+    "phone": "+55 81 3343-8000",
+    "ref": "0047"
+  }
+},
+{
+  "type": "way",
+  "id": 184171993,
+  "center": {
+    "lat": -8.1119927,
+    "lon": -34.9108092
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2697",
+    "addr:postcode": "51150-905",
+    "addr:street": "Avenida Mascarenhas de Morais",
+    "addr:suburb": "Imbiribeira",
+    "building": "yes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "way",
+  "id": 184172558,
+  "center": {
+    "lat": -8.1116246,
+    "lon": -34.9129770
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2350",
+    "addr:postcode": "51150-905",
+    "addr:street": "Avenida Marechal Mascarenhas de Morais",
+    "addr:suburb": "Imbiribeira",
+    "amenity": "bank",
+    "brand": "Banco do Brasil",
+    "brand:wikidata": "Q610817",
+    "brand:wikipedia": "en:Banco do Brasil",
+    "building": "yes",
+    "name": "Banco do Brasil",
+    "phone": "+55 81 3471-1000"
+  }
+},
+{
+  "type": "way",
+  "id": 368199767,
+  "center": {
+    "lat": -8.0916158,
+    "lon": -34.9088888
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1022",
+    "addr:postcode": "51150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "building": "roof",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "way",
+  "id": 395800579,
+  "center": {
+    "lat": -8.0913506,
+    "lon": -34.9082079
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "945",
+    "addr:postcode": "51150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "building": "yes",
+    "name": "Grillo Home Decor",
+    "operator": "Grillo",
+    "phone": "+55 81 3428-4222",
+    "shop": "interior_decoration",
+    "website": "http://www.grillohomedecor.com.br"
+  }
+},
+{
+  "type": "way",
+  "id": 395800580,
+  "center": {
+    "lat": -8.0868473,
+    "lon": -34.9071646
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "417",
+    "addr:postcode": "50770-110",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Afogados",
+    "building": "yes",
+    "name": "Flor Arte",
+    "shop": "interior_decoration",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "way",
+  "id": 435563937,
+  "center": {
+    "lat": -8.1318919,
+    "lon": -34.9156826
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "5313",
+    "addr:postcode": "51150-004",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "brand": "Ibis",
+    "brand:wikidata": "Q920166",
+    "brand:wikipedia": "en:Ibis (hotel)",
+    "building": "yes",
+    "description": "Hotel Ibis Recife Aeroporto",
+    "internet_access": "yes",
+    "name": "ibis Recife Aeroporto",
+    "operator": "Accor",
+    "phone": "+55 81 3201-8700",
+    "smoking": "outside",
+    "stars": "3",
+    "start_date": "2015",
+    "tourism": "hotel",
+    "website": "https://all.accor.com/hotel/8842/index.pt-br.shtml",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 435563940,
+  "center": {
+    "lat": -8.1346746,
+    "lon": -34.9162539
+  },
+  "tags": {
+    "addr:housenumber": "5803",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "amenity": "fuel",
+    "brand": "Ipiranga",
+    "brand:wikidata": "Q2081136",
+    "brand:wikipedia": "pt:Ipiranga (empresa)",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "way",
+  "id": 476390639,
+  "center": {
+    "lat": -8.1278620,
+    "lon": -34.9158009
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4900",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "amenity": "fuel",
+    "brand": "Shell",
+    "building": "roof",
+    "compressed_air": "yes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "way",
+  "id": 482341976,
+  "center": {
+    "lat": -8.1250045,
+    "lon": -34.9137850
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4631",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "amenity": "courthouse",
+    "building": "yes",
+    "name": "Forúm Advogado José Barbosa de Araújo",
+    "operator": "TRT - Tribunal Regional do Trabalho do Recife 6° Região",
+    "phone": "+55 81 3225-3200",
+    "source": "Prefeitura do Recife",
+    "website": "https://www.trt6.jus.br/portal/"
+  }
+},
+{
+  "type": "way",
+  "id": 489646152,
+  "center": {
+    "lat": -8.0987999,
+    "lon": -34.9104088
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1854",
+    "addr:postcode": "51150-258",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "amenity": "fuel",
+    "building": "roof",
+    "fuel:octane_87": "yes",
+    "self_service": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 580464023,
+  "center": {
+    "lat": -8.1330910,
+    "lon": -34.9159119
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "5653",
+    "addr:postcode": "51210-080",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "amenity": "car_rental",
+    "brand": "Localiza",
+    "brand:wikidata": "Q10319490",
+    "brand:wikipedia": "en:Localiza",
+    "name": "Localiza"
+  }
+},
+{
+  "type": "way",
+  "id": 586076787,
+  "center": {
+    "lat": -8.1198687,
+    "lon": -34.9127985
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4075",
+    "addr:postcode": "51150-700",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "air_conditioning": "yes",
+    "building": "yes",
+    "building:levels": "3",
+    "name": "Atacado dos Presentes",
+    "opening_hours": "Mo-Sa 08:00-20:00",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "payment:visa_electron": "yes",
+    "phone": "+55 81 3878-0686",
+    "shop": "department_store",
+    "stroller": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 586077147,
+  "center": {
+    "lat": -8.1209220,
+    "lon": -34.9138453
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "ao lado do 4.202",
+    "addr:postcode": "51150-902",
+    "addr:street": "Avenida Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "building": "hospital",
+    "name": "UPA Imbiribeira – Maria Esther Souto Carvalho"
+  }
+},
+{
+  "type": "way",
+  "id": 588233600,
+  "center": {
+    "lat": -8.1118376,
+    "lon": -34.9110422
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2967",
+    "addr:postcode": "51150-905",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes;Avenida Mascarenhas de Morais",
+    "addr:suburb": "Imbiribeira",
+    "landuse": "retail",
+    "name": "Ferreira Costa Home Center",
+    "phone": "+55 81 3338 8333",
+    "shop": "department_store",
+    "source": "Prefeitura do Recife",
+    "website": "https://www.ferreiracosta.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 588240176,
+  "center": {
+    "lat": -8.1182307,
+    "lon": -34.9128360
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "3905",
+    "addr:postcode": "51150-902",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "amenity": "university",
+    "name": "Universidade Tiradentes",
+    "source": "Prefeitura do Recife;survey",
+    "website": "https://pe.unit.br/"
+  }
+},
+{
+  "type": "way",
+  "id": 588240178,
+  "center": {
+    "lat": -8.1188078,
+    "lon": -34.9124842
+  },
+  "tags": {
+    "addr:housenumber": "3963",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "building": "yes",
+    "name": "Home Center Tupan",
+    "shop": "yes",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "way",
+  "id": 588240182,
+  "center": {
+    "lat": -8.1195312,
+    "lon": -34.9126121
+  },
+  "tags": {
+    "addr:housenumber": "4025",
+    "addr:postcode": "51150-902",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "building": "yes",
+    "name": "Shopping do Automóvel de Pernambuco",
+    "shop": "car",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "way",
+  "id": 628477161,
+  "center": {
+    "lat": -8.1028553,
+    "lon": -34.9099185
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2159",
+    "addr:postcode": "51150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "alt_name": "Universo Recife Campus",
+    "amenity": "school",
+    "name": "Universidade Salgado de Oliveira",
+    "phone": "+55 81 3797-9026",
+    "short_name": "Universo",
+    "website": "http://universo.edu.br"
+  }
+},
+{
+  "type": "way",
+  "id": 628477162,
+  "center": {
+    "lat": -8.1023749,
+    "lon": -34.9097862
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2169",
+    "addr:postcode": "51150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "building": "school",
+    "phone": "+55 81 3797-9026",
+    "website": "http://universo.edu.br"
+  }
+},
+{
+  "type": "way",
+  "id": 629305074,
+  "center": {
+    "lat": -8.0893215,
+    "lon": -34.9077302
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "701",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "building": "yes",
+    "name": "Caoa Chery",
+    "shop": "car",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "way",
+  "id": 629307920,
+  "center": {
+    "lat": -8.0898854,
+    "lon": -34.9078608
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "841",
+    "addr:postcode": "51150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "building": "yes",
+    "name": "DMagazine",
+    "shop": "department_store",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "way",
+  "id": 629319082,
+  "center": {
+    "lat": -8.1017952,
+    "lon": -34.9113270
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1968",
+    "addr:postcode": "51150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "building": "yes",
+    "name": "Jacaúna Móveis Imbiribeira",
+    "opening_hours": "Mo-Sa 08:00-19:00",
+    "phone": "+55 81 3471-4886",
+    "shop": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 629319083,
+  "center": {
+    "lat": -8.1022440,
+    "lon": -34.9113459
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2028",
+    "addr:postcode": "51150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "amenity": "community_centre",
+    "building": "yes",
+    "name": "Associação dos Fornecedores de Cana",
+    "phone": "+55 81 3316-0955",
+    "website": "http://afcp.com.br"
+  }
+},
+{
+  "type": "way",
+  "id": 629319084,
+  "center": {
+    "lat": -8.1031309,
+    "lon": -34.9115390
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2156",
+    "addr:postcode": "51150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "brand": "Fiat",
+    "brand:wikidata": "Q27597",
+    "brand:wikipedia": "en:Fiat",
+    "building": "yes",
+    "name": "Fiat Italiana",
+    "opening_hours": "Mo-Fr 08:00-18:00",
+    "phone": "+55 81 2121-1100",
+    "shop": "car",
+    "website": "https://italiana.com.br/"
+  }
+},
+{
+  "type": "way",
+  "id": 629319085,
+  "center": {
+    "lat": -8.1038213,
+    "lon": -34.9113620
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2200",
+    "addr:postcode": "51150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "building": "yes",
+    "opening_hours": "Mo-Fr 07:30-17:30",
+    "operator": "HC Pneus",
+    "phone": "+55 81 3339-4150",
+    "shop": "yes",
+    "website": "http://hcpneus.com.br"
+  }
+},
+{
+  "type": "way",
+  "id": 629319089,
+  "center": {
+    "lat": -8.1044232,
+    "lon": -34.9113402
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2314",
+    "addr:postcode": "51180-970",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "amenity": "post_office",
+    "brand": "Correios",
+    "brand:wikidata": "Q3375004",
+    "brand:wikipedia": "en:Correios",
+    "building": "yes",
+    "name": "Correios",
+    "opening_hours": "Mo-Sa 09:00-18:00",
+    "operator": "Correios",
+    "operator:wikidata": "Q3375004",
+    "operator:wikipedia": "en:Correios",
+    "phone": "+55 81 3049 4246; +55 81 3471 3331"
+  }
+},
+{
+  "type": "way",
+  "id": 629319091,
+  "center": {
+    "lat": -8.1043643,
+    "lon": -34.9105672
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2725",
+    "addr:postcode": "51150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "brand": "Honda",
+    "brand:wikidata": "Q9584",
+    "brand:wikipedia": "en:Honda",
+    "building": "yes",
+    "name": "Honda",
+    "shop": "motorcycle"
+  }
+},
+{
+  "type": "way",
+  "id": 629319092,
+  "center": {
+    "lat": -8.1040501,
+    "lon": -34.9106578
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2349",
+    "addr:postcode": "51150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "amenity": "fuel",
+    "building": "roof",
+    "fuel:octane_87": "yes",
+    "self_service": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 629319095,
+  "center": {
+    "lat": -8.1057869,
+    "lon": -34.9117282
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2686",
+    "addr:postcode": "51150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "amenity": "bank",
+    "brand": "Bradesco",
+    "brand:wikidata": "Q806181",
+    "brand:wikipedia": "en:Banco Bradesco",
+    "building": "yes",
+    "name": "Bradesco",
+    "phone": "+55 81 3003-8172",
+    "ref": "2798",
+    "website": "https://banco.bradesco/html/classic/index.shtm"
+  }
+},
+{
+  "type": "way",
+  "id": 629319099,
+  "center": {
+    "lat": -8.1072791,
+    "lon": -34.9119301
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2722",
+    "addr:postcode": "51150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "amenity": "bank",
+    "brand": "Itaú Unibanco",
+    "brand:wikidata": "Q1424293",
+    "brand:wikipedia": "pt:Itaú Unibanco",
+    "building": "yes",
+    "name": "Itaú",
+    "ref": "8322",
+    "website": "https://www.itau.com.br/"
+  }
+},
+{
+  "type": "way",
+  "id": 629319103,
+  "center": {
+    "lat": -8.1085159,
+    "lon": -34.9121949
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2722",
+    "addr:postcode": "51150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "amenity": "bank",
+    "brand": "Itaú Unibanco",
+    "brand:wikidata": "Q1424293",
+    "brand:wikipedia": "pt:Itaú Unibanco",
+    "building": "yes",
+    "name": "Itaú",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "way",
+  "id": 629319111,
+  "center": {
+    "lat": -8.1098963,
+    "lon": -34.9116133
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2513",
+    "addr:postcode": "51150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "brand": "Suzuki",
+    "brand:wikidata": "Q181642",
+    "brand:wikipedia": "en:Suzuki",
+    "building": "yes",
+    "name": "Suzuki Rensai",
+    "phone": "+55 81 3126-5656",
+    "shop": "car",
+    "website": "https://www.suzukiveiculos.com.br/"
+  }
+},
+{
+  "type": "way",
+  "id": 629319115,
+  "center": {
+    "lat": -8.1097123,
+    "lon": -34.9125476
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2100",
+    "addr:postcode": "51150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "building": "yes",
+    "name": "Eurovia Veiculos Seminovos",
+    "shop": "car"
+  }
+},
+{
+  "type": "way",
+  "id": 629319164,
+  "center": {
+    "lat": -8.1136924,
+    "lon": -34.9121746
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2423",
+    "addr:postcode": "51150-001",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "brand": "Porsche",
+    "brand:wikidata": "Q40993",
+    "brand:wikipedia": "en:Porsche",
+    "building": "yes",
+    "layer": "-1",
+    "name": "Porsche Center Recife",
+    "opening_hours": "Mo-Fr 08:00-19:00",
+    "operator": "Stuttgart",
+    "phone": "+55 81 3312 0950",
+    "service:vehicle:car_repair": "yes",
+    "service:vehicle:new_car_sales": "yes",
+    "service:vehicle:used_car_sales": "yes",
+    "shop": "car",
+    "website": "https://www.stuttgartporsche.com.br"
+  }
+},
+{
+  "type": "way",
+  "id": 629319172,
+  "center": {
+    "lat": -8.1175884,
+    "lon": -34.9138784
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "3000",
+    "addr:postcode": "51150-902",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "amenity": "fuel",
+    "brand": "Ipiranga",
+    "brand:wikidata": "Q2081136",
+    "brand:wikipedia": "pt:Ipiranga (empresa)",
+    "building": "roof",
+    "fuel:octane_87": "yes",
+    "name": "Ipiranga",
+    "self_service": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 629322822,
+  "center": {
+    "lat": -8.1203083,
+    "lon": -34.9146206
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4152",
+    "addr:postcode": "51150-902",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "brand": "Mercedes-Benz",
+    "brand:wikidata": "Q36008",
+    "brand:wikipedia": "en:Mercedes-Benz",
+    "building": "yes",
+    "name": "Mercedes Benz do Brasil",
+    "shop": "car"
+  }
+},
+{
+  "type": "way",
+  "id": 643849099,
+  "center": {
+    "lat": -8.1206307,
+    "lon": -34.9135532
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "4135",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "alt_name": "Armazém Ribeira",
+    "building": "yes",
+    "name": "Ribeira",
+    "shop": "hardware",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "way",
+  "id": 691098111,
+  "center": {
+    "lat": -8.1056046,
+    "lon": -34.9115984
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2392",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "building": "yes",
+    "name": "Made Center",
+    "shop": "general"
+  }
+},
+{
+  "type": "way",
+  "id": 771504826,
+  "center": {
+    "lat": -8.1209157,
+    "lon": -34.9138542
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "ao lado do 4.202",
+    "addr:street": "Avenida Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "amenity": "hospital",
+    "email": "upa1@uol.com.br",
+    "healthcare": "hospital",
+    "name": "UPA Imbiribeira – Maria Esther Souto Carvalho",
+    "phone": "+55 81 3184 4328"
+  }
+},
+{
+  "type": "way",
+  "id": 783623515,
+  "center": {
+    "lat": -8.0857178,
+    "lon": -34.9069147
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "291",
+    "addr:postcode": "31261-574",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "building": "retail",
+    "building:levels": "2",
+    "name": "Ibra Inspecao Veicular"
+  }
+},
+{
+  "type": "way",
+  "id": 813409518,
+  "center": {
+    "lat": -8.1357758,
+    "lon": -34.9157797
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "5875",
+    "addr:postcode": "51210-001",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "amenity": "car_rental",
+    "barrier": "wall",
+    "branch": "Recife Aeroporto",
+    "brand": "Movida",
+    "brand:wikidata": "Q106632587",
+    "brand:wikipedia": "pt:Movida",
+    "name": "Movida",
+    "opening_hours": "24/7",
+    "phone": "0800 6068686",
+    "source": "Prefeitura do Recife",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 813936774,
+  "center": {
+    "lat": -8.1002372,
+    "lon": -34.9114591
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "1788",
+    "addr:postcode": "51150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "landuse": "garages",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "way",
+  "id": 857933842,
+  "center": {
+    "lat": -8.0921883,
+    "lon": -34.9083886
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "977",
+    "addr:postcode": "51150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "alt_name": "Cerpe Imbiribeira",
+    "building": "yes",
+    "dispensing": "no",
+    "healthcare": "laboratory",
+    "name": "Cerpe Diagnóticos",
+    "opening_hours": "Mo-Fr 06:00-13:00; Sa 06:00-11:00",
+    "operator": "Grupo Dasa",
+    "ref": "Unidade Imbiribeira",
+    "website": "https://cerpe.com.br/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1001567800,
+  "center": {
+    "lat": -8.0890514,
+    "lon": -34.9076684
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "701",
+    "addr:postcode": "51150-000",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "brand": "Hyundai",
+    "brand:wikidata": "Q55931",
+    "brand:wikipedia": "en:Hyundai Motor Company",
+    "building": "yes",
+    "name": "Hyundai",
+    "shop": "car"
+  }
+},
+{
+  "type": "way",
+  "id": 1013224412,
+  "center": {
+    "lat": -8.1143159,
+    "lon": -34.9140249
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "3402",
+    "addr:postcode": "51150-902",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "air_conditioning": "yes",
+    "brand": "Sam's Club",
+    "brand:wikidata": "Q1972120",
+    "brand:wikipedia": "en:Sam's Club",
+    "building": "yes",
+    "building:levels": "3",
+    "name": "Sam's Club",
+    "phone": "+55 81 3497-8655",
+    "shop": "wholesale",
+    "stroller": "yes",
+    "website": "https://www.samsclub.com.br/",
+    "wheelchair": "yes",
+    "wholesale": "supermarket"
+  }
+},
+{
+  "type": "way",
+  "id": 1013224438,
+  "center": {
+    "lat": -8.1135630,
+    "lon": -34.9138575
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "2414",
+    "addr:postcode": "51150-902",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "landuse": "industrial",
+    "name": "Indaiá Brasil",
+    "phone": "+55 81 3339-6378",
+    "website": "https://indaia.com.br/"
+  }
+},
+{
+  "type": "way",
+  "id": 1023463449,
+  "center": {
+    "lat": -8.1370706,
+    "lon": -34.9157818
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "6057",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "industrial": "packaging",
+    "landuse": "industrial",
+    "name": "Alberto S.A",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "way",
+  "id": 1023463451,
+  "center": {
+    "lat": -8.1375425,
+    "lon": -34.9165927
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "6133",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "amenity": "car_rental",
+    "barrier": "wall",
+    "name": "Foco",
+    "source": "Prefeitura do Recife",
+    "website": "https://www.aluguefoco.com.br/"
+  }
+},
+{
+  "type": "way",
+  "id": 1023463453,
+  "center": {
+    "lat": -8.1392504,
+    "lon": -34.9165814
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "6333",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "barrier": "wall",
+    "government": "transportation",
+    "name": "Agência Nacional de Aviação Civil",
+    "office": "government",
+    "short_name": "ANAC",
+    "source": "Prefeitura do Recife",
+    "website": "https://www.anac.gov.br/"
+  }
+},
+{
+  "type": "way",
+  "id": 1023463454,
+  "center": {
+    "lat": -8.1384013,
+    "lon": -34.9164455
+  },
+  "tags": {
+    "addr:housenumber": "6211",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "amenity": "courthouse",
+    "barrier": "wall",
+    "description": "Edf. Sede II",
+    "name": "Fórum Desembargador Neves Filho",
+    "source": "Prefeitura do Recife"
+  }
+},
+{
+  "type": "relation",
+  "id": 9656816,
+  "center": {
+    "lat": -8.1170986,
+    "lon": -34.9125292
+  },
+  "tags": {
+    "addr:city": "Recife",
+    "addr:housenumber": "7787",
+    "addr:postcode": "51150-902",
+    "addr:street": "Avenida Marechal Mascarenhas de Moraes",
+    "addr:suburb": "Imbiribeira",
+    "building": "roof",
+    "description": "Ginásio de Esportes Geraldo Magalhães chamado de Geraldão é um ginásio poliesportivo localizado no bairro da Imbiribeira em Recife foi fundado no dia 12 de novembro de 1970 por Geraldo Magalhães Melo ex-prefeito do Recife.",
+    "leisure": "sports_centre",
+    "name": "Geraldão - Ginásio de Esportes Geraldo Magalhães",
+    "phone": "+55 81 98847 8553",
+    "sport": "basketball;volleyball",
+    "start_date": "12 de novembro de 1970",
+    "type": "multipolygon",
+    "wikidata": "Q5563329",
+    "wikipedia": "pt:Ginásio de Esportes Geraldo Magalhães"
+  }
+}
+
+  ]
+}

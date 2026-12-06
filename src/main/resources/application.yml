@@ -65,6 +65,10 @@ app:
       ai:
         connect-timeout: 2s
         read-timeout: 8s
+      # Relatórios e datasets da IA para download (onda 19): alguns MB por arquivo.
+      ai-relatorios:
+        connect-timeout: 2s
+        read-timeout: 60s
       # APAC/Cemaden (scraping do mesmo host): o endpoint devolve ~8.700 itens por chamada e já
       # foi visto lento; 15s do padrão basta para o ciclo agendado. Cemaden é coletado pelo
       # cliente "apac" (mesmo host, endpoint /cemaden/), por isso não tem entrada própria.
