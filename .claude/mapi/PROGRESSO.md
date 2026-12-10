@@ -720,3 +720,25 @@ Pedido: prompt da onda 19 colado pelo Lucas em 05/12. Base conferida: main de 05
     - `GET /api/relatorios` sem login dá 403.
   - Suíte da api: 630 testes, 0 falhas. Ia: 276 passando.
   - Imagens antigas e cache de build apagados depois do rebuild.
+
+## Validação em dia de chuva (10/12) — branch `fix/agendador-e-pico-canonico`
+
+- **Estado:** stack saudável; coleta CEMADEN a cada ~3 min, ~15 mm/24h na RMR; nenhuma transição de alerta em 36h
+  (coerente com a chuva fraca).
+- **Falsos alarmes descartados:**
+  - a "falta de ciclos" no início da manhã foi o relógio, que pulou 3h no boot (RTC);
+  - o "ciclo de 33 min" foi o notebook suspenso (09:45–10:18).
+- **Correção 1, agendador:**
+  - `RainForecastServiceImpl.scheduledVerify` ocupava a única thread do agendador por ~18 min (786 linhas), o que
+    deixou o período 09:03–09:26 sem coleta CEMADEN e sem ciclo do alerta;
+  - passou a rodar no `taskExecutor` (`@Async`, mesmo padrão do `MeasuredRainAccumulationServiceImpl`), com uma
+    rodada por vez;
+  - o método foi declarado na interface, porque o proxy é por interface.
+  - Fica de fora: otimizar a consulta e a ANA com timeout, que ainda prende o agendador por ~2 min.
+- **Correção 2, V55:**
+  - teto físico nas views `canonical_rain_block_v` (taxa > `variable_catalog.max_value`, com janela mínima de 10 min)
+    e `canonical_rain_hourly_v` (hora > máximo);
+  - caso real: CEMADEN 260960003A, com 242,7 mm em 10 min e 323,6 mm na hora em 09/12; único em todo o histórico;
+  - o bruto e a observação ficam intactos.
+  - Teste: `StationUnificationIntegrationTest.tetoFisico_*`, que falha sem a V55.
+- **Suíte da api:** 631 testes, 0 falhas.
