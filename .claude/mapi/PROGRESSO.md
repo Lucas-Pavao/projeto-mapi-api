@@ -748,3 +748,18 @@ Pedido: prompt da onda 19 colado pelo Lucas em 05/12. Base conferida: main de 05
   - V55 aplicada; o pico de 260960003A saiu das views; o ciclo do alerta e a coleta voltaram sem erro;
   - os únicos ERRORs vêm da ANA (token e circuit breaker), problema externo que já existia;
   - a conferência @Async só roda 1h depois da subida, por volta de 15:02 UTC.
+- **Otimização da conferência (pedido do Lucas, mesmo PR #106):**
+  - `RainForecastRepository.verifyPending` reescrita:
+    - os blocos das estações perto são lidos uma vez por rodada (CTE materializada);
+    - a soma móvel de 50 min é calculada uma vez por estação;
+    - um join agregado substitui as 4 subconsultas correlacionadas por par previsão × estação.
+  - A regra não muda: maior acumulado em (emissão, validade] entre estações a até 5 km com bloco nos 70 min antes da
+    emissão e da validade; sem estação válida, NO_MEASURE.
+  - **Medido no banco local (só SELECT):**
+    - 40 previsões: 73 s → 0,17 s;
+    - 786 (um dia): ~18 min → 0,29 s;
+    - todas as 8.325 (24 dias): 6,6 s.
+  - Resultado igual ao gravado pela consulta antiga em todas as linhas já conferidas, com tolerância de 1e-9 (só muda
+    a ordem da soma em ponto flutuante).
+  - A IA fica em `31c4266`, por decisão do Lucas.
+  - Suíte: 631 testes, 0 falhas.
