@@ -742,3 +742,9 @@ Pedido: prompt da onda 19 colado pelo Lucas em 05/12. Base conferida: main de 05
   - o bruto e a observação ficam intactos.
   - Teste: `StationUnificationIntegrationTest.tetoFisico_*`, que falha sem a V55.
 - **Suíte da api:** 631 testes, 0 falhas.
+- **Implante (10/12, 14:02 UTC):**
+  - `scripts/implantar.sh mapi-api`: api `02b8143` (branch `fix/agendador-e-pico-canonico`, PR #106);
+  - o compose também reconstruiu o mapi-ai, dependência do api, na main atual: ia `31c4266`, antes `3ba9623`;
+  - V55 aplicada; o pico de 260960003A saiu das views; o ciclo do alerta e a coleta voltaram sem erro;
+  - os únicos ERRORs vêm da ANA (token e circuit breaker), problema externo que já existia;
+  - a conferência @Async só roda 1h depois da subida, por volta de 15:02 UTC.
