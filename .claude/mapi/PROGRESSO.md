@@ -808,4 +808,11 @@ fases 1 e 2 primeiro; depois 3 → 4 → 6 → 7 → 8 → 9 → 10, com a 5 em 
 - **Quebras de série registradas:** até 12/11/2024 o arquivo traz hindcast do 49r1; o 50r1 começa em 12/05/2026.
 - **Achado:** os 5 pontos caem em 3 células do IFS (Ibura e Imbiribeira juntas; CIN e Derby juntas).
 - **Fora:** grade 3 × 3, por custo (9 vezes as chamadas) e por exigir mudar a chave da tabela.
-- **Relatório:** `scripts/single-runs/relatorio.sql` e `docs/extratos/single-runs-ifs.md`.
+- **Relatório:** `scripts/single-runs/relatorio.sql` e `docs/extratos/single-runs-ifs.md` (parcial até a carga
+  terminar, por volta de 16/12/2026).
+- **Implantado** em 12/12/2026 às 16:49 UTC (api `a51389a`, ia `31c4266`; V57 aplicada). A primeira volta começou às
+  16:53, com 4.014 rodadas a pedir.
+  - A rodada de 12/12 06Z bate com a mesma rodada gravada ao vivo: 55 horas, chuva e CAPE iguais.
+  - Achado: até pelo menos 06/2024 o arquivo só tem as rodadas de 00Z e 12Z; em 11/2024 já tem a de 06Z.
+  - Consequência: com rodadas de 12 em 12 h, a janela de 12 h deixa sem as 4 horas à frente os instantes de 17Z a 19Z
+    e de 05Z a 07Z. Janela de 16 h em decisão com o Lucas.

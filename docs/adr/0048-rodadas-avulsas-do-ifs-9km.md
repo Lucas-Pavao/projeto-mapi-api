@@ -81,9 +81,14 @@ Opção A.
 - A comparação do rain_v2 com o IFS bruto precisa separar três trechos: até 12/11/2024 (hindcast), de lá até
   12/05/2026 (49r1) e depois (50r1).
 - Pontos na mesma célula recebem a mesma previsão: o IFS não distingue Ibura de Imbiribeira.
-- A carga ocupa mais da metade do limite diário do Open-Meteo por cerca de 4 dias. As coletas ao vivo usam cerca de
-  1.500 chamadas por dia [sem fonte: estimativa pelo número de requisições, 20 por hora dos modelos e 15 a cada 3 h dos
-  ensembles].
+- A carga ocupa mais da metade do limite diário do Open-Meteo por cerca de 4 dias. As coletas ao vivo pedem bem
+  menos:
+  - modelos por ponto: no máximo 95 respostas por dia de 05/12 a 12/12/2026 (respostas gravadas em `raw_observation`,
+    fonte `OPEN_METEO_FORECAST`, contadas por dia);
+  - ensembles: 15 requisições por volta (3 modelos × 5 pontos), 8 voltas por dia, ou seja 120 por dia, pela
+    configuração em `application.yml`.
+
+  Não conferi se o Open-Meteo conta uma chamada de ensemble como mais de uma.
 
 ## Condições que reabririam a decisão
 
