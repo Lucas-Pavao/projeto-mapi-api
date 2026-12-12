@@ -795,3 +795,17 @@ fases 1 e 2 primeiro; depois 3 → 4 → 6 → 7 → 8 → 9 → 10, com a 5 em 
   - merge do #106 e depois do #107;
   - `scripts/implantar.sh mapi-api`;
   - na conferência do PR, anotar as linhas por modelo da primeira coleta.
+
+### Fase 5 — rodadas avulsas do ECMWF IFS 9 km (12/12/2026; branch `onda20/single-runs`; ok do Lucas para migração e implante)
+
+- **O que entrou:** carga retomável da Single Runs API do Open-Meteo, com rodadas de 00, 06, 12 e 18 UTC desde
+  14/03/2024 para os 5 pontos ativos (ADR 0048, V57).
+  - Produto `single_run` em `open_meteo_model_hour`, publicado em início + 8 h (maior atraso medido no meta.json:
+    6h55 em 22 rodadas).
+  - Guarda as 12 h depois da publicação; o bruto vai para `raw_observation` com SHA-256.
+  - Tabela de controle `open_meteo_single_run`, com OK ou INDISPONIVEL por rodada.
+- **Ritmo:** 45 rodadas por volta de cerca de 1 h, uns 4 dias até completar.
+- **Quebras de série registradas:** até 12/11/2024 o arquivo traz hindcast do 49r1; o 50r1 começa em 12/05/2026.
+- **Achado:** os 5 pontos caem em 3 células do IFS (Ibura e Imbiribeira juntas; CIN e Derby juntas).
+- **Fora:** grade 3 × 3, por custo (9 vezes as chamadas) e por exigir mudar a chave da tabela.
+- **Relatório:** `scripts/single-runs/relatorio.sql` e `docs/extratos/single-runs-ifs.md`.

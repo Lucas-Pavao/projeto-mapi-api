@@ -9,10 +9,12 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 
+import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -31,16 +33,22 @@ public class OpenMeteoModelClientImpl implements OpenMeteoModelClient {
             "dwd_icon_global_native", "dwd_icon_global_native",
             "gfs_seamless", "ncep_gfs013");
 
+    /** Formato do parâmetro run da Single Runs API: ISO 8601 sem segundos, em UTC. */
+    static final DateTimeFormatter RUN_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm").withZone(ZoneOffset.UTC);
+
     private final RestClient forecast;
     private final RestClient previous;
+    private final RestClient singleRuns;
     private final ObjectMapper mapper;
 
     public OpenMeteoModelClientImpl(
             @Value("${app.weather.api-url:https://api.open-meteo.com/v1}") String forecastUrl,
             @Value("${app.weather.previous-runs-url:https://previous-runs-api.open-meteo.com/v1}") String previousUrl,
+            @Value("${app.open-meteo-single-runs.api-url:https://single-runs-api.open-meteo.com/v1}") String singleRunsUrl,
             ExternalRestClientFactory http, ObjectMapper mapper) {
         this.forecast = http.builder("open-meteo").baseUrl(forecastUrl).build();
         this.previous = http.builder("open-meteo-archive").baseUrl(previousUrl).build();
+        this.singleRuns = http.builder("open-meteo-archive").baseUrl(singleRunsUrl).build();
         this.mapper = mapper;
     }
 
@@ -92,9 +100,77 @@ public class OpenMeteoModelClientImpl implements OpenMeteoModelClient {
         return out;
     }
 
-    Batch parse(String body, String precipVar, String capeVar) {
+    @Override
+    public SingleRun singleRun(double[] lats, double[] lons, String model, Instant runInit, int forecastHours) {
+        String lat = join(lats);
+        String lon = join(lons);
+        String run = RUN_FORMAT.format(runInit);
+        return singleRuns.get().uri(u -> u.path("/forecast").queryParam("latitude", lat).queryParam("longitude", lon)
+                        .queryParam("hourly", "precipitation,cape").queryParam("models", model).queryParam("run", run)
+                        .queryParam("forecast_hours", forecastHours).queryParam("timezone", "UTC").build())
+                .exchange((req, res) -> {
+                    String body = new String(res.getBody().readAllBytes(), StandardCharsets.UTF_8);
+                    return parseSingleRun(res.getStatusCode().value(), body, lats.length);
+                });
+    }
+
+    /**
+     * 200: um objeto por ponto (lista quando há mais de um). 400 com "not available": rodada fora do arquivo. Qualquer
+     * outra resposta é falha (a carga para e tenta de novo na próxima volta).
+     */
+    SingleRun parseSingleRun(int status, String body, int nPoints) {
+        String hash = Hashing.sha256(body);
+        if (status == 400) {
+            String reason = reasonOf(body);
+            if (reason != null && reason.contains("not available")) return new SingleRun(false, reason, body, hash, List.of());
+            throw new IllegalStateException("Single Runs API recusou: " + (reason == null ? body : reason));
+        }
+        if (status != 200) throw new IllegalStateException("Single Runs API respondeu HTTP " + status);
         try {
             JsonNode root = mapper.readTree(body);
+            List<JsonNode> nodes = new ArrayList<>();
+            if (root.isArray()) root.forEach(nodes::add);
+            else nodes.add(root);
+            if (nodes.size() != nPoints) {
+                throw new IllegalStateException("Single Runs API devolveu " + nodes.size() + " pontos para " + nPoints);
+            }
+            List<Batch> out = new ArrayList<>();
+            for (JsonNode n : nodes) out.add(parseNode(n, body, hash, "precipitation", "cape"));
+            return new SingleRun(true, null, body, hash, out);
+        } catch (IllegalStateException e) {
+            throw e;
+        } catch (Exception e) {
+            throw new IllegalStateException("Resposta da Single Runs API ilegível: " + e.getMessage(), e);
+        }
+    }
+
+    private String reasonOf(String body) {
+        try {
+            JsonNode n = mapper.readTree(body);
+            return n.path("error").asBoolean(false) ? n.path("reason").asText(null) : null;
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private static String join(double[] v) {
+        StringBuilder b = new StringBuilder();
+        for (int i = 0; i < v.length; i++) b.append(i == 0 ? "" : ",").append(v[i]);
+        return b.toString();
+    }
+
+    Batch parse(String body, String precipVar, String capeVar) {
+        try {
+            return parseNode(mapper.readTree(body), body, Hashing.sha256(body), precipVar, capeVar);
+        } catch (IllegalStateException e) {
+            throw e;
+        } catch (Exception e) {
+            throw new IllegalStateException("Resposta do Open-Meteo ilegível: " + e.getMessage(), e);
+        }
+    }
+
+    private Batch parseNode(JsonNode root, String body, String hash, String precipVar, String capeVar) {
+        try {
             if (root.path("error").asBoolean(false)) {
                 throw new IllegalStateException("Open-Meteo recusou: " + root.path("reason").asText());
             }
@@ -110,7 +186,7 @@ public class OpenMeteoModelClientImpl implements OpenMeteoModelClient {
                 Instant end = LocalDateTime.parse(time.get(i).asText()).toInstant(ZoneOffset.UTC);
                 hours.add(new Hour(end, num(p.get(i)), c == null ? null : num(c.get(i))));
             }
-            return new Batch(body, Hashing.sha256(body),
+            return new Batch(body, hash,
                     root.path("latitude").isNumber() ? root.path("latitude").asDouble() : null,
                     root.path("longitude").isNumber() ? root.path("longitude").asDouble() : null, hours);
         } catch (IllegalStateException e) {
