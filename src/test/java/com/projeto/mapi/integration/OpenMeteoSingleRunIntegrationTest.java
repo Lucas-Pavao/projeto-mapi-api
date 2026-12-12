@@ -47,6 +47,10 @@ class OpenMeteoSingleRunIntegrationTest extends AbstractApiIntegrationTest {
 
     @BeforeEach
     void clean() {
+        // a ordem dos testes no CI não garante ponto ativo deixado por outra classe
+        jdbc.update("INSERT INTO flood_points (name, slug, latitude, longitude, active) "
+                + "SELECT 'Ponto SR', 'SR_PONTO', -8.12, -34.95, true WHERE NOT EXISTS (SELECT 1 FROM flood_points WHERE slug = 'SR_PONTO')");
+        jdbc.update("UPDATE flood_points SET active = true WHERE slug = 'SR_PONTO'");
         jdbc.update("DELETE FROM open_meteo_model_hour WHERE product = 'single_run'");
         jdbc.update("DELETE FROM open_meteo_single_run");
         unavailable.clear();
