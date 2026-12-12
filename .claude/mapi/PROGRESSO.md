@@ -752,3 +752,32 @@ fases 1 e 2 primeiro; depois 3 → 4 → 6 → 7 → 8 → 9 → 10, com a 5 em 
   - merge do #106 e depois do #107;
   - `scripts/implantar.sh mapi-api`;
   - na conferência do PR, anotar as linhas por modelo da primeira coleta.
+
+### Fase 2 — radares do STAC do INPE (12/12/2026; branch `onda20/radar-stac`)
+
+- **Feito:** `stac_inpe.py` rodado, mais dois scripts novos:
+  - `contagem_por_radar.py`: contagem do servidor por radar, ano, mês e dia;
+  - `altura_feixe.py`: distância e altura do feixe, Terra 4/3, elevação suposta de 0,5°.
+
+  Extrato em `docs/extratos/radar-stac-inpe.md`. Nada foi baixado.
+- **Achados:**
+  - Uma coleção só (`br-weather-radar-cappi-1`). Sobre Ibura aparecem só Maceió e Natal, do Cemaden.
+  - **Maceió:**
+    - 10 min em jan–jul e dez/2020;
+    - nada em 2021;
+    - 10 itens soltos de 2022 a 2024;
+    - 1 por dia de fev/2025 a mai/2026;
+    - 10 min desde 11/11/2026.
+  - **Natal:** 10 min em 2020 e desde 11/11/2026.
+  - O catálogo foi criado em nov/2026 e ainda tem buracos.
+- **Distâncias:** Maceió fica a 181 km de Ibura, com o centro do feixe a 3,5 km. Natal fica a 251 km, fora do alcance.
+  Quixeramobim fica a 590 km.
+- **Veredito:**
+  - Maceió serve só para validação (2020 e desde 11/11/2026). Não serve para treino: não há 10 min no período de
+    treino do rain_v2.
+  - Natal e Quixeramobim não servem.
+- **Pendente:**
+  - conferir no NetCDF, na R3: posição, elevação mais baixa e o que é o `cappi15l`;
+  - itens repetidos de 30/11 a 02/12;
+  - tamanho do download: cerca de 50 GB só para 2020;
+  - rodar de novo a contagem uma vez por mês.
