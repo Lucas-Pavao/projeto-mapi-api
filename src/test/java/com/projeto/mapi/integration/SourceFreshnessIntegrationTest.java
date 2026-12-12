@@ -60,4 +60,32 @@ class SourceFreshnessIntegrationTest extends AbstractTimescaleIntegrationTest {
                 Integer.class)).isZero();
         assertThat(service.raiseAlerts()).isZero();                            // um alerta por episódio
     }
+
+    @Test
+    void ensemble_idadeEhADoModeloMaisAtrasado_limiteDe8h() {
+        jdbc.update("DELETE FROM open_meteo_ensemble_hour");
+        jdbc.update("INSERT INTO flood_points (name, slug, latitude, longitude, active) VALUES ('Ens', 'ENS_FRESH', -8.12, -34.94, true) "
+                + "ON CONFLICT DO NOTHING");
+        Long point = jdbc.queryForObject("SELECT id FROM flood_points WHERE slug = 'ENS_FRESH'", Long.class);
+        Instant now = Instant.now().truncatedTo(ChronoUnit.MINUTES);
+        assertThat(service.freshness().get("OPEN_METEO_ENSEMBLE").state()).isEqualTo("NO_DATA");
+
+        ensembleRow(point, "ecmwf_ifs025_ensemble", now.minus(Duration.ofHours(1)));
+        ensembleRow(point, "ncep_gefs025", now.minus(Duration.ofHours(9)));     // um modelo parado há 9 h
+        Freshness stale = service.freshness().get("OPEN_METEO_ENSEMBLE");
+        assertThat(stale.state()).isEqualTo("STALE");
+        assertThat(stale.ageMinutes()).isBetween(539L, 541L);
+
+        ensembleRow(point, "ncep_gefs025", now.minus(Duration.ofHours(2)));     // voltou
+        Freshness fresh = service.freshness().get("OPEN_METEO_ENSEMBLE");
+        assertThat(fresh.state()).isEqualTo("FRESH");
+        assertThat(fresh.ageMinutes()).isBetween(119L, 121L);
+    }
+
+    private void ensembleRow(long point, String model, Instant issued) {
+        jdbc.update("INSERT INTO open_meteo_ensemble_hour (flood_point_id, model, hour_end_utc, issued_before_utc, n_members, "
+                        + "mean_mm, p10_mm, p50_mm, p90_mm, max_mm, frac_ge_1mm, frac_ge_5mm, frac_ge_10mm, raw_hash) "
+                        + "VALUES (?, ?, ?::timestamptz, ?::timestamptz, 31, 0, 0, 0, 0, 0, 0, 0, 0, repeat('a', 64))",
+                point, model, issued.plus(Duration.ofHours(3)).toString(), issued.toString());
+    }
 }

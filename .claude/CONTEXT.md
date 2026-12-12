@@ -65,3 +65,11 @@ hypertables, EXPLAIN — nenhum container do banco estava rodando.
 - Branches `feat/novos-cenarios` em api (worktree `.claude/worktrees/novos-cenarios`), front (worktree idem) e ia. Contrato: `docs/redesign/CONTRATO-novos-cenarios.md`.
 - Divergências do canvas (versão 36) com os docs, a decidir pelo Lucas: KPI "horas de chuva forte" (no doc são eventos); subtítulo "Abril 2022 → hoje" (dados out/2021 → out/2026); linha 25 mm/h (doc: 25,15).
 - Limitação aberta: na inferência, a chuva de 24 h enviada ao modelo vem do Open-Meteo (o treino usou chuva medida).
+
+## Acréscimo 2026-12-12 (onda 20, rain_v2)
+- Plano completo do rain_v2 no PROGRESSO.md ("Onda 20"). Worktree da onda: `../.worktrees/api-onda20`.
+- A pilha roda neste computador (`mapi-db`, `mapi-api`, `mapi-ai`, `mapi-front`); banco `mapi_db`, usuário `mapi_user`.
+- **Ordem de merge:** #106 (V55 já aplicada no banco) antes do #107 (V56). Ensembles nasceu V55 e foi renumerada.
+- Python: o do sistema não tem pip nem venv. Para ferramenta avulsa, usar
+  `../projeto-mapi-ai/.venv/bin/python -m pip install --target <pasta> <pacote>` e `PYTHONPATH=<pasta>`, sem mexer no venv.
+- `gh` funciona neste host (o acréscimo de 2026-10-10 dizia o contrário).

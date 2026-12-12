@@ -33,6 +33,10 @@ app:
     enabled: false
     initial-delay-ms: 86400000
     pause-ms: 0
+  open-meteo-ensemble:
+    enabled: false
+    initial-delay-ms: 86400000
+    pause-ms: 0
   inmet:
     enabled: false
     initial-delay-ms: 86400000
