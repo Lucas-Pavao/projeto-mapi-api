@@ -51,5 +51,8 @@ public interface RainForecastService {
     /** Confere as previsões vencidas contra a chuva medida. Devolve quantas linhas conferiu. */
     int verifyPending();
 
+    /** Conferência agendada, fora da thread do agendador (@Async na implementação; o proxy é por interface). */
+    void scheduledVerify();
+
     RainForecastAccuracyDTO accuracy(int days);
 }

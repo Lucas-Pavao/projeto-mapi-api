@@ -16,6 +16,7 @@ import com.projeto.mapi.service.weather.OpenMeteoForecastClient;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
@@ -28,6 +29,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 @Service
 @Slf4j
@@ -47,6 +49,7 @@ public class RainForecastServiceImpl implements RainForecastService {
     private final OpenMeteoForecastClient openMeteo;
     private final ObjectMapper mapper;
     private final Clock clock;
+    private final AtomicBoolean verifying = new AtomicBoolean(false);
 
     @Value("${mapi.rain-forecast.enabled:true}")
     private boolean enabled;
@@ -190,16 +193,28 @@ public class RainForecastServiceImpl implements RainForecastService {
         }
     }
 
-    /** Conferência diária (03:30 UTC) e uma hora depois da subida. É o único número do sistema que se atualiza com dado real. */
+    /**
+     * Conferência diária (03:30 UTC) e uma hora depois da subida. É o único número do sistema que se atualiza com dado real.
+     * Roda no {@code taskExecutor} (@Async): a consulta leva minutos (18 min para 786 linhas em 2026-12-10) e, na thread
+     * única do agendador, segurava a coleta CEMADEN e o ciclo do alerta. Uma rodada por vez.
+     */
+    @Async("taskExecutor")
     @Scheduled(cron = "${mapi.rain-forecast.verify-cron:0 30 3 * * *}", zone = "UTC")
     @Scheduled(initialDelayString = "${mapi.rain-forecast.verify-initial-delay-ms:3600000}", fixedDelay = Long.MAX_VALUE)
+    @Override
     public void scheduledVerify() {
         if (!enabled) return;
+        if (!verifying.compareAndSet(false, true)) {
+            log.info("Conferência da previsão de chuva descartada: rodada anterior ainda em andamento");
+            return;
+        }
         try {
             int n = verifyPending();
             log.info("Previsão de chuva: {} linha(s) conferida(s) contra a chuva medida", n);
         } catch (Exception e) {
             log.error("Falha na conferência da previsão de chuva: {}", e.toString());
+        } finally {
+            verifying.set(false);
         }
     }
 
