@@ -769,7 +769,7 @@ Pedido: prompt da onda 19 colado pelo Lucas em 05/12. Base conferida: main de 05
 Pedido: plano completo do rain_v2 colado pelo Lucas em 12/12/2026 (fases 1 a 10 e trilha do radar R1 a R3). Ordem:
 fases 1 e 2 primeiro; depois 3 → 4 → 6 → 7 → 8 → 9 → 10, com a 5 em paralelo às 3 e 4.
 
-### Fase 1 — fechar o PR #107, ensembles do Open-Meteo (12/12/2026; aguarda ok do Lucas para merge e implante)
+### Fase 1 — fechar o PR #107, ensembles do Open-Meteo (12/12/2026; implantada)
 
 - **Testes:** `./mvnw test` na branch como veio: 633 testes, 0 falhas, ArchUnit incluído. Nada quebrou.
 - **Nomes dos modelos:** a documentação da Ensemble API usa `ecmwf_ifs025_ensemble`, `ecmwf_aifs025_ensemble` e
@@ -790,8 +790,39 @@ fases 1 e 2 primeiro; depois 3 → 4 → 6 → 7 → 8 → 9 → 10, com a 5 em 
 - **Suíte:**
   - #107 sozinho: 637 testes, 0 falhas;
   - #106 + #107 juntos (worktree descartável): 638 testes, 0 falhas.
+- **Implante (12/12, com ok do Lucas):**
+  - merge do #106 (`49921b7`) e depois do #107 (`1eb32a3`);
+  - CI do #107 passou;
+  - `scripts/implantar.sh mapi-api` às 15:41 UTC: api `1eb32a3`; a ia foi reconstruída no mesmo `31c4266`;
+  - V56 aplicada às 15:41:45; a API subiu às 15:41:50, sem erro.
+- **Primeira coleta** (15:46:50–15:47:27 UTC, status `OK`, 1.080 horas lidas, 720 linhas):
+  - IFS 240 linhas, AIFS 240 e GEFS 240;
+  - cada modelo cobre 5 pontos e 48 h, com 51, 51 e 31 membros;
+  - fonte: `SELECT model, count(*), count(DISTINCT flood_point_id), max(issued_before_utc), min(n_members),
+    max(n_members) FROM open_meteo_ensemble_hour GROUP BY model`.
+
+### Fase 3 — teste de fuso das fontes de chuva (12/12/2026; branch `onda20/fuso-chuva`)
+
+- **Pré-registro:** `docs/PRE-REGISTRO-FUSO-CHUVA.md`, commit `a4a3b0d`, feito antes de rodar.
+  - Não há série de 10 min da APAC nem do INMET no banco.
+  - Por isso ficaram dois braços:
+    - A: Cemaden PED × ANA nos 20 eventos de 2023–2026;
+    - B: a mesma estação no feed ao vivo e na PED, desde 08/11/2026.
+- **Resultado** (`docs/RESULTADO-FUSO-CHUVA.md`):
+  - **Braço B confirmado:** 21 de 21 estações válidas com pico em L = 0. A marcação UTC−3 do feed ao vivo está certa.
+  - **Braço A inconclusivo:** 1 evento válido de 20. A PED escolhida como par (Alberto Maia) quase não tem dado
+    (52 leituras em 2023).
+  - Nenhuma fonte saiu deslocada; não há histórico a corrigir.
+- **Achados:**
+  - o feed ao vivo não tem leitura em cerca de 45% das horas desde 08/11; nas horas em comum, a soma bate com a PED;
+  - Areias não tem nenhuma leitura em 2025;
+  - Imbiribeira fica com zero em 8 eventos em que Areias choveu.
+- **ANA refeita com ok do Lucas** (pré-registro `e920726`; par PED Jardim Primavera, 94,5% de cobertura):
+  - inconclusivo pela regra: 2 de 20 a até 20 min, com 11 válidos;
+  - mediana de +30 min, e o controle a leste dá −15 min: é o deslocamento da chuva de leste para oeste, não relógio;
+  - sem erro de 1 a 3 h e sem histórico a corrigir;
+  - sobram ≈ 20 min que a velocidade da chuva não explica.
 - **Pendente:**
-  - ok do Lucas;
-  - merge do #106 e depois do #107;
-  - `scripts/implantar.sh mapi-api`;
-  - na conferência do PR, anotar as linhas por modelo da primeira coleta.
+  - conferir o carimbo de 15 min na documentação da ANA e comparar com uma PED a oeste dela;
+  - lacunas do feed ao vivo por hora do dia;
+  - os casos de estação calada vão para a fase 4.
