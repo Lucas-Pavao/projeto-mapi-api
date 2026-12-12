@@ -763,3 +763,35 @@ Pedido: prompt da onda 19 colado pelo Lucas em 05/12. Base conferida: main de 05
     a ordem da soma em ponto flutuante).
   - A IA fica em `31c4266`, por decisão do Lucas.
   - Suíte: 631 testes, 0 falhas.
+
+## Onda 20 — rain_v2: previsão de chuva de 0 a 4 h
+
+Pedido: plano completo do rain_v2 colado pelo Lucas em 12/12/2026 (fases 1 a 10 e trilha do radar R1 a R3). Ordem:
+fases 1 e 2 primeiro; depois 3 → 4 → 6 → 7 → 8 → 9 → 10, com a 5 em paralelo às 3 e 4.
+
+### Fase 1 — fechar o PR #107, ensembles do Open-Meteo (12/12/2026; aguarda ok do Lucas para merge e implante)
+
+- **Testes:** `./mvnw test` na branch como veio: 633 testes, 0 falhas, ArchUnit incluído. Nada quebrou.
+- **Nomes dos modelos:** a documentação da Ensemble API usa `ecmwf_ifs025_ensemble`, `ecmwf_aifs025_ensemble` e
+  `ncep_gefs025` (fonte: `open-meteo-website/src/routes/en/docs/ensemble-api/options.ts`). Os nomes do PR são apelidos
+  aceitos, com séries idênticas às dos nomes documentados, mas não estão na documentação. O padrão foi trocado.
+- **Chamada real para Ibura** (2026-12-12 15:16 UTC, `timezone=UTC`, 3 dias), com as respostas guardadas como fixtures:
+  - IFS 51 membros, AIFS 51, GEFS 31, em todas as 72 horas;
+  - `utc_offset_seconds = 0`;
+  - todas as chaves de `hourly` casam com `precipitation(_memberNN)?`.
+- **Dois achados**, registrados no ADR 0040 sem mudar o código:
+  - a chuva "horária" se repete em blocos de 3 h (IFS, GEFS) e de 6 h (AIFS);
+  - há chuva negativa pequena, com mínimo de −0,03 mm. O resumo grava como veio; quem usar corta em zero.
+- **Alarme de fonte velha** `OPEN_METEO_ENSEMBLE` (padrão da V33): `max_age_minutes = 480`. A idade é a do modelo mais
+  atrasado. Teste em `SourceFreshnessIntegrationTest`.
+- **Migração renumerada para V56:** o banco no ar já tem a V55 do #106 (`teto_fisico_chuva_canonica`, aplicada em
+  10/12 14:02; fonte: `flyway_schema_history`). Por isso o #106 precisa entrar na main antes do #107: sem a V55 no
+  código, o Flyway recusa a subida.
+- **Suíte:**
+  - #107 sozinho: 637 testes, 0 falhas;
+  - #106 + #107 juntos (worktree descartável): 638 testes, 0 falhas.
+- **Pendente:**
+  - ok do Lucas;
+  - merge do #106 e depois do #107;
+  - `scripts/implantar.sh mapi-api`;
+  - na conferência do PR, anotar as linhas por modelo da primeira coleta.

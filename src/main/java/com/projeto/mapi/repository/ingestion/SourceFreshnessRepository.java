@@ -61,6 +61,19 @@ public class SourceFreshnessRepository {
                     utc(now.minusSeconds(LOOKBACK_DAYS * 86400)), utc(now))
                     .stream().findFirst().orElse(new Readings(null, null));
         }
+        if ("OPEN_METEO_ENSEMBLE".equals(source)) {
+            // Ensembles (V56): idade = a do modelo mais atrasado (a coleta mais recente que gravou linha nova, por modelo).
+            // Resposta repetida não grava linha, então uma API presa na mesma rodada também envelhece.
+            return jdbc.query("""
+                    SELECT min(last_issued) FROM (
+                        SELECT max(issued_before_utc) AS last_issued
+                        FROM open_meteo_ensemble_hour
+                        WHERE issued_before_utc >= ? AND issued_before_utc <= ?
+                        GROUP BY model) m
+                    """, (rs, i) -> new Readings(inst(rs.getObject(1, OffsetDateTime.class)), null),
+                    utc(now.minusSeconds(LOOKBACK_DAYS * 86400)), utc(now))
+                    .stream().findFirst().orElse(new Readings(null, null));
+        }
         return jdbc.query("""
                 SELECT max(ts_utc) FILTER (WHERE ts_utc <= ?), max(ts_utc)
                 FROM observation_current
