@@ -1,4 +1,4 @@
--- V55 — Ensembles do Open-Meteo gravados ao vivo (plano do rain_v2, dezembro de 2026). Só adição.
+-- V56 — Ensembles do Open-Meteo gravados ao vivo (plano do rain_v2, dezembro de 2026). Só adição.
 -- Motivo: a Ensemble API do Open-Meteo não guarda rodadas passadas. Sem gravar desde agora, não haverá histórico de
 -- ensemble para treinar em 2027.
 -- Uma linha por ponto, modelo, hora válida e instante de coleta. Guarda o resumo dos membros, não cada membro
@@ -28,7 +28,9 @@ CREATE TABLE open_meteo_ensemble_hour (
 );
 CREATE INDEX idx_om_ens_issued ON open_meteo_ensemble_hour (model, issued_before_utc DESC);
 
-INSERT INTO source_registry (source, source_tz, verification_state, note)
-VALUES ('OPEN_METEO_ENSEMBLE', 'UTC', 'DECLARED',
+-- max_age_minutes = 480 (8 h): as rodadas saem de 6 em 6 h e a coleta roda a cada 3 h. A idade é a da coleta com linha
+-- nova mais antiga entre os modelos (um modelo parado dispara o alarme mesmo com os outros em dia).
+INSERT INTO source_registry (source, source_tz, verification_state, max_age_minutes, note)
+VALUES ('OPEN_METEO_ENSEMBLE', 'UTC', 'DECLARED', 480,
         'Ensembles do Open-Meteo (ensemble-api, timezone=UTC pedido na consulta). Resumo dos membros por hora em open_meteo_ensemble_hour. É PREVISÃO, não medição. Só ao vivo: a API não guarda rodadas passadas.')
 ON CONFLICT (source) DO NOTHING;

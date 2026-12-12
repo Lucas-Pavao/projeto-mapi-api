@@ -28,7 +28,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Ensembles do Open-Meteo (V55). A API não guarda rodadas passadas: o histórico para 2027 só existe se for gravado agora.
+ * Ensembles do Open-Meteo (V56). A API não guarda rodadas passadas: o histórico para 2027 só existe se for gravado agora.
  * As-of conservador: {@code issued_before_utc} = instante da coleta. Resposta igual à última (mesmo SHA-256) não gera
  * linhas. Uma requisição por vez, com pausa. Falha de um modelo não impede os outros.
  */
@@ -55,7 +55,7 @@ public class OpenMeteoEnsembleServiceImpl implements OpenMeteoEnsembleService {
     public OpenMeteoEnsembleServiceImpl(OpenMeteoEnsembleClient client, OpenMeteoEnsembleRepository repo,
                                         FloodPointRepository points, IngestionRunRepository runs,
                                         IngestionProperties ingestionProps, ObjectMapper mapper, Clock clock,
-                                        @Value("${app.open-meteo-ensemble.models:ecmwf_ifs025,ecmwf_aifs025,gfs025}") List<String> models,
+                                        @Value("${app.open-meteo-ensemble.models:ecmwf_ifs025_ensemble,ecmwf_aifs025_ensemble,ncep_gefs025}") List<String> models,
                                         @Value("${app.open-meteo-ensemble.pause-ms:2000}") long pauseMs) {
         this.client = client;
         this.repo = repo;

@@ -6,7 +6,12 @@ import com.projeto.mapi.config.HttpTimeoutProperties;
 import com.projeto.mapi.service.weather.OpenMeteoEnsembleClient.Batch;
 import com.projeto.mapi.service.weather.OpenMeteoEnsembleClient.HourStats;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -63,5 +68,21 @@ class OpenMeteoEnsembleClientImplTest {
                 .hasMessageContaining("Invalid model");
         assertThatThrownBy(() -> client.parse("{\"utc_offset_seconds\":0,\"hourly\":{\"time\":[\"2026-12-12T10:00\"],\"rain\":[1]}}"))
                 .hasMessageContaining("membros");
+    }
+
+    /** Respostas reais para Ibura (-8,12; -34,94), coletadas em 2026-12-12 15:16 UTC com timezone=UTC e forecast_days=3. */
+    @ParameterizedTest
+    @CsvSource({"ecmwf_ifs025_ensemble, 51", "ecmwf_aifs025_ensemble, 51", "ncep_gefs025, 31"})
+    void respostaRealDeIbura_pegaTodosOsMembros(String model, int members) throws IOException {
+        String body;
+        try (InputStream in = getClass().getResourceAsStream("/open-meteo-ensemble/ibura-" + model + "-20261212.json")) {
+            body = new String(in.readAllBytes(), StandardCharsets.UTF_8);
+        }
+        Batch b = client.parse(body);
+        assertThat(b.hours()).hasSize(72);
+        assertThat(b.hours()).allSatisfy(h -> assertThat(h.nMembers()).isEqualTo(members));
+        assertThat(b.hours().get(0).hourEndUtc()).isEqualTo(Instant.parse("2026-12-12T00:00:00Z"));
+        assertThat(b.gridLat()).isEqualTo(-8.0);
+        assertThat(b.gridLon()).isEqualTo(-35.0);
     }
 }

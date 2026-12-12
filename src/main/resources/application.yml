@@ -168,13 +168,13 @@ app:
     # onda 16, Fase 7.7: carga do histórico na subida (desligada; ligar uma vez com MAPI_OPEN_METEO_HISTORY_LOAD=true)
     history-load-on-startup: ${MAPI_OPEN_METEO_HISTORY_LOAD:false}
     history-from: ${MAPI_OPEN_METEO_HISTORY_FROM:2024-01-15}
-  # Ensembles do Open-Meteo (V55, plano do rain_v2): gravados ao vivo porque a Ensemble API não guarda rodadas passadas.
+  # Ensembles do Open-Meteo (V56, plano do rain_v2): gravados ao vivo porque a Ensemble API não guarda rodadas passadas.
   # Não entram em modelo, alerta nem tela até haver uma quadra chuvosa gravada (2027). Nomes dos modelos conferidos na
-  # documentação da Ensemble API antes de ligar; um nome errado só derruba aquele modelo (status PARTIAL na ingestion_run).
+  # documentação da Ensemble API em 2026-12-12 (ADR 0040); um nome errado só derruba aquele modelo (PARTIAL na ingestion_run).
   open-meteo-ensemble:
     enabled: ${OPEN_METEO_ENSEMBLE_ENABLED:true}
     api-url: ${OPEN_METEO_ENSEMBLE_URL:https://ensemble-api.open-meteo.com/v1}
-    models: ${OPEN_METEO_ENSEMBLE_MODELS:ecmwf_ifs025,ecmwf_aifs025,gfs025}
+    models: ${OPEN_METEO_ENSEMBLE_MODELS:ecmwf_ifs025_ensemble,ecmwf_aifs025_ensemble,ncep_gefs025}
     fixed-rate-ms: 10800000
     initial-delay-ms: 300000
     pause-ms: 2000

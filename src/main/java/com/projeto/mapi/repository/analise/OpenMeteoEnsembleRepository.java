@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-/** Resumo dos ensembles do Open-Meteo (V55). Só INSERT (ON CONFLICT DO NOTHING) e SELECT: nada é sobrescrito. */
+/** Resumo dos ensembles do Open-Meteo (V56). Só INSERT (ON CONFLICT DO NOTHING) e SELECT: nada é sobrescrito. */
 @Repository
 @RequiredArgsConstructor
 public class OpenMeteoEnsembleRepository {
