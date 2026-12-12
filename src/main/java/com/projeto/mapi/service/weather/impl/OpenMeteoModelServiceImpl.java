@@ -17,6 +17,7 @@ import com.projeto.mapi.service.ingestion.RunCounters;
 import com.projeto.mapi.service.weather.OpenMeteoModelClient;
 import com.projeto.mapi.service.weather.OpenMeteoModelClient.Batch;
 import com.projeto.mapi.service.weather.OpenMeteoModelClient.RunMeta;
+import com.projeto.mapi.service.weather.OpenMeteoModelClient.SingleRun;
 import com.projeto.mapi.service.weather.OpenMeteoModelService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -31,6 +32,7 @@ import java.time.LocalDate;
 import java.time.ZoneOffset;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -55,6 +57,15 @@ public class OpenMeteoModelServiceImpl implements OpenMeteoModelService {
     static final List<Integer> LEADS = List.of(1, 2, 3);
     /** Único dos modelos com CAPE no histórico de rodadas (conferido em 22/11/2026). */
     static final String CAPE_HISTORY_MODEL = "best_match";
+    /** Rodadas avulsas (V57, ADR 0048): produto, primeira rodada do IFS 9 km no arquivo, passo e janela gravada. */
+    static final String SINGLE_RUN_PRODUCT = "single_run";
+    static final Instant SINGLE_RUN_START = Instant.parse("2024-03-14T00:00:00Z");
+    static final Duration SINGLE_RUN_STEP = Duration.ofHours(6);
+    static final Duration SINGLE_RUN_WINDOW = Duration.ofHours(12);
+    /** Rodada INDISPONIVEL conferida antes deste prazo depois do início é pedida de novo. */
+    static final Duration SINGLE_RUN_RECHECK = Duration.ofHours(48);
+    /** Horas pedidas a partir do início: a publicação (8 h) mais a janela (12 h), contando a hora 0. */
+    static final int SINGLE_RUN_FORECAST_HOURS = (int) (PUBLICATION_MARGIN.toHours() + SINGLE_RUN_WINDOW.toHours() + 1);
 
     private final OpenMeteoModelClient client;
     private final OpenMeteoModelRepository repo;
@@ -69,13 +80,20 @@ public class OpenMeteoModelServiceImpl implements OpenMeteoModelService {
     private final List<String> historyModels;
     private final long pauseMs;
     private final AtomicBoolean backfillRunning = new AtomicBoolean(false);
+    private final AtomicBoolean singleRunsRunning = new AtomicBoolean(false);
+    private final String singleRunModel;
+    private final int singleRunMaxPerPass;
+    private final long singleRunPauseMs;
 
     public OpenMeteoModelServiceImpl(OpenMeteoModelClient client, OpenMeteoModelRepository repo, FloodPointRepository points,
                                      IngestionRunRepository runs, RawObservationRepository raws,
                                      IngestionProperties ingestionProps, ObjectMapper mapper, Clock clock, TransactionTemplate tx,
                                      @Value("${app.open-meteo-models.live:ecmwf_ifs,ecmwf_ifs025,dwd_icon_global_native,best_match}") List<String> liveModels,
                                      @Value("${app.open-meteo-models.history:ecmwf_ifs025,icon_seamless,best_match}") List<String> historyModels,
-                                     @Value("${app.open-meteo-models.pause-ms:2000}") long pauseMs) {
+                                     @Value("${app.open-meteo-models.pause-ms:2000}") long pauseMs,
+                                     @Value("${app.open-meteo-single-runs.model:ecmwf_ifs}") String singleRunModel,
+                                     @Value("${app.open-meteo-single-runs.max-runs-per-pass:45}") int singleRunMaxPerPass,
+                                     @Value("${app.open-meteo-single-runs.pause-ms:75000}") long singleRunPauseMs) {
         this.client = client;
         this.repo = repo;
         this.points = points;
@@ -88,6 +106,9 @@ public class OpenMeteoModelServiceImpl implements OpenMeteoModelService {
         this.liveModels = liveModels;
         this.historyModels = historyModels;
         this.pauseMs = pauseMs;
+        this.singleRunModel = singleRunModel;
+        this.singleRunMaxPerPass = singleRunMaxPerPass;
+        this.singleRunPauseMs = singleRunPauseMs;
     }
 
     @Override
@@ -202,6 +223,109 @@ public class OpenMeteoModelServiceImpl implements OpenMeteoModelService {
                 errors.isEmpty() ? null : String.join("; ", errors), params);
     }
 
+    @Override
+    @Async("taskExecutor")
+    public void collectSingleRunsAsync() {
+        if (!singleRunsRunning.compareAndSet(false, true)) {
+            log.info("Rodadas avulsas do Open-Meteo: volta anterior ainda em andamento");
+            return;
+        }
+        try {
+            int n = collectSingleRuns();
+            log.info("Rodadas avulsas do Open-Meteo: {} hora(s) nova(s)", n);
+        } finally {
+            singleRunsRunning.set(false);
+        }
+    }
+
+    /**
+     * Uma volta. Cada rodada: uma requisição com todos os pontos ativos; bruto com SHA-256; as 12 horas depois da
+     * publicação (início + 8 h); a situação em open_meteo_single_run. Rodada fora do arquivo vira INDISPONIVEL. Qualquer
+     * outra falha (limite de chamadas, rede) encerra a volta: a próxima retoma de onde parou.
+     */
+    int collectSingleRuns() {
+        List<FloodPoint> pts = points.findByActiveTrue();
+        List<Instant> todo = pendingSingleRuns(clock.instant());
+        if (pts.isEmpty() || todo.isEmpty()) return 0;
+        List<Instant> pass = todo.subList(0, Math.min(singleRunMaxPerPass, todo.size()));
+        UUID runId = UUID.randomUUID();
+        ObjectNode params = mapper.createObjectNode();
+        params.put("product", SINGLE_RUN_PRODUCT);
+        params.put("model", singleRunModel);
+        params.put("pending", todo.size());
+        params.put("requested", pass.size());
+        runs.create(runId, SOURCE, IngestionKind.BACKFILL.name(), IngestionMode.REFETCH.name(), null, null,
+                ingestionProps.getCodeVersion(), PARSER_VERSION, RULE_VERSION, clock.instant().truncatedTo(ChronoUnit.MICROS),
+                null, params);
+        double[] lats = pts.stream().mapToDouble(FloodPoint::getLatitude).toArray();
+        double[] lons = pts.stream().mapToDouble(FloodPoint::getLongitude).toArray();
+        RunCounters c = new RunCounters();
+        int inserted = 0, ok = 0, missing = 0;
+        String error = null;
+        for (Instant init : pass) {
+            pause(singleRunPauseMs);
+            Instant issued = init.plus(PUBLICATION_MARGIN);
+            try {
+                SingleRun r = client.singleRun(lats, lons, singleRunModel, init, SINGLE_RUN_FORECAST_HOURS);
+                Instant checked = clock.instant();
+                if (!r.available()) {
+                    repo.upsertSingleRun(singleRunModel, init, "INDISPONIVEL", issued, pts.size(), 0, r.reason(), r.rawHash(), checked);
+                    missing++;
+                    continue;
+                }
+                Integer k = tx.execute(s -> {
+                    raw(runId, SINGLE_RUN_PRODUCT + "|" + singleRunModel + "|" + init, init, r.perPoint().get(0), c);
+                    int n = 0;
+                    for (int i = 0; i < pts.size(); i++) {
+                        Batch b = r.perPoint().get(i);
+                        c.addFetched(b.hours().size());
+                        List<OpenMeteoModelClient.Hour> window = b.hours().stream()
+                                .filter(h -> h.hourEndUtc().isAfter(issued) && !h.hourEndUtc().isAfter(issued.plus(SINGLE_RUN_WINDOW)))
+                                .toList();
+                        n += repo.insertAll(pts.get(i).getId(), singleRunModel, SINGLE_RUN_PRODUCT, window, h -> issued, init,
+                                b.gridLat(), b.gridLon(), b.rawHash());
+                    }
+                    repo.upsertSingleRun(singleRunModel, init, "OK", issued, pts.size(), n, null, r.rawHash(), checked);
+                    return n;
+                });
+                inserted += k == null ? 0 : k;
+                ok++;
+            } catch (RuntimeException e) {
+                error = init + ": " + e.getMessage();
+                log.warn("Rodada avulsa {} {}: {}", singleRunModel, init, e.toString());
+                break;
+            }
+        }
+        c.addObsInserted(inserted);
+        params.put("ok", ok);
+        params.put("unavailable", missing);
+        String status = error == null ? "OK" : ok + missing > 0 ? "PARTIAL" : "FAILED";
+        runs.finish(runId, status, clock.instant().truncatedTo(ChronoUnit.MICROS), c, error, params);
+        return inserted;
+    }
+
+    /** Rodadas que faltam até a última já publicada (início + 8 h <= agora): as das últimas 48 h primeiro (a mais nova
+     * antes), depois as antigas em ordem. */
+    List<Instant> pendingSingleRuns(Instant now) {
+        long step = SINGLE_RUN_STEP.getSeconds();
+        long last = Math.floorDiv(now.minus(PUBLICATION_MARGIN).getEpochSecond(), step) * step;
+        Map<Instant, OpenMeteoModelRepository.SingleRunStatus> done = repo.singleRunStatus(singleRunModel);
+        List<Instant> recent = new ArrayList<>();
+        List<Instant> old = new ArrayList<>();
+        for (long t = SINGLE_RUN_START.getEpochSecond(); t <= last; t += step) {
+            Instant init = Instant.ofEpochSecond(t);
+            var st = done.get(init);
+            boolean pending = st == null
+                    || ("INDISPONIVEL".equals(st.status()) && st.checkedAt().isBefore(init.plus(SINGLE_RUN_RECHECK)));
+            if (!pending) continue;
+            if (init.isAfter(now.minus(SINGLE_RUN_RECHECK))) recent.add(init);
+            else old.add(init);
+        }
+        Collections.reverse(recent);
+        recent.addAll(old);
+        return recent;
+    }
+
     /** Bruto antes de extrair: corpo inteiro com SHA-256 (o mesmo corpo não se repete). */
     private void raw(UUID runId, String stationKey, Instant ts, Batch b, RunCounters c) {
         try {
@@ -221,8 +345,12 @@ public class OpenMeteoModelServiceImpl implements OpenMeteoModelService {
     }
 
     private void pause() {
+        pause(pauseMs);
+    }
+
+    private void pause(long ms) {
         try {
-            Thread.sleep(Math.max(0, pauseMs));
+            Thread.sleep(Math.max(0, ms));
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
