@@ -795,3 +795,28 @@ fases 1 e 2 primeiro; depois 3 → 4 → 6 → 7 → 8 → 9 → 10, com a 5 em 
   - merge do #106 e depois do #107;
   - `scripts/implantar.sh mapi-api`;
   - na conferência do PR, anotar as linhas por modelo da primeira coleta.
+
+### Fase 4 — QC dos pluviômetros (12/12/2026; branch `onda20/qc-pluviometros` na api e na ia)
+
+- **Pré-condição:** a fase 3 fechou sem deslocamento, e a ANA foi refeita com ok do Lucas (PR #109).
+- **Como:** módulo offline `mapi_ai.rain.qc_pluviometros`, que só lê o banco (ADR 0041).
+  - Cada leitura da PED, da coleta ao vivo e da ANA a até 50 km de Ibura ganha flags e um nível
+    (OK < INFO < SUSPEITA < FORA_DO_ALVO < ERRO). Nada é apagado e nada vai para o ar.
+  - As regras que já existiam (pico isolado, checagem mensal, teto da V55) foram reimplementadas com os limiares da API.
+  - Regras novas, um ADR cada:
+    - acumulado travado (0042);
+    - intervalo de envio > 1 h (0043);
+    - duplicada (0044);
+    - limite físico de 37,4 mm em 10 min e 109,3 mm em 1 h (0045);
+    - vizinho incoerente (0046);
+    - entupimento (0047).
+  - Os limiares foram escolhidos só com dados até 2025.
+- **Resultado** (4.695.813 leituras): OK 89,4%, INFO 0,9%, SUSPEITA 0,2%, FORA_DO_ALVO 9,5% e 6 com ERRO (fonte:
+  `manifesto.json` na ia). O relatório por estação está em `docs/RELATORIO-QC-PLUVIOMETROS.md`.
+- **Achado para as fases 6 e 7:** nas janelas do rain_v2, as PED perto de Ibura têm pouca hora boa.
+  - No treino, só Lagoa Encantada (1,1 km) passa de 85% das horas boas.
+  - No teste, Lagoa Encantada para em 03/2026 e Imbiribeira fica 89% fora do alvo. Sobra Areias, com 68% das horas boas.
+  - A estação que dá o alvo muda de uma janela para outra.
+- **Pendente:**
+  - a fase 6 montar o alvo com e sem as flags e relatar, por janela, qual estação deu o alvo;
+  - perda de dado mais frequente em hora de chuva (ADR 0043).
