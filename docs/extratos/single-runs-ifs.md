@@ -59,8 +59,15 @@ Consultei 5 rodadas com 1 ponto em 12/12/2026, antes de a carga chegar a elas (`
 - A data exata em que as 4 rodadas por dia começam vai sair da tabela 1 do relatório (rodadas por mês), quando a carga
   passar por 2024.
 - Nesses meses, a rodada que vale num instante t pode ter até 12 h de idade, e não 6 h. A janela gravada, de início
-  + 8 h a início + 20 h, cobre esse intervalo sem buraco. Até a rodada seguinte ser publicada, o rain_v2 enxerga de
-  4 a 16 h à frente da última rodada.
+  + 8 h a início + 20 h (ADR 0048), **não cobre** as 4 horas à frente em todo instante.
+  - Exemplo: a rodada de 00Z é publicada às 08Z e guardada até 20Z; a de 12Z só é publicada às 20Z.
+  - Conferido em 14/03/2024 (rodadas de 00Z e 12Z), com Ibura e t de hora em hora: até 16Z as 4 horas existem; às 17Z
+    há 3, às 18Z há 2 e às 19Z há 1.
+  - Em hora cheia, faltam horas em 6 dos 24 instantes do dia (17Z a 19Z e 05Z a 07Z).
+  - O mesmo acontece no período de 4 rodadas por dia sempre que uma rodada faltar.
+  - Consulta: tabela `ult` com a última rodada OK publicada até t e contagem das horas em (t, t + 4 h].
+  - Decisão em aberto: alargar a janela para 16 h, de início + 8 h a início + 24 h. Ela cobre as rodadas de 12 em 12 h
+    e uma rodada faltando no período de 6 em 6 h, sem custo extra de chamadas.
 - Cada rodada que falta gasta 5 chamadas da cota e fica registrada como INDISPONIVEL, com o motivo devolvido pela API.
 
 ## 4. Atraso de publicação

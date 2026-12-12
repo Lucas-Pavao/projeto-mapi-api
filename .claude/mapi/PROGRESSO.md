@@ -814,3 +814,5 @@ fases 1 e 2 primeiro; depois 3 → 4 → 6 → 7 → 8 → 9 → 10, com a 5 em 
   16:53, com 4.014 rodadas a pedir.
   - A rodada de 12/12 06Z bate com a mesma rodada gravada ao vivo: 55 horas, chuva e CAPE iguais.
   - Achado: até pelo menos 06/2024 o arquivo só tem as rodadas de 00Z e 12Z; em 11/2024 já tem a de 06Z.
+  - Consequência: com rodadas de 12 em 12 h, a janela de 12 h deixa sem as 4 horas à frente os instantes de 17Z a 19Z
+    e de 05Z a 07Z. Janela de 16 h em decisão com o Lucas.
