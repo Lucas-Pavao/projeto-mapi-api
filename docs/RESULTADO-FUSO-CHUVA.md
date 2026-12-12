@@ -64,6 +64,47 @@ veredito do fuso.
 
 ## 4. O que fica pendente
 
-- **ANA sem teste de fuso.** Refazer o braço A exige um pré-registro novo, com o par escolhido por cobertura (por
-  exemplo, pelo menos 80% dos passos de 10 min com dado em cada evento). Isso depende do ok do Lucas, pela regra da onda.
+- ~~ANA sem teste de fuso.~~ Refeito com ok do Lucas na seção 5: inconclusivo pela regra, sem sinal de erro de 1 a 3 h.
 - O controle de qualidade da fase 4 deve pegar os casos da seção 2.
+
+## 5. Teste novo da ANA, com o par escolhido por cobertura
+
+Pré-registro: `docs/PRE-REGISTRO-FUSO-CHUVA-ANA.md`, commit `e920726`, feito antes de rodar. Saída:
+`scripts/fuso-chuva/saida/braco_a2.csv`.
+
+### 5.1 Pela regra pré-registrada
+
+| Par | Distância e direção | Válidos | \|L*\| ≤ 20 min | Veredito |
+|---|---|---:|---:|---|
+| PED Jardim Primavera × **ANA São Lourenço da Mata II** | 6,2 km, a oeste-noroeste | 11 de 20 | 2 de 20 | **INCONCLUSIVO** |
+| PED Jardim Primavera × PED Convento Carmelo (controle) | 1,2 km, a leste | 13 de 20 | 12 de 20 | inconclusivo |
+| PED Jardim Primavera × PED Nova Descoberta (controle) | 7,8 km, a leste-nordeste | 12 de 20 | 8 de 20 | inconclusivo |
+
+**A ANA não saiu deslocada.** Nenhum h ∈ {±1, ±2, ±3} h junta 10 eventos. O mais perto disso é +1 h, com 7 eventos na
+faixa de +30 a +90 min, e todos eles estão entre +30 e +40 min.
+
+### 5.2 O que os picos mostram (descritivo, fora da regra)
+
+| Par | L* dos eventos válidos (min: eventos) | Mediana | r mediano no pico |
+|---|---|---:|---:|
+| × ANA (oeste) | +30: 6; +20: 2; +40: 1; +100: 1; −230: 1 | **+30** | 0,806 |
+| × Convento Carmelo (1,2 km) | 0: 10; −10: 2; +30: 1 | 0 | 0,934 |
+| × Nova Descoberta (leste) | −10: 4; −20: 3; outros 5, espalhados | **−15** | 0,814 |
+
+(fonte: `braco_a2.csv`, só eventos válidos; a soma de cada linha é o número de válidos da seção 5.1.)
+
+- **Leitura:** o sinal do atraso acompanha a direção. A estação a leste recebe a chuva antes (−15 min); a ANA, a oeste,
+  recebe depois (+30 min); a estação a 1,2 km fica em 0. É o que se espera de chuva que entra do mar e anda para o
+  interior. Um erro de relógio daria o mesmo atraso em todas as direções, e daria horas, não minutos.
+- **A conta não fecha inteira.** Nova Descoberta fica 7,5 km a leste da referência (componente leste-oeste) e recebe a
+  chuva 15 min antes, o que dá uns 30 km/h. A essa velocidade, a ANA, 5,7 km a oeste, deveria atrasar ≈ 11 min, mas
+  atrasa 30. Sobram ≈ 20 min que o deslocamento da chuva não explica (fonte: coordenadas em `station`; medianas da
+  tabela acima). É pouco para um erro de fuso, mas é mais que o passo de 15 min da ANA.
+- **Conclusão prática:** os dados não mostram erro de fuso de 1 a 3 h na ANA, e não há histórico a corrigir. Também não
+  confirmam a hora da ANA com precisão de 20 min.
+- **Pendente:**
+  - conferir na documentação da ANA se o carimbo do dado de 15 min é o fim do intervalo;
+  - repetir a comparação com uma PED bem coberta a oeste da ANA, onde o atraso pela direção teria o sinal oposto.
+- **Lição para o próximo pré-registro de fuso:** com 20 eventos e inválido contando como não confirmado, nem o controle
+  a 1,2 km chega a 15 de 20 (12 de 20, com 7 inválidos). Um teste de fuso entre fontes diferentes precisa de par a
+  menos de 2 km ou de uma correção pela direção do deslocamento da chuva, fixada antes.

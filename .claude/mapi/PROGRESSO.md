@@ -817,7 +817,12 @@ fases 1 e 2 primeiro; depois 3 → 4 → 6 → 7 → 8 → 9 → 10, com a 5 em 
   - o feed ao vivo não tem leitura em cerca de 45% das horas desde 08/11; nas horas em comum, a soma bate com a PED;
   - Areias não tem nenhuma leitura em 2025;
   - Imbiribeira fica com zero em 8 eventos em que Areias choveu.
+- **ANA refeita com ok do Lucas** (pré-registro `e920726`; par PED Jardim Primavera, 94,5% de cobertura):
+  - inconclusivo pela regra: 2 de 20 a até 20 min, com 11 válidos;
+  - mediana de +30 min, e o controle a leste dá −15 min: é o deslocamento da chuva de leste para oeste, não relógio;
+  - sem erro de 1 a 3 h e sem histórico a corrigir;
+  - sobram ≈ 20 min que a velocidade da chuva não explica.
 - **Pendente:**
-  - pré-registro novo do braço A, com o par escolhido por cobertura (pede ok do Lucas);
+  - conferir o carimbo de 15 min na documentação da ANA e comparar com uma PED a oeste dela;
   - lacunas do feed ao vivo por hora do dia;
   - os casos de estação calada vão para a fase 4.
