@@ -112,27 +112,37 @@ public class RainForecastRepository {
      */
     public int verifyPending(Instant now, long settleMinutes, double forteMmH) {
         return jdbc.update("""
-                WITH pend AS (
+                WITH pend AS MATERIALIZED (
                     SELECT r.id, r.flood_point_id, r.issued_at, r.valid_until
                     FROM rain_forecast r
                     WHERE r.verified_at IS NULL AND r.valid_until <= ?::timestamptz - make_interval(mins => ?::int)
                     LIMIT 20000
-                ), st AS (
-                    SELECT p.id, n.canonical_id,
-                           (SELECT sum(b.value) FROM canonical_rain_block_v b
-                             WHERE b.canonical_id = n.canonical_id AND b.ts_utc > p.issued_at AND b.ts_utc <= p.valid_until) AS mm,
-                           (SELECT max(h.s) FROM (
-                                SELECT sum(b2.value) OVER (ORDER BY b2.ts_utc RANGE BETWEEN interval '50 minutes' PRECEDING AND CURRENT ROW) AS s,
-                                       b2.ts_utc
-                                FROM canonical_rain_block_v b2
-                                WHERE b2.canonical_id = n.canonical_id AND b2.ts_utc > p.issued_at AND b2.ts_utc <= p.valid_until) h
-                             WHERE h.ts_utc >= p.issued_at + interval '60 minutes') AS peak
+                ), pn AS MATERIALIZED (
+                    SELECT DISTINCT p.id, p.issued_at, p.valid_until, n.canonical_id
                     FROM pend p
                     JOIN point_rain_neighbors_v n ON n.flood_point_id = p.flood_point_id AND n.near
-                    WHERE EXISTS (SELECT 1 FROM canonical_rain_block_v b WHERE b.canonical_id = n.canonical_id
-                                    AND b.ts_utc > p.issued_at - interval '70 minutes' AND b.ts_utc <= p.issued_at)
-                      AND EXISTS (SELECT 1 FROM canonical_rain_block_v b WHERE b.canonical_id = n.canonical_id
-                                    AND b.ts_utc > p.valid_until - interval '70 minutes' AND b.ts_utc <= p.valid_until)
+                ), blk AS MATERIALIZED (
+                    -- os blocos das estações perto, lidos UMA vez para toda a rodada; s = soma móvel de 50 min
+                    -- (pico em mm/h). Para bloco com ts >= emissão + 60 min a janela só tem blocos depois da
+                    -- emissão, igual a somar só dentro de (emissão, validade].
+                    SELECT b.canonical_id, b.ts_utc, b.value,
+                           sum(b.value) OVER (PARTITION BY b.canonical_id ORDER BY b.ts_utc
+                                              RANGE BETWEEN interval '50 minutes' PRECEDING AND CURRENT ROW) AS s
+                    FROM canonical_rain_block_v b
+                    WHERE b.canonical_id IN (SELECT canonical_id FROM pn)
+                      AND b.ts_utc > (SELECT min(issued_at) FROM pn) - interval '70 minutes'
+                      AND b.ts_utc <= (SELECT max(valid_until) FROM pn)
+                ), st AS (
+                    -- estação válida: tem bloco nos 70 min antes da emissão e nos 70 min antes da validade
+                    SELECT pn.id,
+                           sum(b.value) FILTER (WHERE b.ts_utc > pn.issued_at) AS mm,
+                           max(b.s) FILTER (WHERE b.ts_utc >= pn.issued_at + interval '60 minutes') AS peak
+                    FROM pn
+                    JOIN blk b ON b.canonical_id = pn.canonical_id
+                              AND b.ts_utc > pn.issued_at - interval '70 minutes' AND b.ts_utc <= pn.valid_until
+                    GROUP BY pn.id, pn.canonical_id
+                    HAVING bool_or(b.ts_utc <= pn.issued_at)
+                       AND bool_or(b.ts_utc > pn.valid_until - interval '70 minutes')
                 ), agg AS (
                     SELECT p.id, max(coalesce(s.mm, 0)) FILTER (WHERE s.id IS NOT NULL) AS mm,
                            max(coalesce(s.peak, 0)) FILTER (WHERE s.id IS NOT NULL) AS peak
