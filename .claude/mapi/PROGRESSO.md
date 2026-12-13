@@ -896,59 +896,11 @@ fases 1 e 2 primeiro; depois 3 → 4 → 6 → 7 → 8 → 9 → 10, com a 5 em 
 - **Quebras de série registradas:** até 12/11/2024 o arquivo traz hindcast do 49r1; o 50r1 começa em 12/05/2026.
 - **Achado:** os 5 pontos caem em 3 células do IFS (Ibura e Imbiribeira juntas; CIN e Derby juntas).
 - **Fora:** grade 3 × 3, por custo (9 vezes as chamadas) e por exigir mudar a chave da tabela.
-- **Relatório:** `scripts/single-runs/relatorio.sql` e `docs/extratos/single-runs-ifs.md`.
-
-### Fase 6 — rótulos, bases e métricas por janela (13/12/2026; ADR 0049; ia branch `claude/project-thread-03xkm2`)
-
-- **O que entrou (ia):** `mapi_ai/rain_v2/`, com rótulos, bases e métricas, e 13 testes sintéticos.
-  - O alvo de Ibura sai por janela pela estação mais próxima, só com leituras OK ou INFO no QC da fase 4.
-  - O teste (2026) não é montado: o código recusa.
-- **Rótulos:** 81.481 emissões no treino e 13.225 na calibração; o alvo é válido em 91,3% das linhas.
-- **Eventos na janela 0–1 h, agrupados a 6 h** (fonte: `reports/rain_v2/RELATORIO-FASE6.md` da ia):
-
-  | Limiar | Treino | Calibração |
-  |---|---:|---:|
-  | 5,4 mm em 10 min | 25 | 2 |
-  | 10 mm/h | 33 | 0 |
-  | 25,15 mm em 60 min | 2 | 0 |
-
-- **Bases (pinball médio, calibração, janela 0–1 h):**
-  - persistência 0,038;
-  - climatologia 0,028, com ganho de 0,264 sobre a persistência (IC 0,152 a 0,370);
-  - rain_v3, só P50 nas horas cheias: 0,033.
-- **Achados para a fase 7:**
-  - a calibração (out–dez/2025) é estação seca, sem nenhum evento de 10 mm/h ou de chuva forte;
-  - só 2 chuvas fortes no treino;
-  - a estação do alvo troca de Areias (2024) para Imbiribeira (2025);
-  - a cobertura P10–P90 fica inflada pelas horas secas.
-- **Pendente:**
-  - extrair o IFS Single Runs do banco (`scripts/rain_v2_extrair_previsoes.sh` da ia) depois que a carga terminar;
-  - (decidido em 13/12: calibração em blocos dentro do treino; ver a tabela de decisões).
-
-### Trilha do radar, R1 — ADR 0050 e pré-registro da utilidade (13/12/2026; critério aprovado pelo Lucas)
-
-- **ADR 0050 (proposto):** o radar da APAC sai da trava do ADR 0033 só para os testes offline.
-  - A classe em mm/h é a medida primária.
-  - O pseudo-dBZ = 23,0 + 16 log10(R) (Marshall–Palmer) é uma hipótese a confirmar com a APAC.
-  - Farias (2025) foi citado no plano e ainda não foi conferido.
-- **R1.2 a R1.4 já existem desde a onda 16** (orientação oeste a leste, legenda v2 por cor exata, máscara fixa) e não
-  são refeitos. A máscara dos dias secos entra como segunda regra.
-- **Pré-registro:** `docs/PRE-REGISTRO-RADAR-R1-UTILIDADE.md`.
-  - Dados de 12/11 a 14/12/2026, leitura no pixel e no máximo 3 × 3.
-  - Critério proposto: Spearman ≥ 0,4 com IC acima de 0, e POD ≥ 0,5 e FAR ≤ 0,5 em "≥ 5 mm/h".
-  - O Lucas aprovou o critério como está em 13/12.
-- **Resultado (13/12, `docs/RESULTADO-RADAR-R1-UTILIDADE.md`): NAO_PASSA.**
-  - No 3 × 3, o Spearman é 0,54 (IC 0,19 a 0,64), mas o POD é 0,12 e o FAR é 0,82 em 5 mm/h.
-  - A amostra são 122 pares em 8 eventos.
-  - Pela R1.6, o radar para: não entra na extrapolação, e a R2 não começa.
-
-### Fase 7 — pré-registro do rain_v2 (13/12/2026; aprovado pelo Lucas, com as três propostas da seção 7)
-
-- `docs/PRE-REGISTRO-RAIN-V2.md`: dados, entradas, modelo e critérios do plano.
-  - A calibração é em blocos dentro do treino (decisão de 13/12), e out–dez/2025 fica só como conferência.
-  - O IFS entra só no ponto: a fase 5 não gravou a grade 3 × 3.
-- O Lucas adotou as três propostas da seção 7:
-  - a antecedência e a cobertura são medidas em ≥ 10 mm/h, porque a chuva forte tem 2 eventos no treino;
-  - a cobertura é medida só nas linhas com chuva;
-  - as métricas são relatadas por estação do alvo.
-- O treino espera a extração do IFS Single Runs, depois que a carga terminar.
+- **Relatório:** `scripts/single-runs/relatorio.sql` e `docs/extratos/single-runs-ifs.md` (parcial até a carga
+  terminar, por volta de 16/12/2026).
+- **Implantado** em 12/12/2026 às 16:49 UTC (api `a51389a`, ia `31c4266`; V57 aplicada). A primeira volta começou às
+  16:53, com 4.014 rodadas a pedir.
+  - A rodada de 12/12 06Z bate com a mesma rodada gravada ao vivo: 55 horas, chuva e CAPE iguais.
+  - Achado: até pelo menos 06/2024 o arquivo só tem as rodadas de 00Z e 12Z; em 11/2024 já tem a de 06Z.
+  - Consequência: com rodadas de 12 em 12 h, a janela de 12 h deixa sem as 4 horas à frente os instantes de 17Z a 19Z
+    e de 05Z a 07Z. Janela de 16 h em decisão com o Lucas.
