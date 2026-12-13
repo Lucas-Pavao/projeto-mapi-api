@@ -1,6 +1,6 @@
 # Pré-registro — radar da APAC, R1.5: o radar ajuda a ver a chuva dos pluviômetros?
 
-- Status: **rascunho; o critério de passar (seção 5) espera o ok do Lucas.** Nada roda antes disso.
+- Status: **aprovado pelo Lucas em 2026-12-13**, com o critério da seção 5 como está. Fixado neste commit, antes de rodar.
 - Data: 2026-12-13
 - ADR: 0050 (revisão da trava do 0033)
 - Antecedente: onda 16, negativo pela regra (e) (`projeto-mapi-ai/reports/radar/DIAGNOSTICO.md`): 72 blocos de 10 min em
@@ -62,7 +62,7 @@
 Se houver menos de **30 pares com pluviômetro ≥ 5 mm/h em pelo menos 5 eventos**, o resultado é **INCONCLUSIVO**, e
 INCONCLUSIVO conta como não passar: o radar não entra na R2. [proposta minha, sem fonte]
 
-## 5. Critério (proposta; o Lucas escolhe antes de rodar)
+## 5. Critério (aprovado pelo Lucas em 2026-12-13)
 
 O radar **passa** se, na leitura 3 × 3, com a máscara dos dias secos, valerem as três condições:
 

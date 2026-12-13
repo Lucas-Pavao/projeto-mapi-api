@@ -9,6 +9,7 @@
 ## Decisões tomadas (não reabrir sem motivo novo)
 | Data | Decisão | ADR | Quem decidiu |
 |---|---|---|---|
+| 2026-12-13 | Radar R1.5: critério do pré-registro aprovado como proposto (3 × 3: Spearman ≥ 0,4 com IC > 0, POD ≥ 0,5 e FAR ≤ 0,5 em 5 mm/h; mínimo 30 pares em 5 eventos) | 0050 | Lucas |
 | 2026-12-13 | rain_v2: a calibração (isotônica) é feita fora da amostra em blocos de tempo dentro do treino (14/03/2024 a 30/09/2025); out–dez/2025 fica só como conferência, porque não tem evento de 10 mm/h nem de chuva forte em Ibura | 0049 | Lucas |
 | 2026-11-22 | Onda 16, ponto A: (1) a carga da Central 156 no banco espera a emenda da limpeza aprovada; (2) o casamento por coordenada da 156 ignora coordenadas-padrão (regra escrita antes de rodar, Fase 1); (3) 2023-02-06 sai da validação de Ibura (dia de posicionamento; continua só para calibrar, como dia da Defesa Civil) | — | Lucas |
 | 2026-11-17 | Maré do ponto crítico (`tideHeight`/`tideSource` da resposta do ponto) passa a vir dos extremos com a reserva harmônica (regra V36), como a análise de local; a tábua de maré e as features do modelo ficam como estão | — | Lucas |
@@ -838,7 +839,7 @@ fases 1 e 2 primeiro; depois 3 → 4 → 6 → 7 → 8 → 9 → 10, com a 5 em 
   - extrair o IFS Single Runs do banco (`scripts/rain_v2_extrair_previsoes.sh` da ia) depois que a carga terminar;
   - (decidido em 13/12: calibração em blocos dentro do treino; ver a tabela de decisões).
 
-### Trilha do radar, R1 — ADR 0050 e pré-registro da utilidade (13/12/2026; rascunho, espera o ok do Lucas)
+### Trilha do radar, R1 — ADR 0050 e pré-registro da utilidade (13/12/2026; critério aprovado pelo Lucas)
 
 - **ADR 0050 (proposto):** o radar da APAC sai da trava do ADR 0033 só para os testes offline.
   - A classe em mm/h é a medida primária.
@@ -849,7 +850,16 @@ fases 1 e 2 primeiro; depois 3 → 4 → 6 → 7 → 8 → 9 → 10, com a 5 em 
 - **Pré-registro:** `docs/PRE-REGISTRO-RADAR-R1-UTILIDADE.md`.
   - Dados de 12/11 a 14/12/2026, leitura no pixel e no máximo 3 × 3.
   - Critério proposto: Spearman ≥ 0,4 com IC acima de 0, e POD ≥ 0,5 e FAR ≤ 0,5 em "≥ 5 mm/h".
-  - Os números do critério são propostas sem fonte, e a escolha é do Lucas.
+  - O Lucas aprovou o critério como está em 13/12.
 - **Pendente:**
-  - o ok do Lucas no critério;
   - rodar no computador do Lucas (mapi-db e volume `radar-apac`).
+
+### Fase 7 — pré-registro do rain_v2 (13/12/2026; rascunho, espera o ok do Lucas para treinar)
+
+- `docs/PRE-REGISTRO-RAIN-V2.md`: dados, entradas, modelo e critérios do plano.
+  - A calibração é em blocos dentro do treino (decisão de 13/12), e out–dez/2025 fica só como conferência.
+  - O IFS entra só no ponto: a fase 5 não gravou a grade 3 × 3.
+- Três pontos ficam para o Lucas decidir (seção 7):
+  - a chuva forte tem 2 eventos no treino;
+  - a cobertura de 80% é dominada pelas horas secas;
+  - a estação do alvo troca de 2024 para 2025.
