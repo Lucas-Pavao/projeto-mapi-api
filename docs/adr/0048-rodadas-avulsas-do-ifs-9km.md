@@ -2,7 +2,7 @@
 
 - Status: proposto
 - Data: 2026-12-12
-- Decisores: Claude (autor), Lucas (ok para a migração e o implante em 12/12/2026)
+- Decisores: Claude (autor), Lucas (ok para a migração e o implante em 12/12/2026; janela de 16 h em 13/12/2026)
 - Tarefa: Onda 20, fase 5 (backfill da Single Runs API)
 
 ## Contexto
@@ -59,8 +59,12 @@ Opção A.
   nenhuma linha muda.
 - **Publicação:** `issued_before_utc = run_init_utc + 8 h`. É o maior atraso medido (6h55) com folga, e a mesma
   margem da V42.
-- **Horas guardadas:** as 12 depois da publicação, ou seja, `hour_end_utc` em (início + 8 h, início + 20 h]. Elas
-  cobrem os 4 h à frente de qualquer instante até a rodada seguinte ser publicada, 6 h depois.
+- **Horas guardadas:** as 16 depois da publicação, ou seja, `hour_end_utc` em (início + 8 h, início + 24 h] (V58).
+  - Elas cobrem as 4 h à frente de qualquer instante até a rodada seguinte ser publicada, 12 h depois. Isso vale
+    para o começo do arquivo, que só tem as rodadas de 00Z e 12Z, e para uma rodada faltando no período de 6 em 6 h.
+  - A V57 guardava 12 horas (até início + 20 h). Elas não cobriam os instantes de 17Z a 19Z e de 05Z a 07Z quando a
+    rodada seguinte vinha 12 h depois (`docs/extratos/single-runs-ifs.md`, seção 3). A V58 apaga as rodadas OK para
+    que sejam pedidas de novo com 25 horas (0 a 24). O custo por rodada não muda: uma requisição com os 5 pontos.
 - **Controle:** a tabela `open_meteo_single_run` deixa a carga retomável, com uma linha por rodada pedida (`OK` ou
   `INDISPONIVEL`).
   - Rodada `INDISPONIVEL` conferida menos de 48 h depois do início é pedida de novo.
@@ -76,7 +80,7 @@ Opção A.
 
 ## Consequências
 
-- Esperado, se o arquivo estiver completo: 4.016 rodadas e cerca de 241 mil linhas (4.016 × 5 pontos × 12 horas). O
+- Esperado, se o arquivo estiver completo: 4.016 rodadas e cerca de 321 mil linhas (4.016 × 5 pontos × 16 horas). O
   relatório da carga, com rodadas por mês, lacunas e atraso, fica em `docs/extratos/single-runs-ifs.md`.
 - A comparação do rain_v2 com o IFS bruto precisa separar três trechos: até 12/11/2024 (hindcast), de lá até
   12/05/2026 (49r1) e depois (50r1).

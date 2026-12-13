@@ -20,7 +20,7 @@ GROUP BY 1 ORDER BY 1;
 SELECT run_init_utc, checked_at, reason FROM open_meteo_single_run
 WHERE model = 'ecmwf_ifs' AND status = 'INDISPONIVEL' ORDER BY run_init_utc;
 
-\echo '3. Linhas por rodada OK (esperado: 12 horas x pontos ativos) e linhas na tabela'
+\echo '3. Linhas por rodada OK (esperado: 16 horas x pontos ativos; 12 nas gravadas antes da V58) e linhas na tabela'
 SELECT rows_inserted, count(*) AS rodadas FROM open_meteo_single_run
 WHERE model = 'ecmwf_ifs' AND status = 'OK' GROUP BY 1 ORDER BY 1;
 SELECT count(*) AS linhas, count(DISTINCT run_init_utc) AS rodadas, count(DISTINCT flood_point_id) AS pontos,

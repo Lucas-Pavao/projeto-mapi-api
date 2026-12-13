@@ -1,7 +1,8 @@
 # Rodadas avulsas do ECMWF IFS 9 km: relatório da carga (V57, ADR 0048)
 
-- Situação: **parcial**. A carga começou em 12/12/2026 às 16:53 UTC. Pelo ritmo de 45 rodadas por hora, termina por volta
-  de 16/12/2026; refazer as tabelas abaixo nessa data.
+- Situação: **parcial**. A carga começou em 12/12/2026 às 16:53 UTC, com a janela de 12 h (V57).
+- A V58 alarga a janela para 16 h e apaga as rodadas OK, que são pedidas de novo (seção 3). Pelo ritmo de 45 rodadas
+  por hora, a carga termina cerca de 4 dias depois do implante da V58; refazer as tabelas abaixo nessa data.
 - Para refazer: `docker exec -i mapi-db psql -U mapi_user -d mapi_db < scripts/single-runs/relatorio.sql`.
 - Fonte dos dados: Single Runs API do Open-Meteo, modelo `ecmwf_ifs`, 5 pontos ativos. O bruto de cada resposta está
   em `raw_observation`, com a chave `single_run|ecmwf_ifs|<início>`.
@@ -18,6 +19,7 @@
 Fonte: `SELECT run_init_utc, status, rows_inserted FROM open_meteo_single_run ORDER BY checked_at`.
 
 - Cada rodada OK tem 60 linhas (5 pontos × 12 h), de início + 9 h a início + 20 h, publicadas em início + 8 h.
+  Com a V58, passam a ter 80 linhas (5 pontos × 16 h), até início + 24 h.
 - Os 5 pontos ficam em 3 células da grade:
 
   | Célula (lat, lon) | Pontos |
@@ -66,8 +68,9 @@ Consultei 5 rodadas com 1 ponto em 12/12/2026, antes de a carga chegar a elas (`
   - Em hora cheia, faltam horas em 6 dos 24 instantes do dia (17Z a 19Z e 05Z a 07Z).
   - O mesmo acontece no período de 4 rodadas por dia sempre que uma rodada faltar.
   - Consulta: tabela `ult` com a última rodada OK publicada até t e contagem das horas em (t, t + 4 h].
-  - Decisão em aberto: alargar a janela para 16 h, de início + 8 h a início + 24 h. Ela cobre as rodadas de 12 em 12 h
-    e uma rodada faltando no período de 6 em 6 h, sem custo extra de chamadas.
+  - Decisão (Lucas, 13/12/2026): alargar a janela para 16 h, de início + 8 h a início + 24 h (V58). Ela cobre as
+    rodadas de 12 em 12 h e uma rodada faltando no período de 6 em 6 h, sem custo extra de chamadas.
+  - As respostas da V57 pediram só 21 horas (0 a 20), então a V58 apaga as rodadas OK e elas são pedidas de novo.
 - Cada rodada que falta gasta 5 chamadas da cota e fica registrada como INDISPONIVEL, com o motivo devolvido pela API.
 
 ## 4. Atraso de publicação

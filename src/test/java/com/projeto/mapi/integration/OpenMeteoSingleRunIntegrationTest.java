@@ -58,7 +58,7 @@ class OpenMeteoSingleRunIntegrationTest extends AbstractApiIntegrationTest {
         // tudo já carregado até 3 dias atrás, menos uma rodada antiga
         jdbc.update("""
                 INSERT INTO open_meteo_single_run (model, run_init_utc, status, issued_before_utc, points, rows_inserted, checked_at)
-                SELECT 'ecmwf_ifs', g, 'OK', g + interval '8 hours', 5, 60, now()
+                SELECT 'ecmwf_ifs', g, 'OK', g + interval '8 hours', 5, 80, now()
                 FROM generate_series(timestamptz '2024-03-14 00:00+00', now() - interval '3 days', interval '6 hours') g
                 WHERE g <> timestamptz '2024-03-14 06:00+00'
                 """);
@@ -94,28 +94,31 @@ class OpenMeteoSingleRunIntegrationTest extends AbstractApiIntegrationTest {
     }
 
     @Test
-    void gravaAs12HorasDepoisDaPublicacao_eRegistraARodada() throws Exception {
+    void gravaAs16HorasDepoisDaPublicacao_eRegistraARodada() throws Exception {
         unavailable.add(OLD_MISSING);
         int n = pass();
         assertThat(n).isPositive();
-        // rodada recente qualquer, já gravada: 12 horas por ponto, de início + 9 h a início + 20 h, publicada em início + 8 h
+        // rodada recente qualquer, já gravada: 16 horas por ponto, de início + 9 h a início + 24 h, publicada em início + 8 h
         OffsetDateTime init = jdbc.queryForObject("""
                 SELECT max(run_init_utc) FROM open_meteo_single_run WHERE status = 'OK' AND rows_inserted > 0""", OffsetDateTime.class);
         Instant i0 = init.toInstant();
         assertThat(jdbc.queryForObject("""
                 SELECT count(*) FROM open_meteo_model_hour WHERE product = 'single_run' AND model = 'ecmwf_ifs' AND run_init_utc = ?""",
-                Integer.class, init)).isEqualTo(points() * 12);
+                Integer.class, init)).isEqualTo(points() * 16);
         assertThat(jdbc.queryForObject("""
                 SELECT min(hour_end_utc) FROM open_meteo_model_hour WHERE product = 'single_run' AND run_init_utc = ?""",
                 OffsetDateTime.class, init).toInstant()).isEqualTo(i0.plus(Duration.ofHours(9)));
         assertThat(jdbc.queryForObject("""
                 SELECT max(hour_end_utc) FROM open_meteo_model_hour WHERE product = 'single_run' AND run_init_utc = ?""",
-                OffsetDateTime.class, init).toInstant()).isEqualTo(i0.plus(Duration.ofHours(20)));
+                OffsetDateTime.class, init).toInstant()).isEqualTo(i0.plus(Duration.ofHours(24)));
         assertThat(jdbc.queryForObject("""
                 SELECT DISTINCT issued_before_utc FROM open_meteo_model_hour WHERE product = 'single_run' AND run_init_utc = ?""",
                 OffsetDateTime.class, init).toInstant()).isEqualTo(i0.plus(Duration.ofHours(8)));
         assertThat(jdbc.queryForObject("SELECT rows_inserted FROM open_meteo_single_run WHERE run_init_utc = ?", Integer.class, init))
-                .isEqualTo(points() * 12);
+                .isEqualTo(points() * 16);
+        // pede 25 horas (0 a 24): a publicação (8 h) mais a janela (16 h)
+        verify(client, org.mockito.Mockito.atLeastOnce()).singleRun(any(double[].class), any(double[].class), eq("ecmwf_ifs"),
+                any(Instant.class), eq(25));
         // a rodada antiga fora do arquivo fica registrada, sem linha
         assertThat(jdbc.queryForObject("SELECT status FROM open_meteo_single_run WHERE run_init_utc = ?", String.class,
                 OffsetDateTime.parse("2024-03-14T06:00:00Z"))).isEqualTo("INDISPONIVEL");
