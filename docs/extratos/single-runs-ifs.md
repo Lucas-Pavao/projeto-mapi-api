@@ -1,8 +1,9 @@
 # Rodadas avulsas do ECMWF IFS 9 km: relatório da carga (V57, ADR 0048)
 
 - Situação: **parcial**. A carga começou em 12/12/2026 às 16:53 UTC, com a janela de 12 h (V57).
-- A V58 alarga a janela para 16 h e apaga as rodadas OK, que são pedidas de novo (seção 3). Pelo ritmo de 65 rodadas
-  por hora (era 45), a carga termina cerca de 3 dias depois do implante da V58; refazer as tabelas abaixo nessa data.
+- A V58 alarga a janela para 16 h e apaga as rodadas OK, que são pedidas de novo (seção 3). Desde 13/12/2026, cada rodada
+  pede uma coordenada por célula (3 em vez de 5), com 120 rodadas por hora (ADR 0048, Ritmo). Refazer as tabelas abaixo
+  quando a carga terminar.
 - Para refazer: `docker exec -i mapi-db psql -U mapi_user -d mapi_db < scripts/single-runs/relatorio.sql`.
 - Fonte dos dados: Single Runs API do Open-Meteo, modelo `ecmwf_ifs`, 5 pontos ativos. O bruto de cada resposta está
   em `raw_observation`, com a chave `single_run|ecmwf_ifs|<início>`.

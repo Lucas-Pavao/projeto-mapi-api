@@ -77,6 +77,19 @@ public class OpenMeteoModelRepository {
         return out;
     }
 
+    /** Célula da grade de cada ponto na rodada avulsa mais nova gravada: ponto -> {lat, lon} da célula. */
+    public Map<Long, double[]> singleRunCells(String model) {
+        Map<Long, double[]> out = new HashMap<>();
+        jdbc.query("""
+                SELECT DISTINCT ON (flood_point_id) flood_point_id, grid_lat, grid_lon FROM open_meteo_model_hour
+                WHERE product = 'single_run' AND model = ? AND grid_lat IS NOT NULL AND grid_lon IS NOT NULL
+                ORDER BY flood_point_id, run_init_utc DESC
+                """, rs -> {
+            out.put(rs.getLong(1), new double[]{rs.getDouble(2), rs.getDouble(3)});
+        }, model);
+        return out;
+    }
+
     /** Registra a rodada pedida. Uma rodada OK não volta a INDISPONIVEL; INDISPONIVEL pode virar OK numa nova conferência. */
     public void upsertSingleRun(String model, Instant runInit, String status, Instant issuedBefore, int points, int rows,
                                 String reason, String rawHash, Instant checkedAt) {
