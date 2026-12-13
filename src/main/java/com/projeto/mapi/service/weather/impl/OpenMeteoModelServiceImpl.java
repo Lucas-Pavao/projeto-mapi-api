@@ -92,8 +92,8 @@ public class OpenMeteoModelServiceImpl implements OpenMeteoModelService {
                                      @Value("${app.open-meteo-models.history:ecmwf_ifs025,icon_seamless,best_match}") List<String> historyModels,
                                      @Value("${app.open-meteo-models.pause-ms:2000}") long pauseMs,
                                      @Value("${app.open-meteo-single-runs.model:ecmwf_ifs}") String singleRunModel,
-                                     @Value("${app.open-meteo-single-runs.max-runs-per-pass:45}") int singleRunMaxPerPass,
-                                     @Value("${app.open-meteo-single-runs.pause-ms:75000}") long singleRunPauseMs) {
+                                     @Value("${app.open-meteo-single-runs.max-runs-per-pass:65}") int singleRunMaxPerPass,
+                                     @Value("${app.open-meteo-single-runs.pause-ms:52000}") long singleRunPauseMs) {
         this.client = client;
         this.repo = repo;
         this.points = points;
