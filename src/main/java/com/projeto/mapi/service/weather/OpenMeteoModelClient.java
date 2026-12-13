@@ -24,6 +24,15 @@ public interface OpenMeteoModelClient {
     /** Rodada ao vivo, com as horas que terminam até 72 h à frente (o serviço guarda até 48 h). */
     Batch liveRun(double lat, double lon, String model);
 
+    /**
+     * Rodada avulsa (Single Runs API, ADR 0048) para vários pontos numa requisição: {@code perPoint} na ordem das
+     * coordenadas. Rodada fora do arquivo volta com {@code available = false} e o motivo dado pela API.
+     */
+    record SingleRun(boolean available, String reason, String rawBody, String rawHash, List<Batch> perPoint) {}
+
+    /** Horas que terminam até {@code forecastHours} depois de {@code runInit}, com precipitação e CAPE. */
+    SingleRun singleRun(double[] lats, double[] lons, String model, Instant runInit, int forecastHours);
+
     /** Histórico: precipitation_previous_dayN (e cape_previous_dayN se {@code withCape}) entre as datas, por lead. */
     java.util.Map<Integer, Batch> previousRuns(double lat, double lon, String model, LocalDate start, LocalDate end,
                                                List<Integer> leads, boolean withCape);

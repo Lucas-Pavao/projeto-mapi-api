@@ -10,6 +10,7 @@ import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
@@ -62,6 +63,32 @@ public class OpenMeteoModelRepository {
                   AND hour_end_utc >= ? AND hour_end_utc < ? LIMIT 1) x
                 """, Integer.class, floodPointId, model, product, utc(from), utc(to));
         return n != null && n > 0;
+    }
+
+    /** Rodada avulsa já pedida (V57): situação e quando foi conferida. */
+    public record SingleRunStatus(Instant runInit, String status, Instant checkedAt) {}
+
+    public Map<Instant, SingleRunStatus> singleRunStatus(String model) {
+        Map<Instant, SingleRunStatus> out = new HashMap<>();
+        jdbc.query("SELECT run_init_utc, status, checked_at FROM open_meteo_single_run WHERE model = ?", rs -> {
+            Instant init = rs.getTimestamp(1).toInstant();
+            out.put(init, new SingleRunStatus(init, rs.getString(2), rs.getTimestamp(3).toInstant()));
+        }, model);
+        return out;
+    }
+
+    /** Registra a rodada pedida. Uma rodada OK não volta a INDISPONIVEL; INDISPONIVEL pode virar OK numa nova conferência. */
+    public void upsertSingleRun(String model, Instant runInit, String status, Instant issuedBefore, int points, int rows,
+                                String reason, String rawHash, Instant checkedAt) {
+        jdbc.update("""
+                INSERT INTO open_meteo_single_run (model, run_init_utc, status, issued_before_utc, points, rows_inserted,
+                    reason, raw_hash, checked_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT (model, run_init_utc) DO UPDATE SET status = EXCLUDED.status, points = EXCLUDED.points,
+                    rows_inserted = EXCLUDED.rows_inserted, reason = EXCLUDED.reason, raw_hash = EXCLUDED.raw_hash,
+                    checked_at = EXCLUDED.checked_at
+                WHERE open_meteo_single_run.status = 'INDISPONIVEL'
+                """, model, utc(runInit), status, utc(issuedBefore), points, rows, reason, rawHash, utc(checkedAt));
     }
 
     public List<Summary> summary() {
