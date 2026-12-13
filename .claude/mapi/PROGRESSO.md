@@ -809,3 +809,30 @@ fases 1 e 2 primeiro; depois 3 → 4 → 6 → 7 → 8 → 9 → 10, com a 5 em 
 - **Achado:** os 5 pontos caem em 3 células do IFS (Ibura e Imbiribeira juntas; CIN e Derby juntas).
 - **Fora:** grade 3 × 3, por custo (9 vezes as chamadas) e por exigir mudar a chave da tabela.
 - **Relatório:** `scripts/single-runs/relatorio.sql` e `docs/extratos/single-runs-ifs.md`.
+
+### Fase 6 — rótulos, bases e métricas por janela (13/12/2026; ADR 0049; ia branch `claude/project-thread-03xkm2`)
+
+- **O que entrou (ia):** `mapi_ai/rain_v2/`, com rótulos, bases e métricas, e 13 testes sintéticos.
+  - O alvo de Ibura sai por janela pela estação mais próxima, só com leituras OK ou INFO no QC da fase 4.
+  - O teste (2026) não é montado: o código recusa.
+- **Rótulos:** 81.481 emissões no treino e 13.225 na calibração; o alvo é válido em 91,3% das linhas.
+- **Eventos na janela 0–1 h, agrupados a 6 h** (fonte: `reports/rain_v2/RELATORIO-FASE6.md` da ia):
+
+  | Limiar | Treino | Calibração |
+  |---|---:|---:|
+  | 5,4 mm em 10 min | 25 | 2 |
+  | 10 mm/h | 33 | 0 |
+  | 25,15 mm em 60 min | 2 | 0 |
+
+- **Bases (pinball médio, calibração, janela 0–1 h):**
+  - persistência 0,038;
+  - climatologia 0,028, com ganho de 0,264 sobre a persistência (IC 0,152 a 0,370);
+  - rain_v3, só P50 nas horas cheias: 0,033.
+- **Achados para a fase 7:**
+  - a calibração (out–dez/2025) é estação seca, sem nenhum evento de 10 mm/h ou de chuva forte;
+  - só 2 chuvas fortes no treino;
+  - a estação do alvo troca de Areias (2024) para Imbiribeira (2025);
+  - a cobertura P10–P90 fica inflada pelas horas secas.
+- **Pendente:**
+  - extrair o IFS Single Runs do banco (`scripts/rain_v2_extrair_previsoes.sh` da ia) depois que a carga terminar;
+  - decisão do Lucas sobre como calibrar.
