@@ -2,7 +2,7 @@
 
 - Status: proposto
 - Data: 2026-12-12
-- Decisores: Claude (autor), Lucas (ok para a migração e o implante em 12/12/2026)
+- Decisores: Claude (autor), Lucas (ok para a migração e o implante em 12/12/2026; janela de 16 h em 13/12/2026)
 - Tarefa: Onda 20, fase 5 (backfill da Single Runs API)
 
 ## Contexto
@@ -59,14 +59,20 @@ Opção A.
   nenhuma linha muda.
 - **Publicação:** `issued_before_utc = run_init_utc + 8 h`. É o maior atraso medido (6h55) com folga, e a mesma
   margem da V42.
-- **Horas guardadas:** as 12 depois da publicação, ou seja, `hour_end_utc` em (início + 8 h, início + 20 h]. Elas
-  cobrem os 4 h à frente de qualquer instante até a rodada seguinte ser publicada, 6 h depois.
+- **Horas guardadas:** as 16 depois da publicação, ou seja, `hour_end_utc` em (início + 8 h, início + 24 h] (V58).
+  - Elas cobrem as 4 h à frente de qualquer instante até a rodada seguinte ser publicada, 12 h depois. Isso vale
+    para o começo do arquivo, que só tem as rodadas de 00Z e 12Z, e para uma rodada faltando no período de 6 em 6 h.
+  - A V57 guardava 12 horas (até início + 20 h). Elas não cobriam os instantes de 17Z a 19Z e de 05Z a 07Z quando a
+    rodada seguinte vinha 12 h depois (`docs/extratos/single-runs-ifs.md`, seção 3). A V58 apaga as rodadas OK para
+    que sejam pedidas de novo com 25 horas (0 a 24). O custo por rodada não muda: uma requisição com os 5 pontos.
 - **Controle:** a tabela `open_meteo_single_run` deixa a carga retomável, com uma linha por rodada pedida (`OK` ou
   `INDISPONIVEL`).
   - Rodada `INDISPONIVEL` conferida menos de 48 h depois do início é pedida de novo.
   - Falha de rede ou de limite encerra a volta sem registrar a rodada.
 - **Ritmo:** uma volta por hora, no `taskExecutor`.
-  - Até 45 rodadas por volta, com 75 s entre as requisições: cerca de 5.400 chamadas por dia.
+  - Até 65 rodadas por volta, com 52 s entre as requisições: cerca de 7.800 chamadas por dia (era 45 rodadas e 75 s,
+    5.400 por dia, até 13/12/2026). Ajustável por `OPEN_METEO_SINGLE_RUNS_MAX_PER_PASS` e
+    `OPEN_METEO_SINGLE_RUNS_PAUSE_MS`.
   - A ordem é: rodadas das últimas 48 h, da mais nova para a mais antiga; depois as antigas que faltam, em ordem.
   - Terminada a carga, a mesma volta segue pegando as rodadas novas.
 - **Bruto:** cada resposta vai inteira para `raw_observation`, com SHA-256 (fonte `OPEN_METEO_FORECAST`, chave
@@ -76,12 +82,12 @@ Opção A.
 
 ## Consequências
 
-- Esperado, se o arquivo estiver completo: 4.016 rodadas e cerca de 241 mil linhas (4.016 × 5 pontos × 12 horas). O
+- Esperado, se o arquivo estiver completo: 4.016 rodadas e cerca de 321 mil linhas (4.016 × 5 pontos × 16 horas). O
   relatório da carga, com rodadas por mês, lacunas e atraso, fica em `docs/extratos/single-runs-ifs.md`.
 - A comparação do rain_v2 com o IFS bruto precisa separar três trechos: até 12/11/2024 (hindcast), de lá até
   12/05/2026 (49r1) e depois (50r1).
 - Pontos na mesma célula recebem a mesma previsão: o IFS não distingue Ibura de Imbiribeira.
-- A carga ocupa mais da metade do limite diário do Open-Meteo por cerca de 4 dias. As coletas ao vivo pedem bem
+- A carga ocupa cerca de 78% do limite diário do Open-Meteo por cerca de 3 dias. As coletas ao vivo pedem bem
   menos:
   - modelos por ponto: no máximo 95 respostas por dia de 05/12 a 12/12/2026 (respostas gravadas em `raw_observation`,
     fonte `OPEN_METEO_FORECAST`, contadas por dia);

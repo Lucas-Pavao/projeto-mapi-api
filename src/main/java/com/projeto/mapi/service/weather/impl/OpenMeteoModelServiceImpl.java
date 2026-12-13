@@ -61,10 +61,10 @@ public class OpenMeteoModelServiceImpl implements OpenMeteoModelService {
     static final String SINGLE_RUN_PRODUCT = "single_run";
     static final Instant SINGLE_RUN_START = Instant.parse("2024-03-14T00:00:00Z");
     static final Duration SINGLE_RUN_STEP = Duration.ofHours(6);
-    static final Duration SINGLE_RUN_WINDOW = Duration.ofHours(12);
+    static final Duration SINGLE_RUN_WINDOW = Duration.ofHours(16);
     /** Rodada INDISPONIVEL conferida antes deste prazo depois do início é pedida de novo. */
     static final Duration SINGLE_RUN_RECHECK = Duration.ofHours(48);
-    /** Horas pedidas a partir do início: a publicação (8 h) mais a janela (12 h), contando a hora 0. */
+    /** Horas pedidas a partir do início: a publicação (8 h) mais a janela (16 h), contando a hora 0. */
     static final int SINGLE_RUN_FORECAST_HOURS = (int) (PUBLICATION_MARGIN.toHours() + SINGLE_RUN_WINDOW.toHours() + 1);
 
     private final OpenMeteoModelClient client;
@@ -92,8 +92,8 @@ public class OpenMeteoModelServiceImpl implements OpenMeteoModelService {
                                      @Value("${app.open-meteo-models.history:ecmwf_ifs025,icon_seamless,best_match}") List<String> historyModels,
                                      @Value("${app.open-meteo-models.pause-ms:2000}") long pauseMs,
                                      @Value("${app.open-meteo-single-runs.model:ecmwf_ifs}") String singleRunModel,
-                                     @Value("${app.open-meteo-single-runs.max-runs-per-pass:45}") int singleRunMaxPerPass,
-                                     @Value("${app.open-meteo-single-runs.pause-ms:75000}") long singleRunPauseMs) {
+                                     @Value("${app.open-meteo-single-runs.max-runs-per-pass:65}") int singleRunMaxPerPass,
+                                     @Value("${app.open-meteo-single-runs.pause-ms:52000}") long singleRunPauseMs) {
         this.client = client;
         this.repo = repo;
         this.points = points;
@@ -239,7 +239,7 @@ public class OpenMeteoModelServiceImpl implements OpenMeteoModelService {
     }
 
     /**
-     * Uma volta. Cada rodada: uma requisição com todos os pontos ativos; bruto com SHA-256; as 12 horas depois da
+     * Uma volta. Cada rodada: uma requisição com todos os pontos ativos; bruto com SHA-256; as 16 horas depois da
      * publicação (início + 8 h); a situação em open_meteo_single_run. Rodada fora do arquivo vira INDISPONIVEL. Qualquer
      * outra falha (limite de chamadas, rede) encerra a volta: a próxima retoma de onde parou.
      */
