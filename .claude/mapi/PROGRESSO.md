@@ -772,7 +772,7 @@ Pedido: prompt da onda 19 colado pelo Lucas em 05/12. Base conferida: main de 05
 Pedido: plano completo do rain_v2 colado pelo Lucas em 12/12/2026 (fases 1 a 10 e trilha do radar R1 a R3). Ordem:
 fases 1 e 2 primeiro; depois 3 → 4 → 6 → 7 → 8 → 9 → 10, com a 5 em paralelo às 3 e 4.
 
-### Fase 1 — fechar o PR #107, ensembles do Open-Meteo (12/12/2026; aguarda ok do Lucas para merge e implante)
+### Fase 1 — fechar o PR #107, ensembles do Open-Meteo (12/12/2026; implantada)
 
 - **Testes:** `./mvnw test` na branch como veio: 633 testes, 0 falhas, ArchUnit incluído. Nada quebrou.
 - **Nomes dos modelos:** a documentação da Ensemble API usa `ecmwf_ifs025_ensemble`, `ecmwf_aifs025_ensemble` e
@@ -793,11 +793,96 @@ fases 1 e 2 primeiro; depois 3 → 4 → 6 → 7 → 8 → 9 → 10, com a 5 em 
 - **Suíte:**
   - #107 sozinho: 637 testes, 0 falhas;
   - #106 + #107 juntos (worktree descartável): 638 testes, 0 falhas.
+- **Implante (12/12, com ok do Lucas):**
+  - merge do #106 (`49921b7`) e depois do #107 (`1eb32a3`);
+  - CI do #107 passou;
+  - `scripts/implantar.sh mapi-api` às 15:41 UTC: api `1eb32a3`; a ia foi reconstruída no mesmo `31c4266`;
+  - V56 aplicada às 15:41:45; a API subiu às 15:41:50, sem erro.
+- **Primeira coleta** (15:46:50–15:47:27 UTC, status `OK`, 1.080 horas lidas, 720 linhas):
+  - IFS 240 linhas, AIFS 240 e GEFS 240;
+  - cada modelo cobre 5 pontos e 48 h, com 51, 51 e 31 membros;
+  - fonte: `SELECT model, count(*), count(DISTINCT flood_point_id), max(issued_before_utc), min(n_members),
+    max(n_members) FROM open_meteo_ensemble_hour GROUP BY model`.
+
+### Fase 3 — teste de fuso das fontes de chuva (12/12/2026; branch `onda20/fuso-chuva`)
+
+- **Pré-registro:** `docs/PRE-REGISTRO-FUSO-CHUVA.md`, commit `a4a3b0d`, feito antes de rodar.
+  - Não há série de 10 min da APAC nem do INMET no banco.
+  - Por isso ficaram dois braços:
+    - A: Cemaden PED × ANA nos 20 eventos de 2023–2026;
+    - B: a mesma estação no feed ao vivo e na PED, desde 08/11/2026.
+- **Resultado** (`docs/RESULTADO-FUSO-CHUVA.md`):
+  - **Braço B confirmado:** 21 de 21 estações válidas com pico em L = 0. A marcação UTC−3 do feed ao vivo está certa.
+  - **Braço A inconclusivo:** 1 evento válido de 20. A PED escolhida como par (Alberto Maia) quase não tem dado
+    (52 leituras em 2023).
+  - Nenhuma fonte saiu deslocada; não há histórico a corrigir.
+- **Achados:**
+  - o feed ao vivo não tem leitura em cerca de 45% das horas desde 08/11; nas horas em comum, a soma bate com a PED;
+  - Areias não tem nenhuma leitura em 2025;
+  - Imbiribeira fica com zero em 8 eventos em que Areias choveu.
+- **ANA refeita com ok do Lucas** (pré-registro `e920726`; par PED Jardim Primavera, 94,5% de cobertura):
+  - inconclusivo pela regra: 2 de 20 a até 20 min, com 11 válidos;
+  - mediana de +30 min, e o controle a leste dá −15 min: é o deslocamento da chuva de leste para oeste, não relógio;
+  - sem erro de 1 a 3 h e sem histórico a corrigir;
+  - sobram ≈ 20 min que a velocidade da chuva não explica.
 - **Pendente:**
-  - ok do Lucas;
-  - merge do #106 e depois do #107;
-  - `scripts/implantar.sh mapi-api`;
-  - na conferência do PR, anotar as linhas por modelo da primeira coleta.
+  - conferir o carimbo de 15 min na documentação da ANA e comparar com uma PED a oeste dela;
+  - lacunas do feed ao vivo por hora do dia;
+  - os casos de estação calada vão para a fase 4.
+
+### Fase 2 — radares do STAC do INPE (12/12/2026; branch `onda20/radar-stac`)
+
+- **Feito:** `stac_inpe.py` rodado, mais dois scripts novos:
+  - `contagem_por_radar.py`: contagem do servidor por radar, ano, mês e dia;
+  - `altura_feixe.py`: distância e altura do feixe, Terra 4/3, elevação suposta de 0,5°.
+
+  Extrato em `docs/extratos/radar-stac-inpe.md`. Nada foi baixado.
+- **Achados:**
+  - Uma coleção só (`br-weather-radar-cappi-1`). Sobre Ibura aparecem só Maceió e Natal, do Cemaden.
+  - **Maceió:**
+    - 10 min em jan–jul e dez/2020;
+    - nada em 2021;
+    - 10 itens soltos de 2022 a 2024;
+    - 1 por dia de fev/2025 a mai/2026;
+    - 10 min desde 11/11/2026.
+  - **Natal:** 10 min em 2020 e desde 11/11/2026.
+  - O catálogo foi criado em nov/2026 e ainda tem buracos.
+- **Distâncias:** Maceió fica a 181 km de Ibura, com o centro do feixe a 3,5 km. Natal fica a 251 km, fora do alcance.
+  Quixeramobim fica a 590 km.
+- **Veredito:**
+  - Maceió serve só para validação (2020 e desde 11/11/2026). Não serve para treino: não há 10 min no período de
+    treino do rain_v2.
+  - Natal e Quixeramobim não servem.
+- **Pendente:**
+  - conferir no NetCDF, na R3: posição, elevação mais baixa e o que é o `cappi15l`;
+  - itens repetidos de 30/11 a 02/12;
+  - tamanho do download: cerca de 50 GB só para 2020;
+  - rodar de novo a contagem uma vez por mês.
+
+### Fase 4 — QC dos pluviômetros (12/12/2026; branch `onda20/qc-pluviometros` na api e na ia)
+
+- **Pré-condição:** a fase 3 fechou sem deslocamento, e a ANA foi refeita com ok do Lucas (PR #109).
+- **Como:** módulo offline `mapi_ai.rain.qc_pluviometros`, que só lê o banco (ADR 0041).
+  - Cada leitura da PED, da coleta ao vivo e da ANA a até 50 km de Ibura ganha flags e um nível
+    (OK < INFO < SUSPEITA < FORA_DO_ALVO < ERRO). Nada é apagado e nada vai para o ar.
+  - As regras que já existiam (pico isolado, checagem mensal, teto da V55) foram reimplementadas com os limiares da API.
+  - Regras novas, um ADR cada:
+    - acumulado travado (0042);
+    - intervalo de envio > 1 h (0043);
+    - duplicada (0044);
+    - limite físico de 37,4 mm em 10 min e 109,3 mm em 1 h (0045);
+    - vizinho incoerente (0046);
+    - entupimento (0047).
+  - Os limiares foram escolhidos só com dados até 2025.
+- **Resultado** (4.695.813 leituras): OK 89,4%, INFO 0,9%, SUSPEITA 0,2%, FORA_DO_ALVO 9,5% e 6 com ERRO (fonte:
+  `manifesto.json` na ia). O relatório por estação está em `docs/RELATORIO-QC-PLUVIOMETROS.md`.
+- **Achado para as fases 6 e 7:** nas janelas do rain_v2, as PED perto de Ibura têm pouca hora boa.
+  - No treino, só Lagoa Encantada (1,1 km) passa de 85% das horas boas.
+  - No teste, Lagoa Encantada para em 03/2026 e Imbiribeira fica 89% fora do alvo. Sobra Areias, com 68% das horas boas.
+  - A estação que dá o alvo muda de uma janela para outra.
+- **Pendente:**
+  - a fase 6 montar o alvo com e sem as flags e relatar, por janela, qual estação deu o alvo;
+  - perda de dado mais frequente em hora de chuva (ADR 0043).
 
 ### Fase 5 — rodadas avulsas do ECMWF IFS 9 km (12/12/2026; branch `onda20/single-runs`; ok do Lucas para migração e implante)
 
