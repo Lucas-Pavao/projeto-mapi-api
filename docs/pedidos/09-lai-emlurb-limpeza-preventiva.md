@@ -2,7 +2,7 @@
 **Para:** EMLURB (Empresa de Manutenção e Limpeza Urbana)
 **Assunto:** Registros de limpeza preventiva de galerias, bocas de lobo e canaletas (2021–2026) nas bacias de quatro pontos de alagamento — pesquisa acadêmica
 
-> Redigido em 2026-11-21 (prompt 3, tarefa 2). Alimenta a taxa de limpeza preventiva (ν) de `docs/MODELO-DISPONIBILIDADE-GALERIA.md`.
+> Redigido em 2026-11-21 (prompt 3, tarefa 2). Alimenta a taxa de limpeza preventiva (ν) de `docs/estudos/entupimento-156/MODELO-DISPONIBILIDADE-GALERIA.md`.
 > A Central 156 só traz limpeza **pedida pelo cidadão**; a limpeza programada não aparece nela
 > (`docs/extratos/emlurb-156/RELATORIO-156.md`).
 

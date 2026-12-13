@@ -9,7 +9,7 @@
 
 A tela "Simulador do balde (M1a)" deixa o usuário montar uma chuva e ver a lâmina num ponto. O modelo M1a está em `projeto-mapi-ai/avaliacao/balde.py`: `simular_ponto(P_mm_h, pt, p)`, passo horário, curva de volume do terreno (`Ponto.z_curva_m`, `v_curva_m3`), `Params` (C = 0,86; iT = 60,1 mm/h; f = 1,0; h_crit = 150 mm), `g ≡ 1`.
 
-O protótipo do canvas (`sim.js`, função `balde`) é diferente: passo de 5 min, curva prismática e freio de maré (`tideBrake`). O freio de maré é a variante B2b, que fica fora até fechar Δ (decisão de 2026-10-10; ADR 0009, emendas 1 e 2). Os parâmetros foram congelados antes da avaliação (`docs/PARAMETROS-MODELO-FISICO.md`, pré-registro).
+O protótipo do canvas (`sim.js`, função `balde`) é diferente: passo de 5 min, curva prismática e freio de maré (`tideBrake`). O freio de maré é a variante B2b, que fica fora até fechar Δ (decisão de 2026-10-10; ADR 0009, emendas 1 e 2). Os parâmetros foram congelados antes da avaliação (`docs/sistema/PARAMETROS-MODELO-FISICO.md`, pré-registro).
 
 ## Opções consideradas
 
@@ -26,7 +26,7 @@ A favor: uma única implementação, a mesma da avaliação; teste de regressão
 
 Opção C.
 
-- IA: `POST /v1/simulate/bucket` com `P_mm_h` (lista horária, 1 a 72 valores, sem NaN), `point` (`slug`, `area_m2`, `z_curva_m`, `v_curva_m3`, `rua_rel_m`) e `params` opcionais só dentro das faixas de sensibilidade já registradas: `f` de 0 a 1 em passos de 0,2 e `curve_scale` de 0,7 a 1,3 (`docs/PARAMETROS-MODELO-FISICO.md:66,69`); `C`, `iT_mm_h`, `hcrit_mm` e `snap_m` ficam fixos nos valores de `Params`. Valor fora da faixa → 422. Resposta: `h_mm[]`, `n_fora_da_curva`, `hmax_mm`, `t_cross_h` (índice 0-based da primeira hora com `h ≥ h_crit`, ou `null`), `params_usados`, `model = "M1a"`.
+- IA: `POST /v1/simulate/bucket` com `P_mm_h` (lista horária, 1 a 72 valores, sem NaN), `point` (`slug`, `area_m2`, `z_curva_m`, `v_curva_m3`, `rua_rel_m`) e `params` opcionais só dentro das faixas de sensibilidade já registradas: `f` de 0 a 1 em passos de 0,2 e `curve_scale` de 0,7 a 1,3 (`docs/sistema/PARAMETROS-MODELO-FISICO.md:66,69`); `C`, `iT_mm_h`, `hcrit_mm` e `snap_m` ficam fixos nos valores de `Params`. Valor fora da faixa → 422. Resposta: `h_mm[]`, `n_fora_da_curva`, `hmax_mm`, `t_cross_h` (índice 0-based da primeira hora com `h ≥ h_crit`, ou `null`), `params_usados`, `model = "M1a"`.
 - Backend: `POST /api/model/simulate/bucket` com `slug` e `P_mm_h`; monta a curva a partir de `point_terrain_curve` e repassa. Ponto sem terreno (Jaboatão) → 422.
 - Sem controle de maré. Sem escrita no banco. Resposta marcada `illustrative = true`; o front mostra "Simulação — não é previsão".
 - Teste de regressão (pytest): para os pontos e chuvas dos dias de teste já usados na avaliação, a saída do endpoint é idêntica (`np.array_equal`) à de `simular_ponto`. O endpoint não muda `balde.py`; `HASHES.sha256` continua batendo (ele lista arquivos de `MAPI/avaliacao-f1/`; conferir com `sha256sum -c` a partir dessa pasta).

@@ -7,7 +7,7 @@
 
 ## Contexto
 
-O rótulo vem de uma fonte só (Defesa Civil no CKAN), com precisão de dia: 225 ocorrências, 18 dias, 3 ponto-dia a 500 m, 0 com hora (`docs/REVISAO-INGESTAO-2026-11.md`, seção 4). As outras fontes públicas investigadas também não têm hora (156 da Emlurb, com `DATA_DEMANDA` sem hora e sem tipo "alagamento") ou são recortes sem série (Sedec tempo real, 173 registros). Com hora, só os pedidos 05 (Defesa Civil, LAI) e 07 (Bombeiros). O filtro atual aceita só a ocorrência "Alagamentos"; "Imóveis Alagados" leva de 18 para cerca de 49 dias, mas mistura inundação e usa a data da vistoria.
+O rótulo vem de uma fonte só (Defesa Civil no CKAN), com precisão de dia: 225 ocorrências, 18 dias, 3 ponto-dia a 500 m, 0 com hora (`docs/arquivo/REVISAO-INGESTAO-2026-11.md`, seção 4). As outras fontes públicas investigadas também não têm hora (156 da Emlurb, com `DATA_DEMANDA` sem hora e sem tipo "alagamento") ou são recortes sem série (Sedec tempo real, 173 registros). Com hora, só os pedidos 05 (Defesa Civil, LAI) e 07 (Bombeiros). O filtro atual aceita só a ocorrência "Alagamentos"; "Imóveis Alagados" leva de 18 para cerca de 49 dias, mas mistura inundação e usa a data da vistoria.
 
 ## Opções consideradas
 

@@ -1,7 +1,7 @@
 # Pré-registro — regra só de chuva como candidata a alerta principal na validação de 2027 (onda 16, Fase 15)
 
 - Data: 2026-11-30 · Status: **proposta**. Os números marcados com [fechar] são fechados pelo Lucas com o orientador antes do
-  congelamento de 2027 (`docs/CONGELAMENTO-2027.md`), junto com os de `docs/PRE-REGISTRO-VALIDACAO-2027.md`.
+  congelamento de 2027 (`docs/estudos/validacao-2027/CONGELAMENTO-2027.md`), junto com os de `docs/estudos/validacao-2027/PRE-REGISTRO-VALIDACAO-2027.md`.
 - Decisão de origem: o Lucas escolheu, em 30/11, a "opção 1": registrar a regra só de chuva como candidata e manter o balde
   como explicação do "por quê" (ADR 0038).
 - Complementa o `PRE-REGISTRO-VALIDACAO-2027.md`: o período, os eventos, as fontes de rótulo, as métricas, as exclusões e os

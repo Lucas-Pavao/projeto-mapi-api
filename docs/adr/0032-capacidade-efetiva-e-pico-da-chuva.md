@@ -26,7 +26,7 @@ Ver "Decisão", item 2: decidido por critério escrito antes.
 
 ## Decisão
 
-1. **Capacidade em faixa** (`docs/PRE-REGISTRO-CAPACIDADE-EFETIVA.md`, commitado antes de rodar, api @ 1c2967c):
+1. **Capacidade em faixa** (`docs/estudos/capacidade-galeria/PRE-REGISTRO-CAPACIDADE-EFETIVA.md`, commitado antes de rodar, api @ 1c2967c):
    - fatores de redução pela Tabela 10 do manual de drenagem de Suzano (p. 36), porque o PDF da CETESB não tem texto;
    - Manning n de 0,013 a 0,015 (Suzano, Tab. 8, p. 31; Silva et al. 2020, p. 156);
    - obstrução: 20 cm de sedimento em Silva et al. (Revista DAE 225, p. 156). **O "−40% de vazão" atribuído à revista não
@@ -35,10 +35,10 @@ Ver "Decisão", item 2: decidido por critério escrito antes.
      10 anos (sem cadastro no alcance).
    - **Regra do nível:** ALERTA se a lâmina q50 chega a 15 cm com Q_max; ATENÇÃO se a q95 chega com Q_min. A tela mostra a
      lâmina nas duas pontas da faixa.
-2. **Pico de 10 min previsto** (`docs/PRE-REGISTRO-PERFIL-CHUVA.md`): o rain_v1p (saída nova do rain_v1, mesmo protocolo)
+2. **Pico de 10 min previsto** (`docs/estudos/perfil-chuva/PRE-REGISTRO-PERFIL-CHUVA.md`): o rain_v1p (saída nova do rain_v1, mesmo protocolo)
    venceu o bloco alternado no critério escrito antes (erro do pico de 10 min no teste, só com chuva): MAE 1,69 contra
    1,87 mm, IC da diferença −0,19 a −0,17 mm. A chuva prevista passa a ser distribuída pelo pico previsto.
-3. **Calibração inversa** (`docs/PRE-REGISTRO-CALIBRACAO-INVERSA.md`): rodada só nos 18 dias de calibração e nos controles
+3. **Calibração inversa** (`docs/estudos/capacidade-galeria/PRE-REGISTRO-CALIBRACAO-INVERSA.md`): rodada só nos 18 dias de calibração e nos controles
    negativos por regra. **Nenhum κ adotado:** Ibura e CIn sem discriminação; Mascarenhas com IC de 0,30 a 0,95.
 
 ## Consequências

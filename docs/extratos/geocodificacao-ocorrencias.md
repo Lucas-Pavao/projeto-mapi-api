@@ -27,6 +27,6 @@ Ocorrência dentro do raio de um ponto crítico ativo (5 pontos). "Ponto-dia" = 
 | 2 km | 34 ponto-dia, 13 dias | 95 pares, 45 ponto-dia, 13 dias, 4 pontos | 96 pares, 45 ponto-dia, 13 dias, 4 pontos |
 | 3 km | 52 ponto-dia, 14 dias | 204 pares, 54 ponto-dia, 16 dias, 4 pontos | 199 pares, 54 ponto-dia, 16 dias, 4 pontos |
 
-A coluna de 2026-10-10 vem de `docs/snapshots/2026-10-10-primeira-carga.md` e `docs/MEMO-ESCASSEZ-DE-ROTULO.md` (F2-BACK-16 §2a) e não pôde ser recalculada. As outras duas foram calculadas agora, com a mesma consulta.
+A coluna de 2026-10-10 vem de `docs/arquivo/snapshots/2026-10-10-primeira-carga.md` e `docs/estudos/avaliacao-f1/MEMO-ESCASSEZ-DE-ROTULO.md` (F2-BACK-16 §2a) e não pôde ser recalculada. As outras duas foram calculadas agora, com a mesma consulta.
 
 **Leitura.** A contagem citada em documentos anteriores ("3 ponto-dia a 500 m") vale só para a geocodificação de 2026-10-10. Toda contagem de casamento depende da geocodificação; a referência reprodutível daqui em diante é a do cache (`geocode_cache`, versão ativa).

@@ -1,6 +1,6 @@
 # 0026 — Alerta por ponto como produto principal
 
-- Status: proposto (implementado em modo sombra); **o nível foi substituído pelo ADR 0030** (emenda 1)
+- Status: substituído por 0030 (o nível; emenda 1). Antes: proposto (implementado em modo sombra)
 - Data: 2026-11-17
 - Decisores: Claude (autor), Lucas
 - Tarefa: ALERTA-E1 (prompt do alerta de chuva forte com 20 min de antecedência)

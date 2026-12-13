@@ -22,7 +22,7 @@ Agrupados pelo que acontece com cada um (aprovado pelo Lucas em 30/11; implement
 ## Como ficou (V51, 30/11/2026)
 
 - **Tabela nova:** `point_rain_hourly_mp`, com a mesma forma e a regra `chuva-ponto-mp-v1`, preenchida pela mesma rotina com
-  `metodo=MAIS_PROXIMA`. Ela só escreve na tabela dela (`docs/INGESTAO.md`, exceção à regra de não sobrescrever).
+  `metodo=MAIS_PROXIMA`. Ela só escreve na tabela dela (`docs/sistema/INGESTAO.md`, exceção à regra de não sobrescrever).
 - **View:** `point_rain_accum_mp_v`, com os acumulados.
 - **Quebra:** `source_series_break` com `MUDANCA_DE_METODO`, 30/11/2026 17h12:38 UTC,
   `affects = {alerta, card_chuva_medida, minha_rua, eventos_chuva}`.

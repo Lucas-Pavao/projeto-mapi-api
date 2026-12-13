@@ -7,7 +7,7 @@
 > (o Decreto 63/2018 não foi lido por inteiro aqui; [conferir o artigo antes de citar no pedido]). Por isso o texto pede
 > **só arquivos que já existem**, nomeados, sem pedir tabulação nem análise. Ponto de interesse: JABOATAO_CENTRO
 > (lat −8,111854, lon −35,013919; `tools/terreno/pontos_criticos.csv`). **Atualizado em 2026-11-23 (onda 16, Fase 3):** o ponto
-> passou para a Av. Barão de Lucena na margem do Rio Duas Unas (`docs/ONDA16-FASE3-PONTOS.md`); antes era −8,106520, −35,013210.
+> passou para a Av. Barão de Lucena na margem do Rio Duas Unas (`docs/arquivo/ONDA16-FASE3-PONTOS.md`); antes era −8,106520, −35,013210.
 
 Prezados,
 

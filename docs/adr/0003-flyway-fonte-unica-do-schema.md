@@ -20,7 +20,7 @@ A favor: migração versionada, ordenada e validada no boot. Contra: perde-se o 
 
 ## Decisão
 **B.** Toda mudança de schema é uma nova migração `V<n>__descricao.sql`. O `TimescaleSetup.sql`
-não é mais editado. Para ler o schema atual, use `docs/MODELO-DE-DADOS.md` (F2-DADOS-04).
+não é mais editado. Para ler o schema atual, use `docs/sistema/MODELO-DE-DADOS.md` (F2-DADOS-04).
 
 ## Consequências
 `agents.md` §2.4 e README atualizados. Migração continua exigindo aprovação do Lucas antes de ser

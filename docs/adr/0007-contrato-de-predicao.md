@@ -119,7 +119,7 @@ operador precisa ver. O `POST` explícito continua existindo para cenários. Ela
 ## Consequências
 - Medidas: tratamentos visuais de `UNKNOWN` (3 → 1); valores de enum fora do glossário (2 → 0);
   falha exibida como "0%" (sim → não); gravações em `flood_predictions` por GET (1 por chamada → 0).
-- Novo artefato: catálogo `featureId → label` versionado com o glossário (`docs/GLOSSARIO.md`).
+- Novo artefato: catálogo `featureId → label` versionado com o glossário (`docs/sistema/GLOSSARIO.md`).
 - Testes de contrato: backend (coerência §2 e mapeamento §4) e front (zod aceita o payload antigo e o novo).
 
 ## Condições que reabririam a decisão
@@ -129,7 +129,7 @@ este ADR, não por código.
 ## Emenda 1 (2026-10-11) — estado de validação do modelo (REVISAO-CRITICA RC-03)
 
 - Contexto: o `riskLevel` exibido no painel vem de artefatos sem metadata (`model_version = "unversioned"`), e a
-  avaliação pré-registrada F1 (`docs/RESULTADOS-AVALIACAO-F1.md`) foi inconclusiva. Exibir a classe como previsão
+  avaliação pré-registrada F1 (`docs/estudos/avaliacao-f1/RESULTADOS-AVALIACAO-F1.md`) foi inconclusiva. Exibir a classe como previsão
   confiável não se sustenta em banca.
 - Decisão: `FloodPredictionResponseDTO` ganha `modelValidationStatus: NOT_VALIDATED | VALIDATED` (padrão
   `NOT_VALIDATED`; só vira `VALIDATED` por ADR que cite uma avaliação pré-registrada positiva). A IA pode enviar

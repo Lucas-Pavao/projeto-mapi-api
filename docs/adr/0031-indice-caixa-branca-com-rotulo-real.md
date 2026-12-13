@@ -33,7 +33,7 @@ Contra: com 41 positivos é sobreajuste certo, e não se explica sozinho.
 
 ## Decisão
 
-Opção B, com o pré-registro `docs/PRE-REGISTRO-INDICE-CAIXA-BRANCA.md`. Regras:
+Opção B, com o pré-registro `docs/estudos/indice-caixa-branca/PRE-REGISTRO-INDICE-CAIXA-BRANCA.md`. Regras:
 
 - Rótulo real só da Defesa Civil (calibração na regra 1 do prompt). Os mesmos 18 dias já foram olhados; por isso o índice
   **não tem validação externa** nesta onda: a validação dele é a de 2027 (Fase 9), com os mesmos critérios do balde.

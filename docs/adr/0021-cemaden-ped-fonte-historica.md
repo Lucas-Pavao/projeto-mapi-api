@@ -7,7 +7,7 @@
 
 ## Contexto
 
-Nenhuma fonte carregada alcança as intensidades que alagam rua: pico horário de 21,1 mm/h na reanálise e 41,0 mm/h na ANA a 11–20 km, contra a capacidade de projeto de 60,1 mm/h (`docs/EVENTOS-DE-CHUVA.md`). Com o raio de 5 km do ADR 0018, os cinco pontos caem na reanálise. O Cemaden tem de 5 a 9 estações a até 5 km de cada ponto (cadastro da PED, 2026-11-09; `docs/extratos/cemaden-ped.md`), com histórico desde 2013–2014.
+Nenhuma fonte carregada alcança as intensidades que alagam rua: pico horário de 21,1 mm/h na reanálise e 41,0 mm/h na ANA a 11–20 km, contra a capacidade de projeto de 60,1 mm/h (`docs/sistema/EVENTOS-DE-CHUVA.md`). Com o raio de 5 km do ADR 0018, os cinco pontos caem na reanálise. O Cemaden tem de 5 a 9 estações a até 5 km de cada ponto (cadastro da PED, 2026-11-09; `docs/extratos/cemaden-ped.md`), com histórico desde 2013–2014.
 
 Levantamento da etapa 1 (`docs/extratos/cemaden-ped.md`):
 
@@ -38,7 +38,7 @@ Opção B, fonte `CEMADEN_PED` no pipeline do ADR 0006, fuso UTC verificado.
 - **Limite**: uma requisição a cada 6 s (10 por minuto), contando a emissão de token, sem rajada.
 - **Token**: renovado antes de vencer (`exp` do JWT) e depois de 401/403; expiração é erro recuperável.
 - **Retomada**: a janela entra em `ped_fetch_window` na mesma transação do bruto e da observação; a carga seguinte pula as janelas gravadas.
-- **Citação obrigatória**: "DADOS DA REDE OBSERVACIONAL DO CEMADEN/MCTIC" (`docs/FONTES-E-LICENCAS.md`).
+- **Citação obrigatória**: "DADOS DA REDE OBSERVACIONAL DO CEMADEN/MCTIC" (`docs/sistema/FONTES-E-LICENCAS.md`).
 
 ## Consequências
 

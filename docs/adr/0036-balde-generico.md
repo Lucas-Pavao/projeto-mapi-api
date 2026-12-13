@@ -10,14 +10,14 @@
 - Cada ponto usa hoje uma mistura própria de dados: cano do cadastro, bomba, comporta, revisão manual do terreno. Levar o
   modelo a um sexto ponto exige levantar tudo de novo.
 - O Lucas pediu, em 30/11, um modelo só com dados que existem para qualquer ponto: desenvolvido em Ibura e testado, sem
-  ajuste, nos outros. Desenho: `docs/superpowers/specs/2026-11-30-balde-generico-design.md`.
+  ajuste, nos outros. Desenho: `docs/estudos/balde-generico/2026-11-30-balde-generico-design.md`.
 - O modelo: o mesmo balde de hoje, com a área por qualquer rua, a curva cota-volume de hoje e a capacidade
   `Q = C·i_eq·A / 3,6·10⁶` (ATENÇÃO com 0,6·i_eq). Na versão original, a saída afogada pela maré usava a soleira genérica
   (cota da drenagem a jusante no MDT).
 - O único parâmetro, i_eq, foi ajustado em Ibura pelo Peirce por dia no catálogo do ADR 0034, sujeito a duas condições:
   - dias com ALERTA por ano ≤ dias com chuva FORTE por ano;
   - dias com ALERTA ou ATENÇÃO por ano ≤ 2 × dias com chuva FORTE por ano.
-- Pré-registro: `docs/PRE-REGISTRO-BALDE-GENERICO.md`, commit `2753630`, antes de qualquer conta.
+- Pré-registro: `docs/estudos/balde-generico/PRE-REGISTRO-BALDE-GENERICO.md`, commit `2753630`, antes de qualquer conta.
 
 ## Opções consideradas
 

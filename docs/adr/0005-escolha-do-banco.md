@@ -1,6 +1,6 @@
 # 0005 — Escolha do banco: PostgreSQL 16 + TimescaleDB + PostGIS (e imagem fixa)
 
-- Status: **aprovado** (2026-10-10, Lucas, pergunta 20). Troca de imagem executada; ver `docs/snapshots/2026-10-10-troca-de-imagem.md`.
+- Status: **aprovado** (2026-10-10, Lucas, pergunta 20). Troca de imagem executada; ver `docs/arquivo/snapshots/2026-10-10-troca-de-imagem.md`.
 - Data: 2026-10-10
 - Decisores: Engenheiro de Dados (autor), checkpoint Máximo (pendente), Lucas
 - Tarefa: F2-DADOS-02
@@ -13,7 +13,7 @@ e `docs/medidas/comparacao-banco.xlsx`. Números principais:
 
 - **Estado atual**: imagem `timescale/timescaledb:latest-pg16` (tag flutuante; PG 16.14 + TimescaleDB 2.27.2,
   **sem PostGIS**); 5 pontos críticos; banco local com 555 leituras de sensor e 40 de clima, sem histórico
-  (fonte: `docs/snapshots/2026-10-10-pre-revisao.md`).
+  (fonte: `docs/arquivo/snapshots/2026-10-10-pre-revisao.md`).
 - **Código acoplado**: o V1 usa `create_hypertable` em 4 tabelas (`V1…sql:47,66,97,124`) e 1 continuous
   aggregate com `time_bucket` (`:69-70`); `src/main/java` tem **0** `time_bucket` e 2 consultas nativas, ambas
   com `DISTINCT ON` do PostgreSQL (`SensorDataRepository.java:17,47`). O driver e o `flyway-database-postgresql`
@@ -71,7 +71,7 @@ compressão e o cagg valem a pena. Mas o desempenho de consulta e o volume **nã
   1. **[aprovar]** Troca da imagem do serviço `postgres` para `timescale/timescaledb-ha:pg16.15-ts2.30.2`
      (compose e Testcontainers, ADR 0004, com `asCompatibleSubstituteFor("postgres")`). A imagem `-ha` usa PGDATA em
      `/home/postgres/pgdata/data` e usuário `postgres` (uid 1000), então o volume atual não é reaproveitável.
-     Procedimento (executado em 2026-10-10; registro em `docs/snapshots/2026-10-10-troca-de-imagem.md`):
+     Procedimento (executado em 2026-10-10; registro em `docs/arquivo/snapshots/2026-10-10-troca-de-imagem.md`):
      a. parar a aplicação (`mapi-api`, `mapi-ai`) e deixar só o banco;
      b. `pg_dump -Fc` do `tide_db` e registrar o SHA-256 do arquivo (o snapshot de 2026-10-10 tem 408 355 B e
         `3ace3cde…4dedd`; gerar um dump novo);
@@ -79,7 +79,7 @@ compressão e o cagg valem a pena. Mas o desempenho de consulta e o volume **nã
      d. subir a imagem nova com o volume novo (ajustar dono para uid 1000 se for bind mount),
         `CREATE EXTENSION timescaledb`, `SELECT timescaledb_pre_restore()`, `pg_restore --no-owner`,
         `SELECT timescaledb_post_restore()`;
-     e. conferir as contagens contra `docs/snapshots/2026-10-10-pre-revisao.md` (sensor_data 555, weather_data 40,
+     e. conferir as contagens contra `docs/arquivo/snapshots/2026-10-10-pre-revisao.md` (sensor_data 555, weather_data 40,
         flood_predictions 25 102, flood_points 5, users 8, tide 1/12/366/1 415) e o Flyway (V1, V2 `success`);
      f. só então apontar o compose. A **remoção do volume antigo exige aprovação separada**. O autor decidiu descartar o
         dado de desenvolvimento no pipeline novo (ADR 0006), mas o volume antigo é preservado até essa aprovação.
