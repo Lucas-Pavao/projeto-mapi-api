@@ -178,6 +178,18 @@ app:
     fixed-rate-ms: 10800000
     initial-delay-ms: 300000
     pause-ms: 2000
+  # Rodadas avulsas do ECMWF IFS 9 km (V57, ADR 0048, plano do rain_v2, fase 5): Single Runs API, desde 14/03/2024.
+  # Retomável (tabela open_meteo_single_run): cada volta pede até max-runs-per-pass rodadas, uma requisição por rodada com
+  # os pontos ativos, com pausa entre elas (5 pontos x 45 rodadas = 225 chamadas por volta, ~5.400 por dia, dentro das
+  # 10.000 diárias do plano gratuito). Não entra em modelo, alerta nem tela.
+  open-meteo-single-runs:
+    enabled: ${OPEN_METEO_SINGLE_RUNS_ENABLED:true}
+    api-url: ${OPEN_METEO_SINGLE_RUNS_URL:https://single-runs-api.open-meteo.com/v1}
+    model: ecmwf_ifs
+    max-runs-per-pass: 45
+    pause-ms: 75000
+    fixed-rate-ms: 3600000
+    initial-delay-ms: 240000
   inmet:
     # Avisos severos do INMET (ADR 0024): consulta a cada 10 min e persiste avisos dos municípios da RMR.
     base-url: ${INMET_BASE_URL:https://apiprevmet3.inmet.gov.br}

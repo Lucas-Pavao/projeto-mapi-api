@@ -91,6 +91,28 @@ class StationUnificationIntegrationTest extends AbstractApiIntegrationTest {
         assertThat(jdbc.queryForObject("SELECT count(*) FROM station_alias", Integer.class)).isEqualTo(6);
     }
 
+    /** V55: bloco acima do teto físico (242,7 mm em 10 min, caso real de 2026-12-09) e hora acima de 300 mm saem da série canônica. */
+    @Test
+    void tetoFisico_blocoEHoraImpossiveisSaemDaSerieCanonica() throws Exception {
+        named("CEMADEN", "260960003A", "[CEMADEN] Bonsucesso", -8.008, -34.851);
+        UUID live = ObservationFixtures.run(jdbc, "CEMADEN");
+        double[] ruim = {27.0, 242.7, 27.0, 26.8, 0.0, 0.0};      // 323,5 mm na hora
+        double[] boa = {20.0, 0.0, 0.0, 0.0, 0.0, 0.0};           // forte, mas plausível
+        for (int i = 0; i < 6; i++) {
+            Instant t = H1.minus(Duration.ofMinutes(50 - 10L * i));
+            ObservationFixtures.precipitation(jdbc, live, "CEMADEN", "260960003A", "PT10M", t, ruim[i], "ACTIVE");
+            ObservationFixtures.precipitation(jdbc, live, "CEMADEN", "260960003A", "PT10M", t.plus(Duration.ofHours(1)), boa[i], "ACTIVE");
+        }
+        mockMvc.perform(as(post("/api/admin/stations/unify"), adminToken())).andExpect(status().isOk());
+
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM canonical_rain_block_v WHERE canonical_id = '260960003A'",
+                Integer.class)).isEqualTo(11);
+        assertThat(jdbc.queryForObject("SELECT max(value) FROM canonical_rain_block_v WHERE canonical_id = '260960003A'",
+                Double.class)).isEqualTo(27.0);
+        assertThat(jdbc.queryForList("SELECT value FROM canonical_rain_hourly_v WHERE canonical_id = '260960003A' "
+                + "ORDER BY hour_end_utc", Double.class)).containsExactly(20.0);
+    }
+
     @Test
     void unificarExigeAdmin() throws Exception {
         mockMvc.perform(as(post("/api/admin/stations/unify"), userToken())).andExpect(status().isForbidden());
