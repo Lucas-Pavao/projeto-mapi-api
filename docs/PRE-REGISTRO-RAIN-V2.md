@@ -1,6 +1,7 @@
 # Pré-registro — rain_v2: chuva de 0 a 4 h por janela, Ibura
 
-- Status: **rascunho. Nada é treinado antes do ok do Lucas** (plano, fase 7). A seção 7 tem os pontos que ele decide.
+- Status: **aprovado pelo Lucas em 2026-12-13**, com as três propostas da seção 7 adotadas. Fixado neste commit, antes de
+  qualquer treino.
 - Data: 2026-12-13
 - Base: plano do rain_v2 de 12/12/2026 (fase 7); ADR 0049 (rótulos e bases); decisão do Lucas de 13/12 (calibração em
   blocos dentro do treino).
@@ -54,12 +55,16 @@ Os critérios são os do plano, com as métricas do ADR 0049 e IC 95% por bootst
 
 - **Todas as janelas:**
   - ganho de pinball sobre a persistência com IC acima de zero;
-  - a faixa P10–P90 cobre 80% ± 5% no geral;
-  - a faixa cobre pelo menos 60% nas horas com chuva forte.
+  - a faixa P10–P90 cobre 80% ± 5% nas linhas com chuva medida ou observada (y > 0 ou `p_60` > 0), com a cobertura geral
+    relatada ao lado (seção 7, ponto 2);
+  - a faixa cobre pelo menos 60% nas horas com ≥ 10 mm/h (seção 7, ponto 1).
 - **0–1 h:**
-  - antecedência mediana ≥ 30 min na chuva forte;
+  - antecedência mediana ≥ 30 min nos eventos de ≥ 10 mm/h (seção 7, ponto 1). A antecedência é medida como no ADR 0049,
+    com o limiar de 10 mm/h no lugar dos 25,15 mm;
   - não mais falsos que o rain_v3;
   - SEDI maior que o do rain_v3.
+
+  A chuva forte (≥ 25,15 mm em 60 min) é só relatada, como descrição.
 - **1–2 h:** BSS > 0 contra a climatologia para ≥ 10 mm/h, com IC acima de zero.
 - **2–4 h:**
   - BSS > 0;
@@ -76,17 +81,16 @@ Os critérios são os do plano, com as métricas do ADR 0049 e IC 95% por bootst
 - `projeto-mapi-ai/models/rain_v2/` com `metadata.json`: sha256 dos dados, entradas, commit, semente, versões e cortes.
 - `reports/rain_v2/`.
 
-## 7. Para o Lucas decidir antes do ok
+## 7. Mudanças em relação ao plano (adotadas pelo Lucas em 2026-12-13)
 
-A fase 6 mostrou números que tiram o poder de três critérios do plano. São só propostas; o texto da seção 4 continua o
-do plano até ele dizer.
+A fase 6 mostrou números que tiravam o poder de três critérios do plano.
 
 1. **Chuva forte tem 2 eventos no treino.** Os critérios "antecedência mediana ≥ 30 min" e "cobertura ≥ 60% nas horas
    com chuva forte" ficam decididos por 2 eventos no treino e pelos de 2026 no teste, que ainda não foram contados.
-   Proposta: medir a antecedência e essa cobertura em ≥ 10 mm/h, que tem 33 eventos, e relatar a chuva forte só como
-   descrição.
+   Adotado: a antecedência e essa cobertura são medidas em ≥ 10 mm/h, que tem 33 eventos, e a chuva forte é só
+   relatada.
 2. **A cobertura de 80% é dominada por horas secas.** Com y = 0 e P10 = 0, a climatologia cobre 92%.
-   Proposta: medir a cobertura só nas linhas com chuva medida ou observada (y > 0 ou `p_60` > 0) e relatar a geral
-   ao lado.
+   Adotado: a cobertura é medida só nas linhas com chuva medida ou observada (y > 0 ou `p_60` > 0), e a geral é
+   relatada ao lado.
 3. **O alvo troca de estação** (Areias em 2024, Imbiribeira em 2025, por causa do QC).
-   Proposta: relatar as métricas por estação do alvo, sem mudar o critério.
+   Adotado: as métricas são relatadas por estação do alvo, sem mudar o critério.
