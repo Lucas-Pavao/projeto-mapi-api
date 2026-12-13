@@ -70,9 +70,16 @@ Opção A.
   - Rodada `INDISPONIVEL` conferida menos de 48 h depois do início é pedida de novo.
   - Falha de rede ou de limite encerra a volta sem registrar a rodada.
 - **Ritmo:** uma volta por hora, no `taskExecutor`.
-  - Até 65 rodadas por volta, com 52 s entre as requisições: cerca de 7.800 chamadas por dia (era 45 rodadas e 75 s,
-    5.400 por dia, até 13/12/2026). Ajustável por `OPEN_METEO_SINGLE_RUNS_MAX_PER_PASS` e
-    `OPEN_METEO_SINGLE_RUNS_PAUSE_MS`.
+  - Uma coordenada por célula da grade, desde 13/12/2026: os 5 pontos caem em 3 células, e cada coordenada conta como
+    uma chamada. A célula de cada ponto vem da rodada avulsa mais nova gravada; ponto sem célula conhecida é pedido
+    sozinho. Antes, eram 5 coordenadas por rodada.
+    - Conferido em 13/12/2026, em 3.392 horas de cada par: Ibura e Imbiribeira, e CIN e Derby, têm chuva e CAPE iguais
+      em todas (junção de `open_meteo_model_hour` consigo mesma por rodada, hora e célula).
+  - Até 120 rodadas por volta, com 28 s entre as requisições: 3 × 120 × 24 = 8.640 chamadas por dia, dentro das 10.000
+    do plano gratuito. A volta (~56 min) precisa caber na hora do agendador. Ajustável por
+    `OPEN_METEO_SINGLE_RUNS_MAX_PER_PASS` e `OPEN_METEO_SINGLE_RUNS_PAUSE_MS`.
+  - Ritmos anteriores: 45 rodadas e 75 s (5.400 chamadas por dia) até 13/12/2026; depois 60 rodadas e 55 s pelo
+    compose (7.200 por dia).
   - A ordem é: rodadas das últimas 48 h, da mais nova para a mais antiga; depois as antigas que faltam, em ordem.
   - Terminada a carga, a mesma volta segue pegando as rodadas novas.
 - **Bruto:** cada resposta vai inteira para `raw_observation`, com SHA-256 (fonte `OPEN_METEO_FORECAST`, chave
@@ -87,7 +94,7 @@ Opção A.
 - A comparação do rain_v2 com o IFS bruto precisa separar três trechos: até 12/11/2024 (hindcast), de lá até
   12/05/2026 (49r1) e depois (50r1).
 - Pontos na mesma célula recebem a mesma previsão: o IFS não distingue Ibura de Imbiribeira.
-- A carga ocupa cerca de 78% do limite diário do Open-Meteo por cerca de 3 dias. As coletas ao vivo pedem bem
+- A carga ocupa cerca de 86% do limite diário do Open-Meteo enquanto durar. As coletas ao vivo pedem bem
   menos:
   - modelos por ponto: no máximo 95 respostas por dia de 05/12 a 12/12/2026 (respostas gravadas em `raw_observation`,
     fonte `OPEN_METEO_FORECAST`, contadas por dia);

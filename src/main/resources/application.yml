@@ -180,15 +180,16 @@ app:
     pause-ms: 2000
   # Rodadas avulsas do ECMWF IFS 9 km (V57, ADR 0048, plano do rain_v2, fase 5): Single Runs API, desde 14/03/2024.
   # Retomável (tabela open_meteo_single_run): cada volta pede até max-runs-per-pass rodadas, uma requisição por rodada com
-  # os pontos ativos, com pausa entre elas (5 pontos x 65 rodadas = 325 chamadas por volta, ~7.800 por dia, dentro das
-  # 10.000 diárias do plano gratuito, com folga para as coletas ao vivo; a volta leva ~56 min). Não entra em modelo,
-  # alerta nem tela.
+  # uma coordenada por célula da grade (os 5 pontos ativos caem em 3 células), com pausa entre elas (3 x 120 rodadas = 360
+  # chamadas por volta, ~8.640 por dia, dentro das 10.000 diárias do plano gratuito, com folga para as coletas ao vivo).
+  # A volta (~56 min) precisa caber na hora do agendador, senão a volta seguinte é pulada. Não entra em modelo, alerta
+  # nem tela.
   open-meteo-single-runs:
     enabled: ${OPEN_METEO_SINGLE_RUNS_ENABLED:true}
     api-url: ${OPEN_METEO_SINGLE_RUNS_URL:https://single-runs-api.open-meteo.com/v1}
     model: ecmwf_ifs
-    max-runs-per-pass: ${OPEN_METEO_SINGLE_RUNS_MAX_PER_PASS:65}
-    pause-ms: ${OPEN_METEO_SINGLE_RUNS_PAUSE_MS:52000}
+    max-runs-per-pass: ${OPEN_METEO_SINGLE_RUNS_MAX_PER_PASS:120}
+    pause-ms: ${OPEN_METEO_SINGLE_RUNS_PAUSE_MS:28000}
     fixed-rate-ms: 3600000
     initial-delay-ms: 240000
   inmet:

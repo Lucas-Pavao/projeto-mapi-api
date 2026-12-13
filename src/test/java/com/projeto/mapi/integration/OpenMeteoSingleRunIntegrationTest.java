@@ -28,6 +28,7 @@ import java.util.UUID;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.argThat;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -138,6 +139,33 @@ class OpenMeteoSingleRunIntegrationTest extends AbstractApiIntegrationTest {
         assertThat(again).isZero();
         verify(client, org.mockito.Mockito.times(1)).singleRun(any(double[].class), any(double[].class), eq("ecmwf_ifs"),
                 eq(OLD_MISSING), anyInt());
+    }
+
+    @Test
+    void pontosNaMesmaCelula_umaCoordenadaPorCelula_gravaParaTodos() throws Exception {
+        // dois pontos ativos, no mínimo; o cliente simulado devolve a mesma célula para todos
+        jdbc.update("INSERT INTO flood_points (name, slug, latitude, longitude, active) "
+                + "SELECT 'Ponto SR 2', 'SR_PONTO2', -8.13, -34.96, true WHERE NOT EXISTS (SELECT 1 FROM flood_points WHERE slug = 'SR_PONTO2')");
+        jdbc.update("UPDATE flood_points SET active = true WHERE slug = 'SR_PONTO2'");
+        try {
+            int pts = points();
+            // primeira volta: célula ainda desconhecida, uma coordenada por ponto
+            pass();
+            verify(client).singleRun(argThat(a -> a.length == pts), any(double[].class), eq("ecmwf_ifs"), eq(OLD_MISSING), anyInt());
+            // a mesma rodada pedida de novo: agora uma coordenada só, e as horas gravadas para todos os pontos
+            OffsetDateTime old = OffsetDateTime.parse("2024-03-14T06:00:00Z");
+            jdbc.update("DELETE FROM open_meteo_model_hour WHERE product = 'single_run' AND run_init_utc = ?", old);
+            jdbc.update("DELETE FROM open_meteo_single_run WHERE run_init_utc = ?", old);
+            pass();
+            verify(client).singleRun(argThat(a -> a.length == 1), any(double[].class), eq("ecmwf_ifs"), eq(OLD_MISSING), anyInt());
+            assertThat(jdbc.queryForObject("""
+                    SELECT count(*) FROM open_meteo_model_hour WHERE product = 'single_run' AND run_init_utc = ?""",
+                    Integer.class, old)).isEqualTo(pts * 16);
+            assertThat(jdbc.queryForObject("SELECT rows_inserted FROM open_meteo_single_run WHERE run_init_utc = ?",
+                    Integer.class, old)).isEqualTo(pts * 16);
+        } finally {
+            jdbc.update("UPDATE flood_points SET active = false WHERE slug = 'SR_PONTO2'");
+        }
     }
 
     @Test

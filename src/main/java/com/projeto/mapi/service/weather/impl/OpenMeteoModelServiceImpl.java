@@ -92,8 +92,8 @@ public class OpenMeteoModelServiceImpl implements OpenMeteoModelService {
                                      @Value("${app.open-meteo-models.history:ecmwf_ifs025,icon_seamless,best_match}") List<String> historyModels,
                                      @Value("${app.open-meteo-models.pause-ms:2000}") long pauseMs,
                                      @Value("${app.open-meteo-single-runs.model:ecmwf_ifs}") String singleRunModel,
-                                     @Value("${app.open-meteo-single-runs.max-runs-per-pass:65}") int singleRunMaxPerPass,
-                                     @Value("${app.open-meteo-single-runs.pause-ms:52000}") long singleRunPauseMs) {
+                                     @Value("${app.open-meteo-single-runs.max-runs-per-pass:120}") int singleRunMaxPerPass,
+                                     @Value("${app.open-meteo-single-runs.pause-ms:28000}") long singleRunPauseMs) {
         this.client = client;
         this.repo = repo;
         this.points = points;
@@ -257,8 +257,12 @@ public class OpenMeteoModelServiceImpl implements OpenMeteoModelService {
         runs.create(runId, SOURCE, IngestionKind.BACKFILL.name(), IngestionMode.REFETCH.name(), null, null,
                 ingestionProps.getCodeVersion(), PARSER_VERSION, RULE_VERSION, clock.instant().truncatedTo(ChronoUnit.MICROS),
                 null, params);
-        double[] lats = pts.stream().mapToDouble(FloodPoint::getLatitude).toArray();
-        double[] lons = pts.stream().mapToDouble(FloodPoint::getLongitude).toArray();
+        // Uma coordenada por célula da grade: pontos na mesma célula recebem a mesma previsão (ADR 0048), e cada
+        // coordenada conta como uma chamada da cota. Ponto sem célula conhecida é pedido sozinho.
+        List<List<FloodPoint>> groups = singleRunGroups(pts, repo.singleRunCells(singleRunModel));
+        double[] lats = groups.stream().mapToDouble(g -> g.get(0).getLatitude()).toArray();
+        double[] lons = groups.stream().mapToDouble(g -> g.get(0).getLongitude()).toArray();
+        params.put("coordinates", groups.size());
         RunCounters c = new RunCounters();
         int inserted = 0, ok = 0, missing = 0;
         String error = null;
@@ -276,14 +280,16 @@ public class OpenMeteoModelServiceImpl implements OpenMeteoModelService {
                 Integer k = tx.execute(s -> {
                     raw(runId, SINGLE_RUN_PRODUCT + "|" + singleRunModel + "|" + init, init, r.perPoint().get(0), c);
                     int n = 0;
-                    for (int i = 0; i < pts.size(); i++) {
+                    for (int i = 0; i < groups.size(); i++) {
                         Batch b = r.perPoint().get(i);
                         c.addFetched(b.hours().size());
                         List<OpenMeteoModelClient.Hour> window = b.hours().stream()
                                 .filter(h -> h.hourEndUtc().isAfter(issued) && !h.hourEndUtc().isAfter(issued.plus(SINGLE_RUN_WINDOW)))
                                 .toList();
-                        n += repo.insertAll(pts.get(i).getId(), singleRunModel, SINGLE_RUN_PRODUCT, window, h -> issued, init,
-                                b.gridLat(), b.gridLon(), b.rawHash());
+                        for (FloodPoint p : groups.get(i)) {
+                            n += repo.insertAll(p.getId(), singleRunModel, SINGLE_RUN_PRODUCT, window, h -> issued, init,
+                                    b.gridLat(), b.gridLon(), b.rawHash());
+                        }
                     }
                     repo.upsertSingleRun(singleRunModel, init, "OK", issued, pts.size(), n, null, r.rawHash(), checked);
                     return n;
@@ -302,6 +308,17 @@ public class OpenMeteoModelServiceImpl implements OpenMeteoModelService {
         String status = error == null ? "OK" : ok + missing > 0 ? "PARTIAL" : "FAILED";
         runs.finish(runId, status, clock.instant().truncatedTo(ChronoUnit.MICROS), c, error, params);
         return inserted;
+    }
+
+    /** Agrupa os pontos pela célula conhecida (lat/lon da grade), na ordem dos pontos; sem célula, o ponto fica sozinho. */
+    static List<List<FloodPoint>> singleRunGroups(List<FloodPoint> pts, Map<Long, double[]> cells) {
+        Map<String, List<FloodPoint>> byCell = new java.util.LinkedHashMap<>();
+        for (FloodPoint p : pts) {
+            double[] cell = cells.get(p.getId());
+            String key = cell == null ? "ponto:" + p.getId() : cell[0] + "," + cell[1];
+            byCell.computeIfAbsent(key, k -> new ArrayList<>()).add(p);
+        }
+        return new ArrayList<>(byCell.values());
     }
 
     /** Rodadas que faltam até a última já publicada (início + 8 h <= agora): as das últimas 48 h primeiro (a mais nova
