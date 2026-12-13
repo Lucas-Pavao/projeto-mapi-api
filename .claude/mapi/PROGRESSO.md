@@ -851,8 +851,10 @@ fases 1 e 2 primeiro; depois 3 → 4 → 6 → 7 → 8 → 9 → 10, com a 5 em 
   - Dados de 12/11 a 14/12/2026, leitura no pixel e no máximo 3 × 3.
   - Critério proposto: Spearman ≥ 0,4 com IC acima de 0, e POD ≥ 0,5 e FAR ≤ 0,5 em "≥ 5 mm/h".
   - O Lucas aprovou o critério como está em 13/12.
-- **Pendente:**
-  - rodar no computador do Lucas (mapi-db e volume `radar-apac`).
+- **Resultado (13/12, `docs/RESULTADO-RADAR-R1-UTILIDADE.md`): NAO_PASSA.**
+  - No 3 × 3, o Spearman é 0,54 (IC 0,19 a 0,64), mas o POD é 0,12 e o FAR é 0,82 em 5 mm/h.
+  - A amostra são 122 pares em 8 eventos.
+  - Pela R1.6, o radar para: não entra na extrapolação, e a R2 não começa.
 
 ### Fase 7 — pré-registro do rain_v2 (13/12/2026; rascunho, espera o ok do Lucas para treinar)
 
