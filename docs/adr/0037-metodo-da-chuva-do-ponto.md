@@ -109,7 +109,7 @@ chuva da Fase 15:
     `SEM_DADO`; 0 mantém a regra antiga).
 - **Risco aceito:** se a estação parar no meio de um período seco, o ponto mostra "sem chuva" por até 70 min, em vez de "sem
   dado". Com chuva, o Cemaden passa a mandar a cada 10 min, e a primeira leitura molhada volta a exigir os 15 min.
-- **Modo sombra:** é uma mudança de regra antes do congelamento (`docs/CONGELAMENTO-2027.md`). O relatório semanal separa
+- **Modo sombra:** é uma mudança de regra antes do congelamento (`docs/estudos/validacao-2027/CONGELAMENTO-2027.md`). O relatório semanal separa
   antes e depois do implante, como na troca de método da emenda 1.
 - **Fora daqui:** a R60 de 2027 é calculada depois, a partir da série de 10 min, e não usa o frescor. Não muda.
 - **Não feito:** o fallback em cadeia do relatório colado (mais próxima → máximo de ≥ 2 válidas a 10 km → Open-Meteo). A causa

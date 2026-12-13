@@ -7,7 +7,7 @@
 
 ## Contexto
 
-O MAPi quer comparar o **nível lá fora** (maré prevista + resíduo, ou nível do rio) com a **soleira** e a **cota da rua** (`docs/GLOSSARIO.md`). As duas pontas estão em referências verticais diferentes:
+O MAPi quer comparar o **nível lá fora** (maré prevista + resíduo, ou nível do rio) com a **soleira** e a **cota da rua** (`docs/sistema/GLOSSARIO.md`). As duas pontas estão em referências verticais diferentes:
 
 | | Cota do MDT do PE3D | Altura da tábua de maré |
 |---|---|---|

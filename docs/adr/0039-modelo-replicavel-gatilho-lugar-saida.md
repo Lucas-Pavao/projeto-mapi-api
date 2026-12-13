@@ -4,7 +4,7 @@
   receita da ficha (etapa 1) e o resultado da suscetibilidade (etapa 3) ficam como achado e ferramenta
 - Data: 2026-12-05
 - Decisores: Claude (autor), Lucas; orientador (pendente)
-- Tarefa: O19-E0. Desenho: `docs/superpowers/specs/2026-12-05-modelo-replicavel-design.md`
+- Tarefa: O19-E0. Desenho: `docs/estudos/modelo-replicavel/2026-12-05-modelo-replicavel-design.md`
 
 ## Contexto
 
@@ -72,7 +72,7 @@ deixar um ponto de fora (etapa 5), pelo critério escrito antes.
 
 ## Resultado (05/12/2026)
 
-- **Etapa 1, ficha do lugar** (`docs/FICHA-DO-LUGAR.md`):
+- **Etapa 1, ficha do lugar** (`docs/sistema/FICHA-DO-LUGAR.md`):
   - 13 descritores para qualquer coordenada;
   - duas emendas depois do piloto Ibura (exutório fora do canal; trava da área), valendo para todos;
   - os 5 pontos batem com o que se sabia, com Ibura e Derby travados como na Fase 3.

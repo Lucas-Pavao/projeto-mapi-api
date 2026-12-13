@@ -32,7 +32,7 @@ por uma rota própria.
    até 36 h; `passoSegundos` de 1 a 30, padrão 2), `GET` (estado), `DELETE` (para). Uma sessão por vez.
 2. **Catálogo por regras já escritas antes (nenhum número novo):**
    - `COM_RELATO`: dia com relato da Defesa Civil a até **2 km** do ponto (raio da calibração inversa,
-     `docs/PRE-REGISTRO-CALIBRACAO-INVERSA.md`; `mapi_ai/calibracao.py`, `RAIO_KM = 2.0`). São dias de calibração: já foram
+     `docs/estudos/capacidade-galeria/PRE-REGISTRO-CALIBRACAO-INVERSA.md`; `mapi_ai/calibracao.py`, `RAIO_KM = 2.0`). São dias de calibração: já foram
      olhados e nunca validam.
    - `SEM_RELATO`: a regra dos controles negativos do mesmo pré-registro: 15 a 40 mm medidos no ponto, série completa do dia
      (blocos cobrindo ≥ 95% do dia na estação), sem relato a até 2 km. Ordenados pela chuva; os 200 primeiros.

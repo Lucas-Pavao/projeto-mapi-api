@@ -164,7 +164,7 @@ Torreão (261160618A, a mais próxima do Derby) reprovou em 7 meses (`STUCK_ZERO
 | MASCARENHAS_IMBIRIBEIRA | Piedade (260790106A) | 4,11 km | 2021-09-01 a 2026-07-06 | 0,238 | 5 |
 | MASCARENHAS_IMBIRIBEIRA | Lagoa Encantada - COHAB (261160606G) | 4,97 km | 2021-09-01 a 2026-03-20 | 0,148 | 5 |
 
-Com a seleção do maior valor, a hora com chuva do ponto vem de estações espalhadas por todo o raio. A estação mais próxima fornece 8–20% das horas de chuva, não a maioria. Isso é consequência direta do ADR 0022 e explica por que a opção B (mais próxima válida) dá picos e contagens menores (`docs/EVENTOS-DE-CHUVA.md`, sensibilidades).
+Com a seleção do maior valor, a hora com chuva do ponto vem de estações espalhadas por todo o raio. A estação mais próxima fornece 8–20% das horas de chuva, não a maioria. Isso é consequência direta do ADR 0022 e explica por que a opção B (mais próxima válida) dá picos e contagens menores (`docs/sistema/EVENTOS-DE-CHUVA.md`, sensibilidades).
 
 Série do ponto (`point_rain_hourly`, `chuva-ponto-v4`, 43 824 horas da janela):
 

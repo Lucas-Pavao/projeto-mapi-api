@@ -1,8 +1,8 @@
 # Bombas e comportas dos canais ao lado dos pontos (pendência 29)
 
-- Levantado em 29/11/2026 (Fase 13, emenda 4 do `docs/PRE-REGISTRO-FISICA-CANAIS.md`), depois do pedido do Lucas: "pode
+- Levantado em 29/11/2026 (Fase 13, emenda 4 do `docs/estudos/fisica-canais/PRE-REGISTRO-FISICA-CANAIS.md`), depois do pedido do Lucas: "pode
   aplicar tudo e buscar as informações necessárias".
-- O cadastro do ESIG não traz bombas e só traz comporta no Canal Derby–Tacaruna (`docs/CANAIS-LEVANTAMENTO.md`). Os valores
+- O cadastro do ESIG não traz bombas e só traz comporta no Canal Derby–Tacaruna (`docs/estudos/fisica-canais/CANAIS-LEVANTAMENTO.md`). Os valores
   abaixo vêm da literatura, não da EMLURB. O pedido 06 (item 4) continua necessário para a cota de operação e a regra de
   operação.
 - Tabela que o pipeline lê: `docs/extratos/bombas-comportas.csv`.

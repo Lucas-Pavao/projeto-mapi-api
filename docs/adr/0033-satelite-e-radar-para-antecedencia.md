@@ -55,7 +55,7 @@ cada arquivo inteiro daria ~350 GB e ~90 h; lendo só as faixas de bytes da regi
   produtos do ABI continuam saindo (listagem de 2026-11-28; o "dia 320" escrito em 23/11 estava errado). O substituto
   (Enterprise Rainfall Rate, `ABI-L2-FLDK-RRQPE-AWIPS`) sai pelo PDA da NOAA, que exige cadastro, e não está no bucket
   público. **Sem coletor ao vivo.** O rain_v2 responde à pergunta "o satélite sobre o mar ajuda?" com o histórico e não
-  vai para o ar; critérios em `docs/PRE-REGISTRO-RAIN-V2-SATELITE.md`, fixados antes de rodar.
+  vai para o ar; critérios em `docs/estudos/satelite-rain-v2/PRE-REGISTRO-RAIN-V2-SATELITE.md`, fixados antes de rodar.
 - Piloto de 3 dias (30/04 a 02/05/2026) rodado para conferir a extração.
 
 ## Condições que reabririam a decisão

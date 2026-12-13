@@ -6,7 +6,7 @@
 > devolve, em 23/11/2026 00h25 (hora local), uma única estação: "[CEMADEN] Engenho Velho [H]", código 260790119H, descrita no campo
 > `Dados_completos` como "JABOATAO DOS GUARARAPES (CENTRO) (CEMADEM)", rio "Rio Duas Unas", com `preAlertLevel` 200, `alertLevel` 230 e
 > `floodLevel` 330, `Nivel` nulo e `chuva` 0, e `Data-hora` sem fuso. O MAPi mostra esses limiares na tela e não os usa em cálculo;
-> os registros desse serviço estão em quarentena porque o fuso não foi confirmado (`docs/ONDA16-FASE7-COLETA.md`).
+> os registros desse serviço estão em quarentena porque o fuso não foi confirmado (`docs/arquivo/ONDA16-FASE7-COLETA.md`).
 
 Prezados,
 

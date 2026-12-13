@@ -3,7 +3,7 @@
 Atualizado por acréscimo. Estado oficial de tarefas: `.claude/mapi/PROGRESSO.md`.
 
 ## Parte estável (ler sempre)
-- Glossário: `docs/GLOSSARIO.md`. Skills: `.claude/skills/mapi-*`.
+- Glossário: `docs/sistema/GLOSSARIO.md`. Skills: `.claude/skills/mapi-*`.
 - Convenções-fonte: `agents.md`, `GEMINI.md` (api); `AGENTS.md`, `GEMINI.md` (front). AI não tem.
 - Repositórios irmãos: `../projeto-mapi-ai`, `../projeto-mapi-front`, `../projeto-mapi`
   (= projeto-mapi-sensores, antigo MAPI Edge, descontinuado).
@@ -48,13 +48,13 @@ hypertables, EXPLAIN — nenhum container do banco estava rodando.
 
 ## Acréscimo 2026-10-10 (fim das Fases 2 e 3)
 - Ler só: `docs/HANDOFF-fase-2.md`, `docs/HANDOFF-fase-3.md`, `docs/handoff/fase-{2,3}.json`,
-  `docs/MODELAGEM-IA.md` e `docs/MEMO-ESCASSEZ-DE-ROTULO.md`.
+  `docs/estudos/avaliacao-f1/MODELAGEM-IA.md` e `docs/estudos/avaliacao-f1/MEMO-ESCASSEZ-DE-ROTULO.md`.
 - Integração: `integracao/fase-2` @ e27755b (worktree no scratchpad `wt-integ`), V1–V13, 218 testes.
 - Bloqueio central: pergunta 28 (F1 físico+emulador × F2 rótulo ampliado). Sem ela, a Fase 4 não começa.
 - Autorização durável do Lucas para implementar/decidir no escopo; registrar tudo aqui e no PROGRESSO.
 
 ## Acréscimo 2026-10-21 (redesign, sessão encerrada)
-- Ler só: `docs/redesign/HANDOFF-redesign.md` e `docs/redesign/F0-TELAS.md`. Contrato: `docs/openapi/redesign-telas.yaml` na branch `feat/redesign-f2` (versão corrigida).
+- Ler só: `docs/arquivo/redesign/HANDOFF-redesign.md` e `docs/arquivo/redesign/F0-TELAS.md`. Contrato: `docs/openapi/redesign-telas.yaml` na branch `feat/redesign-f2` (versão corrigida).
 - Decidido: ADRs 0010–0015 e 0016 (MapStruct) aprovados; perguntas 32–46 respondidas.
 - Branches locais, sem push: api `docs/redesign-f0` e `feat/redesign-f2`; ia `feat/simulate-bucket`; front `feat/redesign-f1` e `feat/redesign-f3`.
 - Banco real sem V16–V20: não subir o compose com a branch da F2 sem dump e aprovação.
@@ -62,7 +62,7 @@ hypertables, EXPLAIN — nenhum container do banco estava rodando.
 
 
 ## Acréscimo 2026-11-16 (novos cenários, sem push)
-- Branches `feat/novos-cenarios` em api (worktree `.claude/worktrees/novos-cenarios`), front (worktree idem) e ia. Contrato: `docs/redesign/CONTRATO-novos-cenarios.md`.
+- Branches `feat/novos-cenarios` em api (worktree `.claude/worktrees/novos-cenarios`), front (worktree idem) e ia. Contrato: `docs/arquivo/redesign/CONTRATO-novos-cenarios.md`.
 - Divergências do canvas (versão 36) com os docs, a decidir pelo Lucas: KPI "horas de chuva forte" (no doc são eventos); subtítulo "Abril 2022 → hoje" (dados out/2021 → out/2026); linha 25 mm/h (doc: 25,15).
 - Limitação aberta: na inferência, a chuva de 24 h enviada ao modelo vem do Open-Meteo (o treino usou chuva medida).
 

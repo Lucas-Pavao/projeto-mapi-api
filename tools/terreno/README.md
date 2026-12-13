@@ -1,7 +1,7 @@
 # tools/terreno — terreno PE3D (F3-GEO-01/04/05/07)
 
 Reproduz inventário, mosaico VRT, recortes COG, atributos por ponto crítico, a comparação
-com a altitude atual e a validação da hidrologia. Procedimento e resultados: `docs/TERRENO-PE3D.md`.
+com a altitude atual e a validação da hidrologia. Procedimento e resultados: `docs/sistema/TERRENO-PE3D.md`.
 
 ```bash
 tools/terreno/run.sh            # todas as etapas, incluindo validar e testes; ou: run.sh atributos validar testes
@@ -14,10 +14,10 @@ tools/terreno/run.sh            # todas as etapas, incluindo validar e testes; o
   relativo muda: defina `DADOS` e `OUT` explicitamente.
 - Segunda pasta de folhas (opcional): `DADOS_JABOATAO=<pasta>` monta a pasta em `/dados2`. Folha repetida tem de ser idêntica e
   vale a de `DADOS`; a grade do VRT é a de `DADOS` estendida por pixels inteiros. Sem a variável, tudo sai byte a byte igual.
-  Detalhes e conferência dos hashes: `docs/TERRENO-PE3D.md` §3.1.
-- `run.sh area_regras` (proposta da regra da área, `docs/PROPOSTA-REGRA-AREA-CONTRIBUICAO.md`): bacias por raio de snap e regras
+  Detalhes e conferência dos hashes: `docs/sistema/TERRENO-PE3D.md` §3.1.
+- `run.sh area_regras` (proposta da regra da área, `docs/estudos/capacidade-galeria/PROPOSTA-REGRA-AREA-CONTRIBUICAO.md`): bacias por raio de snap e regras
   candidatas, com PNG por ponto. Usa `vias_osm/` (OSM, ODbL, baixado em 2026-11-21 com hash) e os GeoJSON do ESIG (`ESIG=<pasta>`).
-- `run.sh generico` (onda 16, Fase 14, `docs/PRE-REGISTRO-BALDE-GENERICO.md`): por coordenada, a cota da rua (raio de 3 m) e o
+- `run.sh generico` (onda 16, Fase 14, `docs/estudos/balde-generico/PRE-REGISTRO-BALDE-GENERICO.md`): por coordenada, a cota da rua (raio de 3 m) e o
   caminho D8 no MDT de 2 m até a primeira célula com área acumulada ≥ A_rede (candidatos 0,1 a 2,0 km²), com a conferência
   contra os eixos de canal e rio do ESIG que escolhe A_rede. `COORDENADAS=<csv>` troca a lista. Saída: `OUT/generico/generico.json`
   (cópia com hash em `docs/terreno/generico/`). Duas execuções dão o mesmo SHA-256.

@@ -2,6 +2,10 @@
 
 A **MAPI API** é o núcleo analítico e operacional do ecossistema de resiliência urbana da Região Metropolitana do Recife (RMR). Ela atua como o **orquestrador central**, integrando fontes telemétricas, previsões climáticas e dados oceanográficos para alimentar o motor de IA e fornecer inteligência para a prevenção de alagamentos.
 
+> **Documentação:** comece por [`docs/README.md`](docs/README.md). Em dois arquivos:
+> [`docs/COMO-FUNCIONA.md`](docs/COMO-FUNCIONA.md) (o sistema hoje) e [`docs/ESTADO-ATUAL.md`](docs/ESTADO-ATUAL.md)
+> (o que está no ar, em teste e parado).
+
 ## 🌐 Ecossistema MAPI
 
 Este projeto centraliza e gerencia o fluxo de dados do ecossistema:

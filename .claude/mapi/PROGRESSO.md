@@ -1,5 +1,32 @@
 # Progresso da revisão multiagente do MAPi
 
+## Índice das ondas
+
+Uma linha por onda; o detalhe fica na seção indicada, mais abaixo. O estado de hoje, em uma página, está em
+`docs/ESTADO-ATUAL.md`. Os caminhos de `docs/` citados neste arquivo são os de antes de 13/12/2026: veja
+`docs/arquivo/DE-PARA.md`.
+
+| Onda | Datas | Em uma linha | Onde |
+|---|---|---|---|
+| Fases 0–5 | 10–21/10 | revisão multiagente: skills, ingestão, terreno PE3D, avaliação F1, prontidão para a banca | "Tarefas" (F0 a F5) |
+| 6 | 08–09/11 | eventos de chuva, revisão da ingestão, Cemaden PED, recarga do `mapi_db`, novos cenários | "Tarefas" (F6, IN1165, NC) |
+| 7 | 15/11 | modelo v3, bloco A: chuva prevista pela série medida, lacunas, geocodificação | tabela depois de "Divergências" (V3-A) |
+| 8 | 16–17/11 | plano de 16/11: v3 fechado, descoberta da previsão de chuva, `rain_v1`, v4 pelo balde | tabela depois de "Divergências" (P16-*) |
+| 9 | 16/11 | avisos oficiais do INMET e rótulo híbrido estratificado | tabela depois de "Divergências" (P16-FONTES, P16-ROTULO-B) |
+| 10 | 17/11 | alerta de chuva forte com 20 min: radar gravado, alerta por ponto, reprise de eventos | tabela depois de "Divergências" (ALERTA-*) |
+| 11 | 17/11 | alinhamento com o canvas v40: maré de reserva, selo do alerta | "Alinhamento com o canvas v40" |
+| 12 | 17/11 | telas pelas pranchas de referência | "Telas pelas pranchas de referência" |
+| 13 | 20–21/11 | alerta por regressão; `logreg_v3` e `xgb_v2` saem do serviço | "Onda 13" |
+| 14 | 21/11 | capacidade da galeria, terreno de Jaboatão, entupimento pela 156 | "Onda 14" |
+| 15 | 22/11 | horizontes (INMET e dia de risco) e verificação de tudo | "Onda 15" |
+| 16 | 22/11–01/12 | previsão de alagamento de ponta a ponta: alerta único, física dos canais, balde genérico, regra só de chuva | "Onda 16" |
+| 17 | 01/12 | tela Modelo, troca de pele e ajustes do front | "Onda 17" (dentro da onda 16) |
+| 18 | 05/12 | Ibura: maré, bombas e o mínimo para prever | "Onda 18" (dentro da onda 16) |
+| 19 | 05/12 | modelo replicável gatilho × lugar × saída (negativo); relatórios e datasets | "Onda 19" |
+| — | 10/12 | validação em dia de chuva: agendador e teto físico (V55) | "Validação em dia de chuva" |
+| 20 | 12/12– | `rain_v2`, chuva de 0 a 4 h: ensembles, radar, fuso, QC, IFS 9 km | "Onda 20" (em andamento) |
+
+
 Última execução: 2026-11-22 · **Onda 15 (horizontes e verificação)**: branch `feat/onda15-horizontes` nos 3 repositórios (sobre a onda 14), push e PR pedidos pelo Lucas; dia de risco não passou no critério; 5.12 parado (DESIGN.md não existe) · Antes: 2026-11-17 · **Alinhamento v40**: mergeado na main da api e do front em 2026-11-17, sem push; maré do ponto pela reserva harmônica decidida (Lucas) · Anterior: 2026-10-21 · **Redesign**: F0–F4 concluídas + perfil no token; PRs abertos (api #66, front #19, ia #11); banco em V21 (dumps `47ace656…` pré-V16 e `f0fb24b4…` pré-V21); compose rodando com as 3 branches novas (override no scratchpad) · Próxima ação: merge dos PRs (autor), pergunta 52, decisão sobre a carga histórica, F5
 
 > Local: `projeto-mapi-api/.claude/mapi/PROGRESSO.md`. A pasta-mãe `MAPI/` não é repositório git;

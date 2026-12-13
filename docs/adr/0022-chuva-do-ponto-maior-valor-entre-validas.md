@@ -1,6 +1,6 @@
 # 0022 — Chuva do ponto: maior valor entre as estações válidas, com checagem espacial mensal
 
-- Status: aprovado (2026-11-09, Lucas: decisão 3 da etapa 2, regra por extenso)
+- Status: substituído por 0037 (2026-11-30: o método padrão passou a `MAIS_PROXIMA`; o máximo continua calculado ao lado). Antes: aprovado (2026-11-09, Lucas: decisão 3 da etapa 2, regra por extenso)
 - Data: 2026-11-09
 - Decisores: Claude (autor), Lucas
 - Tarefa: F6-DADOS-02

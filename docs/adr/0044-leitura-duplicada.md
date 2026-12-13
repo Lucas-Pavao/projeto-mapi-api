@@ -11,7 +11,7 @@ Há três jeitos de a mesma chuva entrar duas vezes:
 
 1. **A mesma estação em duas fontes.** O pluviômetro do Cemaden chega pela coleta ao vivo e pela PED. O braço B do
    teste de fuso mostrou que são a mesma leitura: 21 de 21 estações com o pico em L = 0 e r de 0,83 a 0,99
-   (`docs/RESULTADO-FUSO-CHUVA.md`). A view `canonical_rain_block_v` já descarta a leitura ao vivo quando a PED
+   (`docs/estudos/fuso-chuva/RESULTADO-FUSO-CHUVA.md`). A view `canonical_rain_block_v` já descarta a leitura ao vivo quando a PED
    informa a hora (V55).
 2. **Bloco repetido na mesma série.** Não acontece: a chave de `observation` impede, e há 0 blocos sobrepostos até
    2025 (fonte: `calibracao.json`, `blocos_sobrepostos`).

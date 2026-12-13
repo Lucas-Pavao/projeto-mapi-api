@@ -14,15 +14,15 @@ entrem na conta. O balde de hoje assume o caso mais otimista onde falta dado:
 - a galeria entupida tem capacidade 0, sem fonte;
 - o fator da maré ignora a carga.
 
-O levantamento dos canais (`docs/CANAIS-LEVANTAMENTO.md`: 99 canais, 279 trechos, 103 com leito abaixo da preamar) mostra
+O levantamento dos canais (`docs/estudos/fisica-canais/CANAIS-LEVANTAMENTO.md`: 99 canais, 279 trechos, 103 com leito abaixo da preamar) mostra
 Ibura a 13 m de um canal com a rua 5 cm abaixo da margem, e o Derby a 24 m de um canal de maré com comporta.
 
 ## Opções consideradas
 
 ### A — Completar a física de cada ponto, com fonte, e decidir por critério pré-registrado (escolhida)
 Quatro regras: A, captação a montante; B, saída afogada pela carga; C, assoreamento com fonte; D, canal ao lado do ponto como
-segundo balde. Desenho em `docs/superpowers/specs/2026-11-29-fisica-ibura-cin-design.md`; pré-registro com 3 emendas, todas
-antes de rodar, em `docs/PRE-REGISTRO-FISICA-CANAIS.md`. Contra: depende do cadastro do ESIG e do MDT de 2016; bombas e
+segundo balde. Desenho em `docs/estudos/fisica-canais/2026-11-29-fisica-ibura-cin-design.md`; pré-registro com 3 emendas, todas
+antes de rodar, em `docs/estudos/fisica-canais/PRE-REGISTRO-FISICA-CANAIS.md`. Contra: depende do cadastro do ESIG e do MDT de 2016; bombas e
 comportas não têm cadastro.
 
 ### B — Alertar pela faixa de incerteza, sem dado novo
@@ -57,7 +57,7 @@ nível só onde passou no critério: dias com ALERTA por ano ≤ dias por ano co
   1. Ibura A: o critério aprova, mas a ATENÇÃO iria a 194 dias/ano, o que bate na antimeta do desenho.
   2. Mascarenhas B: a carga reduz o ALERTA de 77,6 para 21,7 dias/ano. O procedimento não previa o caso em que a regra de
      hoje já falha.
-- Pendências 28 (cadastro da drenagem da UFPE) e 29 (bombas e comportas), em `docs/PENDENCIAS-DE-INFORMACAO.md`.
+- Pendências 28 (cadastro da drenagem da UFPE) e 29 (bombas e comportas), em `docs/pedidos/PENDENCIAS-DE-INFORMACAO.md`.
 - Modo sombra: nada disso aparece como alerta oficial. O congelamento da validação de 2027 é até 15/03/2027.
 
 ## Condições que reabririam a decisão

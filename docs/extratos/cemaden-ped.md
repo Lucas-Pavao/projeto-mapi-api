@@ -88,7 +88,7 @@ Resposta: pendente.
 | `0004` | 343 092 | 81 | 343 011 | 7 | 0 | 26,9 | 46 |
 | `0002` | 70 | 0 | 70 | 70 | 55 | 255,5 | 6 |
 
-Decisão do Lucas (2026-11-09), antes da resposta: `0002` vai para a quarentena (`QUALIFIER / SUSPECT_QUALIFIER`; `mapi.ingestion.cemaden-ped.suspect-qualifiers`), reversível por REVALIDATE. O resultado com `0002` fica como sensibilidade (`docs/EVENTOS-DE-CHUVA.md`). `0000` e `0004` continuam guardados sem filtro.
+Decisão do Lucas (2026-11-09), antes da resposta: `0002` vai para a quarentena (`QUALIFIER / SUSPECT_QUALIFIER`; `mapi.ingestion.cemaden-ped.suspect-qualifiers`), reversível por REVALIDATE. O resultado com `0002` fica como sensibilidade (`docs/sistema/EVENTOS-DE-CHUVA.md`). `0000` e `0004` continuam guardados sem filtro.
 
 ## 6. Maio/2022, comparação com a reanálise
 

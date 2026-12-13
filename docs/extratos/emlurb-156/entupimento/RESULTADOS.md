@@ -1,6 +1,6 @@
 # Entupimento e limpeza pela Central 156: resultados
 
-- Data: 2026-11-21 · Método: `docs/PRE-REGISTRO-ENTUPIMENTO-156.md` (commitado antes de rodar, `cf48572`).
+- Data: 2026-11-21 · Método: `docs/estudos/entupimento-156/PRE-REGISTRO-ENTUPIMENTO-156.md` (commitado antes de rodar, `cf48572`).
 - Reproduzir: `python3 -I scripts/central-156/entupimento_156.py <pasta 156> <geojson ESIG> <séries de chuva>`.
 - Dados: 15 CSV anuais da 156 (2012-01-01 a 2026-06-19), hashes em `../MANIFESTO.csv`. Nenhum dado de alagamento.
 - Tipos aprovados como entupimento: limpeza de galerias, valetas e sarjetas e limpeza de canaleta. "Limpeza feita" = esses mesmos
@@ -63,7 +63,7 @@ dias** (mediana), o que bate com a ordem de grandeza da literatura: limpar a cad
 material (Langeveld et al., 2016, via Rietveld et al., 2020, p. 549), e o leito de sedimento estabiliza em alguns meses (Post et al.,
 2016, mesma página). A limpeza observada na 156 é **corretiva** (depois de chamado), não programada.
 
-### 4.1 Depois do alinhamento dos pontos por notícia (2026-11-21, `docs/ALINHAMENTO-PONTOS.md`)
+### 4.1 Depois do alinhamento dos pontos por notícia (2026-11-21, `docs/sistema/ALINHAMENTO-PONTOS.md`)
 
 Mesmo método, posições novas (Ibura 9 m, Derby 337 m, Imbiribeira 1,4 km). É este o valor usado no alerta (`LimpezaProperties`) e na IA.
 
@@ -101,7 +101,7 @@ Limpeza recente → P(entupida) pequena → chance de alagar menor. Pontos sem t
 
 ## Emenda 1 (2026-11-22, aprovada pelo Lucas): antes e depois
 
-Regras em `docs/PRE-REGISTRO-ENTUPIMENTO-156.md` (emenda 1), escritas antes de rodar. Comando:
+Regras em `docs/estudos/entupimento-156/PRE-REGISTRO-ENTUPIMENTO-156.md` (emenda 1), escritas antes de rodar. Comando:
 `python3 -I scripts/central-156/entupimento_156.py MAPI/fontes/emlurb-156 docs/extratos/esig-drenagem/geojson projeto-mapi-ai/data/bucket10 MAPI/fontes/recife-bairros/bairros.geojson`.
 
 - **E1, coordenadas-padrão:** 109 coordenadas, com 21.948 chamados (`coordenadas_padrao.json`). Perto dos pontos (150 m):

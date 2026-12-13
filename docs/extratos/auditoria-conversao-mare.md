@@ -9,7 +9,7 @@ Busca nos três repositórios (código, documentos, scripts e ferramentas; fora 
 | `docs/extratos/referencia-vertical.md:112-116` | o próprio registro de que 1,14 e 1,25 m **não** são usados | não | nenhuma |
 | `projeto-mapi-ai/reports/v4/rain/RELATORIO.md:60` | "1,106" é um erro de quantil (mm) do rain_v1 | não | nenhuma |
 | `docs/extratos/esig-drenagem/geojson/*` | `VLHFUNDO: 1.14` (profundidade do tubo no ESIG) e coordenadas UTM com "…,144…" | não | nenhuma |
-| `docs/snapshots/2026-10-10-primeira-carga.md:105` | tempos de resposta ("11,14 s") | não | nenhuma |
+| `docs/arquivo/snapshots/2026-10-10-primeira-carga.md:105` | tempos de resposta ("11,14 s") | não | nenhuma |
 | `+0,250` | nenhuma ocorrência | — | — |
 
 **Uso de Δ no código:** só `AlertaProperties.java:83` (`deltaM = 0.821`). A soleira em NR é fundo do ESIG + viés do MDT +

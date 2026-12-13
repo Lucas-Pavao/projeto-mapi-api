@@ -1,6 +1,6 @@
 # Extratos — hidrologia do Recife (parâmetros do modelo físico)
 
-Tarefa F4-IA-11. Acesso a todas as fontes em **2026-10-11**. Citações literais de até 15 palavras, com URL. Usadas em `docs/PARAMETROS-MODELO-FISICO.md`.
+Tarefa F4-IA-11. Acesso a todas as fontes em **2026-10-11**. Citações literais de até 15 palavras, com URL. Usadas em `docs/sistema/PARAMETROS-MODELO-FISICO.md`.
 Regra metodológica: nada aqui foi escolhido olhando eventos rotulados; o banco, `MAPI/exports` e os relatórios com chuva por dia positivo não foram abertos.
 
 Legenda de verificação: **[lido]** = texto integral baixado e lido; **[trecho de busca]** = só o resumo devolvido pelo buscador, página não lida (não usar como fonte primária sem conferir); **[bloqueado]** = HTTP 403/PDF ilegível.

@@ -16,7 +16,7 @@ O MAPi precisa de duas coisas do terreno do PE3D (MDT 1 m, voo de 2016):
 1. **Atributos por ponto crítico** (cota da rua, declividade, área contribuinte, profundidade da depressão, curva cota-volume). São features do modelo e entram no CSV de treino por junção (requisito do autor).
 2. **Uma camada visual** no front (MapLibre GL): hipsometria e, no futuro, "áreas abaixo da cota de maré".
 
-Fatos medidos ou estimados (fonte: `docs/TERRENO-PE3D.md`, branch `feat/terreno-pe3d`):
+Fatos medidos ou estimados (fonte: `docs/sistema/TERRENO-PE3D.md`, branch `feat/terreno-pe3d`):
 
 | Item | Valor | Natureza |
 |---|---|---|

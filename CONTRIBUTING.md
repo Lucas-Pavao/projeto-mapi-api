@@ -18,7 +18,7 @@ Guia curto. O detalhe está em `docs/`.
 
 ## 3. Documento congelado não se edita em silêncio
 
-- Pré-registro (`docs/PRE-REGISTRO-AVALIACAO.md`) e escores cegos são congelados por commit e SHA-256.
+- Pré-registro (`docs/estudos/avaliacao-f1/PRE-REGISTRO-AVALIACAO.md`) e escores cegos são congelados por commit e SHA-256.
 - Mudança posterior vira **emenda**: seção nova, com data, motivo e quem decidiu. Não se reescreve o trecho original.
 - Emenda só vale antes da etapa que ela afeta. Depois da junção com rótulos, nada muda sem nova rodada registrada.
 - Um ADR aprovado segue a mesma regra: alteração de conteúdo vira emenda, como o ADR 0007 emenda 1.
@@ -39,7 +39,7 @@ Guia curto. O detalhe está em `docs/`.
 - **Fuso:** UTC na persistência; `America/Recife` só na exibição (ADR 0001).
 - **Schema:** só muda por Flyway (ADR 0003). Migração nova é aditiva. Nunca edite migração já aplicada.
 - **Camadas (ADR 0002):** `controller → service → repository`. Controller não acessa `repository` nem devolve entidade de `model`. `model` não depende de `controller` nem de `dto`.
-- **JSON:** nomes de campo em inglês, camelCase (`floodPoint`, `codeVersion`). Termos de domínio em português ficam no código interno e no `docs/GLOSSARIO.md`.
+- **JSON:** nomes de campo em inglês, camelCase (`floodPoint`, `codeVersion`). Termos de domínio em português ficam no código interno e no `docs/sistema/GLOSSARIO.md`.
 - **Texto:** português do Brasil nos documentos. Sem emoji em docs novos.
 - **Números:** todo número em documento tem origem rastreável.
 
@@ -56,15 +56,15 @@ docker compose -p projeto-mapi-api up -d postgres
 ```
 
 - API: `http://localhost:8080`. Swagger em `/swagger-ui/index.html`.
-- Segredos (`JWT_SECRET`, senhas) ficam em `.env` na raiz, que não vai para o Git. Veja `docs/SEGURANCA-LOCAL.md`.
+- Segredos (`JWT_SECRET`, senhas) ficam em `.env` na raiz, que não vai para o Git. Veja `docs/sistema/SEGURANCA-LOCAL.md`.
 - Compose sempre com `-p projeto-mapi-api`.
 
 ## 7. Onde está o resto
 
 - Arquitetura e decisões: `docs/adr/`
-- API: `docs/API.md`
-- Ingestão: `docs/INGESTAO.md`
-- Glossário: `docs/GLOSSARIO.md`
-- Fontes e licenças: `docs/FONTES-E-LICENCAS.md`
-- Checklist de release: `docs/CHECKLIST-RELEASE.md`
+- API: `docs/sistema/API.md`
+- Ingestão: `docs/sistema/INGESTAO.md`
+- Glossário: `docs/sistema/GLOSSARIO.md`
+- Fontes e licenças: `docs/sistema/FONTES-E-LICENCAS.md`
+- Checklist de release: `docs/sistema/CHECKLIST-RELEASE.md`
 - Handoffs e achados das fases da revisão: removidos da árvore em 2026-10-11; estão na tag `revisao-completa-2026-10-11`

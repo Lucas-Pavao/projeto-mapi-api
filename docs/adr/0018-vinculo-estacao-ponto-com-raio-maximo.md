@@ -7,7 +7,7 @@
 
 ## Contexto
 
-A chuva horária por ponto vem do pluviômetro mais próximo, sem limite de distância. Com a ANA como única série horária de 5 anos, os 5 pontos caem na mesma estação (39187800), de 11,6 a 19,9 km, e as séries dos pontos ficam idênticas (`docs/EVENTOS-DE-CHUVA.md`, primeira extração). O Cemaden tem estação a até 5 km de todos os pontos (de 0,69 km em AV_RECIFE_IBURA a 4,79 km em JABOATAO_CENTRO; `docs/REVISAO-INGESTAO-2026-11.md`, seção 3). O raio hoje está no código (`nearestStation`), e o `linkage_config` do tipo `SENSOR_POINT` (3 km, V6) não é lido pelo export nem pelos eventos.
+A chuva horária por ponto vem do pluviômetro mais próximo, sem limite de distância. Com a ANA como única série horária de 5 anos, os 5 pontos caem na mesma estação (39187800), de 11,6 a 19,9 km, e as séries dos pontos ficam idênticas (`docs/sistema/EVENTOS-DE-CHUVA.md`, primeira extração). O Cemaden tem estação a até 5 km de todos os pontos (de 0,69 km em AV_RECIFE_IBURA a 4,79 km em JABOATAO_CENTRO; `docs/arquivo/REVISAO-INGESTAO-2026-11.md`, seção 3). O raio hoje está no código (`nearestStation`), e o `linkage_config` do tipo `SENSOR_POINT` (3 km, V6) não é lido pelo export nem pelos eventos.
 
 ## Opções consideradas
 

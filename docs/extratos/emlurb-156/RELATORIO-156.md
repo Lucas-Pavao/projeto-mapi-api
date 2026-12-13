@@ -9,7 +9,7 @@ Prompt 3, tarefa 1. Nenhuma taxa (λ, μ) foi calculada e nenhum chamado foi lig
   baixei o mais recente de cada ano (o de 2025 mais recente tem 18,3 MB; o outro, 14,8 MB, ficou listado e não baixado).
 - Dicionário de dados (PDF e JSON) versionado aqui. Reproduzir: `python3 -I scripts/central-156/baixa_156.py <pasta>` (rede) e
   `python3 -I scripts/central-156/relatorio_156.py <pasta>` (sem rede).
-- Conferência com o que já estava no repositório: a contagem de 2022 bate com `docs/REVISAO-INGESTAO-2026-11.md` (limpeza de
+- Conferência com o que já estava no repositório: a contagem de 2022 bate com `docs/arquivo/REVISAO-INGESTAO-2026-11.md` (limpeza de
   galeria 5.040, abatimento 3.290, tampa 2.576, canaleta 716, canal 550).
 
 ## 1. Colunas e formato

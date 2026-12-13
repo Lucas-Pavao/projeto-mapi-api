@@ -25,7 +25,7 @@ Opção B.
 
 **Perdido no banco novo (fica no dump e no banco antigo):** `sensor_data`, `weather_data` e `flood_predictions` legados; `alert` e `alert_state` (histórico de alertas do desenvolvimento).
 
-**Ordem da recarga** (assíncrona, uma execução por vez, esperando `status` final; `docs/INGESTAO.md`):
+**Ordem da recarga** (assíncrona, uma execução por vez, esperando `status` final; `docs/sistema/INGESTAO.md`):
 1. Migrations até a última V aprovada.
 2. Estações: inventário ANA e CEMADEN (e APAC histórica, se aprovada).
 3. Chuva: `OPEN_METEO_ARCHIVE`, `OPEN_METEO_ERA5LAND`, `ANA_SOAP`, Cemaden histórico (`CEMADEN_PED`, com token; ADR 0021), APAC histórica diária; blocos de 12 meses (a `CEMADEN_PED` vai num run só: o adaptador divide em janelas de 29 dias e retoma sozinho).

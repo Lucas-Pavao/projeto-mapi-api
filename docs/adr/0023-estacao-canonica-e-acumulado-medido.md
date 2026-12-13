@@ -9,7 +9,7 @@
 
 Os pluviômetros do Cemaden chegam ao MAPi por dois caminhos: a coleta ao vivo pelo feed da APAC (`source = CEMADEN`, 47 estações) e a carga histórica pela PED (`CEMADEN_PED`, 46 estações). Em `station` a mesma estação física aparece duas vezes (contagem de 2026-11-15, `SELECT source, count(*) FROM station`).
 
-O mapa mostra hoje o acumulado da reanálise (Open-Meteo), com pico horário de 21,1 mm/h contra 62 mm/h medidos pelo Cemaden (`docs/EVENTOS-DE-CHUVA.md`). A PED publica acumulados prontos de pluviômetro em `/pcds-acum/acumulados-recentes` (1 a 120 h).
+O mapa mostra hoje o acumulado da reanálise (Open-Meteo), com pico horário de 21,1 mm/h contra 62 mm/h medidos pelo Cemaden (`docs/sistema/EVENTOS-DE-CHUVA.md`). A PED publica acumulados prontos de pluviômetro em `/pcds-acum/acumulados-recentes` (1 a 120 h).
 
 Formato real da rota, medido em 2026-11-15 (Recife, 19 estações):
 

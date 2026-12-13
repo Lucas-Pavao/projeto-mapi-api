@@ -10,7 +10,7 @@ Os documentos alimentam uma dissertação de mestrado. Tudo precisa ser auditáv
 ## 1. Linguagem
 
 - Português do Brasil, frases curtas, voz ativa. Termos de domínio exatamente como em
-  `docs/GLOSSARIO.md` (soleira, preamar, lâmina, nível lá fora, ponto crítico, cota da rua,
+  `docs/sistema/GLOSSARIO.md` (soleira, preamar, lâmina, nível lá fora, ponto crítico, cota da rua,
   área contribuinte). Termo novo entra primeiro no glossário.
 - Número, não adjetivo. "p95 caiu de 840 ms para 310 ms" — não "ficou mais rápido".
 - **Todo número tem origem**: comando, query, arquivo:linha, dashboard ou referência.
@@ -21,9 +21,13 @@ Os documentos alimentam uma dissertação de mestrado. Tudo precisa ser auditáv
 ## 2. Organização
 
 - `README.md` curto: o que é, como subir, onde está o resto. Detalhe vai para `docs/`.
-- `docs/`: ARQUITETURA, API, INGESTAO, MODELO-DE-DADOS, MODELAGEM-IA, TERRENO-PE3D,
-  FRONTEND, GLOSSARIO, FONTES-E-LICENCAS, `adr/`, `extratos/`, `HANDOFF-fase-N.md`,
-  `handoff/fase-N.json`.
+- `docs/` (desde 2026-12-13; mapa em `docs/README.md`): `README.md` (comece aqui),
+  `COMO-FUNCIONA.md`, `ESTADO-ATUAL.md` (atualizar no fim de cada onda), `sistema/` (o que
+  descreve o sistema de hoje: API, INGESTAO, MODELO-DE-DADOS, TERRENO-PE3D, GLOSSARIO,
+  FONTES-E-LICENCAS...), `adr/`, `estudos/<nome>/` (pré-registro + resultado + README de 5
+  linhas: pergunta, regra, resultado, decisão), `pedidos/`, `extratos/`, `arquivo/` (o que
+  saiu da frente), `handoff/fase-N.json`.
+- Estudo novo nasce na sua pasta em `docs/estudos/`, não na raiz de `docs/`.
 - Edição cirúrgica: altere o trecho, não reescreva o arquivo.
 
 ## 3. ADR — `docs/adr/NNNN-titulo-em-kebab.md`

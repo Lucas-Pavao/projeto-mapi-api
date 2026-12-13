@@ -32,14 +32,14 @@ encontra primeiro.
 
 Toda feature declarada numa tabela: nome, unidade, fonte, janela, tratamento de nulo,
 justificativa física. Terreno (PE3D) entra por **junção com a tabela de pontos**
-(`ponto_terreno`), não por cópia manual. Nomes e unidades seguem `docs/GLOSSARIO.md` e
+(`ponto_terreno`), não por cópia manual. Nomes e unidades seguem `docs/sistema/GLOSSARIO.md` e
 precisam casar com os do modelo estocástico (rede de Petri/Mercury: ficha = 5 mm, lâmina,
 nível lá fora). Cota MDT só entra em comparação absoluta com maré depois que o ADR de
 referência vertical estiver aprovado; antes disso, use cota relativa.
 
 ## 4. Rótulo
 
-CKAN Recife, filtrado por tipo: **só "alagamento"** (decisão do autor; "inundação", enxurrada e deslizamento ficam fora). Precisão temporal HOUR/DAY gravada por ocorrência (ADR 0006); a formulação que trata eventos só com data está em `docs/MODELAGEM-IA.md`. Critério
+CKAN Recife, filtrado por tipo: **só "alagamento"** (decisão do autor; "inundação", enxurrada e deslizamento ficam fora). Precisão temporal HOUR/DAY gravada por ocorrência (ADR 0006); a formulação que trata eventos só com data está em `docs/estudos/avaliacao-f1/MODELAGEM-IA.md`. Critério
 espacial (raio) e temporal de casamento ocorrência↔ponto↔hora documentado. Declarar o
 viés de notificação (recall medido é recall sobre o que foi comunicado) e a
 subnotificação de alagamento de maré em dia sem chuva.

@@ -13,7 +13,7 @@ A série já existe no pipeline (ADR 0006): `observation` em UTC, grade horária
 
 Números de partida:
 
-- Limiar local de 60 min, TR 2 anos: 50,3 mm/h (Silva e Araújo 2013, Eq. 16; `docs/PARAMETROS-MODELO-FISICO.md`, linha 6).
+- Limiar local de 60 min, TR 2 anos: 50,3 mm/h (Silva e Araújo 2013, Eq. 16; `docs/sistema/PARAMETROS-MODELO-FISICO.md`, linha 6).
 - Chuva de projeto da galeria, TR 5 anos, 60 min: 60,1 mm/h (mesmo arquivo, linha 8; é o `iT` do balde M1a, ADR 0014).
 - Coeficiente de escoamento C = 0,86 (mesmo arquivo, linha 1).
 - Maior intensidade horária observada em 2021–2024: 36 mm/h no pluviômetro da ANA e 16,7 mm/h na reanálise (`.claude/mapi/PROGRESSO.md`, medidas F2-DADOS-10 e F4-IA-13).
@@ -31,7 +31,7 @@ A favor: liga direto à falha. Contra: mistura a definição do evento com a da 
 
 ## Decisão
 
-Opção B, sobre a grade horária, com as regras abaixo. Implementada em `RainEventDetector` (lógica pura) e exposta em `GET /api/analise/eventos-chuva` e `/resumo`; detalhes em `docs/EVENTOS-DE-CHUVA.md`.
+Opção B, sobre a grade horária, com as regras abaixo. Implementada em `RainEventDetector` (lógica pura) e exposta em `GET /api/analise/eventos-chuva` e `/resumo`; detalhes em `docs/sistema/EVENTOS-DE-CHUVA.md`.
 
 1. **Intervalo seco: 6 h.** Um evento termina na última hora molhada antes de 6 horas seguidas sem chuva. Duas chuvas separadas por 6 h são dois eventos; por 5 h, um só. Escolha metodológica `[sem fonte]` local: 6 h é valor usual de IETD em estudos de drenagem urbana e é maior que o tempo de entrada da rede (5 a 15 min, linha 10 de `PARAMETROS-MODELO-FISICO.md`), de modo que a galeria já escoou quando a chuva seguinte começa. Sensibilidade: 3 h e 12 h.
 2. **Mínimo: 1,0 mm por evento.** Abaixo disso o evento é descartado como ruído (garoa ou basculamento isolado do pluviômetro); as horas dele contam no intervalo entre os vizinhos. A resolução do pluviômetro é 0,2 mm por leitura (`AnaChuvaHorariaIntegrationTest`), então 1 mm são pelo menos 5 basculamentos. Sensibilidade: 0,2 mm e 2,0 mm.

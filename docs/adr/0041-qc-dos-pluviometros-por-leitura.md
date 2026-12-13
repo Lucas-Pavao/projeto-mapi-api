@@ -19,7 +19,7 @@ vira alvo errado. As checagens que já existem atuam em lugares diferentes:
 
 Nenhuma delas deixa uma marca na leitura, e duas valem só na série servida. A fase 3 achou casos que nenhuma pega
 inteiro: Imbiribeira em zero em 8 eventos em que Areias, a 2,7 km, marcou de 15 a 159 mm; Alberto Maia com 52 leituras
-em 2023 (`docs/RESULTADO-FUSO-CHUVA.md`).
+em 2023 (`docs/estudos/fuso-chuva/RESULTADO-FUSO-CHUVA.md`).
 
 ## Opções consideradas
 
@@ -80,7 +80,7 @@ projeto-mapi-ai, commit `5be9a8c`):
 | ERRO | 6 | 0,0 |
 | **Total** | **4.695.813** | |
 
-- O relatório por estação está em `docs/RELATORIO-QC-PLUVIOMETROS.md`.
+- O relatório por estação está em `docs/estudos/qc-pluviometros/RELATORIO-QC-PLUVIOMETROS.md`.
 - O arquivo de flags guarda só as leituras com alguma flag. Leitura que não está nele é OK.
 - O risco de divergir da API é coberto em parte: o código em Python segue linha a linha o `StationMonthChecker` e o
   `RainSpatialCheck`, e há um teste sintético por regra (`tests/test_qc_pluviometros.py`, 11 testes). Não comparei

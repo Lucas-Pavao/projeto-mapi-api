@@ -107,4 +107,4 @@ Uma só versão do processamento: `terrain_run` 2 (2026-11-08, WhiteboxTools 2.4
 
 ## O que mudou depois
 
-Ver `docs/RELATORIO-ALERTA-20MIN.md`, seção 1.
+Ver `docs/arquivo/RELATORIO-ALERTA-20MIN.md`, seção 1.

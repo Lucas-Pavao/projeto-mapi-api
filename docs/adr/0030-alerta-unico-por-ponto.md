@@ -8,7 +8,7 @@
 ## Contexto
 
 Em 22/11 o ciclo do alerta por ponto (3 min) calculava dois alertas de alagamento diferentes
-(`docs/ONDA16-ESTADO-INICIAL.md`, seção 1):
+(`docs/arquivo/ONDA16-ESTADO-INICIAL.md`, seção 1):
 
 | | Mostrado na tela | Invisível |
 |---|---|---|
@@ -19,7 +19,7 @@ Em 22/11 o ciclo do alerta por ponto (3 min) calculava dois alertas de alagament
 | Gravação | `flood_forecast_point` (V38), SSE `flood-forecast` | `alert_point_state` e `alert_point_cycle` (V34), SSE `alert-state` |
 | Quem lê | mapa, card, painel | ninguém (`useAlertaPontos` não é chamado) |
 
-Os dois ajustes da onda 14 (refluxo, ADR 0009 emenda 3; limpeza, `docs/PRE-REGISTRO-ENTUPIMENTO-156.md`) só existiam no
+Os dois ajustes da onda 14 (refluxo, ADR 0009 emenda 3; limpeza, `docs/estudos/entupimento-156/PRE-REGISTRO-ENTUPIMENTO-156.md`) só existiam no
 alerta que ninguém via. A Fase 1 deixou um efeito colateral registrado: com a capacidade da galeria entupida
 `f_E = 0` ([sem fonte], faixa 0 a 0,5) e o regime permanente da emenda 1 (π_E = 0,596 em Mascarenhas), o alerta do
 ADR 0026 passaria a dar `PROVAVEL` em Mascarenhas com qualquer chuva forte (π_E ≥ 0,5 = `mapi.limpeza.prob-on`).

@@ -52,7 +52,7 @@ Opção B.
 
 ## Consequências
 
-- O teste de utilidade da R1.5 tem pré-registro próprio (`docs/PRE-REGISTRO-RADAR-R1-UTILIDADE.md`), e o critério de
+- O teste de utilidade da R1.5 tem pré-registro próprio (`docs/estudos/radar-r1/PRE-REGISTRO-RADAR-R1-UTILIDADE.md`), e o critério de
   passar é escolha do Lucas antes de rodar.
 - Se o teste não passar, o radar não entra nem na extrapolação (plano, R1.6).
 - Se a APAC confirmar outra relação Z–R, a versão do pseudo-dBZ muda e a R2 roda de novo. A R1.5 não muda, porque

@@ -5,7 +5,7 @@
 Pesquisa acadêmica
 
 > Redigido em 2026-11-29 (onda 16, Fase 13, pendência 28). Não foi enviado. O cadastro do ESIG (EMLURB) não cobre o campus
-> (`docs/CANAIS-LEVANTAMENTO.md`). O que é público só descreve a rede de forma geral:
+> (`docs/estudos/fisica-canais/CANAIS-LEVANTAMENTO.md`). O que é público só descreve a rede de forma geral:
 > - o Plano Diretor do Campus Joaquim Amazonas, etapa 4, diz que o micro sistema "é constituído por galerias, poços de
 >   visitas e caixas coletoras localizadas sob as calçadas e leito das vias internas" e que tudo converge para o Riacho do
 >   Cavoco, revestido dentro do campus;
