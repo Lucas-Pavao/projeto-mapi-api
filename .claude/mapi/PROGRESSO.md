@@ -9,6 +9,9 @@
 ## Decisões tomadas (não reabrir sem motivo novo)
 | Data | Decisão | ADR | Quem decidiu |
 |---|---|---|---|
+| 2026-12-13 | Pré-registro do rain_v2 aprovado; antecedência e cobertura em ≥ 10 mm/h (2 chuvas fortes no treino); cobertura só nas linhas com chuva; métricas por estação do alvo | 0049 | Lucas |
+| 2026-12-13 | Radar R1.5: critério do pré-registro aprovado como proposto (3 × 3: Spearman ≥ 0,4 com IC > 0, POD ≥ 0,5 e FAR ≤ 0,5 em 5 mm/h; mínimo 30 pares em 5 eventos) | 0050 | Lucas |
+| 2026-12-13 | rain_v2: a calibração (isotônica) é feita fora da amostra em blocos de tempo dentro do treino (14/03/2024 a 30/09/2025); out–dez/2025 fica só como conferência, porque não tem evento de 10 mm/h nem de chuva forte em Ibura | 0049 | Lucas |
 | 2026-11-22 | Onda 16, ponto A: (1) a carga da Central 156 no banco espera a emenda da limpeza aprovada; (2) o casamento por coordenada da 156 ignora coordenadas-padrão (regra escrita antes de rodar, Fase 1); (3) 2023-02-06 sai da validação de Ibura (dia de posicionamento; continua só para calibrar, como dia da Defesa Civil) | — | Lucas |
 | 2026-11-17 | Maré do ponto crítico (`tideHeight`/`tideSource` da resposta do ponto) passa a vir dos extremos com a reserva harmônica (regra V36), como a análise de local; a tábua de maré e as features do modelo ficam como estão | — | Lucas |
 | 2026-11-16 | Linha de chuva forte = 25,15 mm/h (corte FORTE de `docs/EVENTOS-DE-CHUVA.md`), não 25 do prompt | número com origem rastreável | 0017 | Claude (autonomia da revisão) |
