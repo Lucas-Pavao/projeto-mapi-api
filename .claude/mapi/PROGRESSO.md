@@ -1043,7 +1043,11 @@ e ADR só em rascunho; o catálogo de alagamentos só confere (circular).
     - `scripts/host/vigia.sh` com timer do systemd: disco ≥ 90%, contêiner parado ou doente, e feed sem leitura nova
       há mais de 60 min;
     - rotação de logs no compose.
-  - **Testes:** `testar-vigia.sh`, 13 casos passando. Ensaio real só de leitura: avisou o disco.
+  - **Testes:** `testar-vigia.sh`, 15 casos passando. Ensaio real só de leitura: avisou o disco.
+  - **No notebook, com o ok do Lucas ("faz o que for necessário"):**
+    - cache de build apagado: o disco foi de 91% para 81% (14 GB livres);
+    - vigia ligado como timer do usuário, com aviso na área de trabalho; primeira checagem com 0 problemas;
+    - a rotação de logs fica para o implante depois do merge.
   - **Limite de 60 min:** zero disparos à toa de 08/11 a 14/12. Todo intervalo de mais de 60 min coincidiu com a api
     fora.
   - **Prazo:** tudo de pé até 31/01, e o congelamento em 15/03/2027.

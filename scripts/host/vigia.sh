@@ -13,6 +13,7 @@
 # Aviso: linha no journal (tag mapi-vigia) e, se MAPI_VIGIA_AVISO_URL estiver definido, um POST de texto nele
 # (ex.: um tópico do ntfy). O mesmo aviso só se repete depois de MAPI_VIGIA_REPETIR_MIN (padrão 360) minutos; quando o
 # problema some, sai um aviso de "normalizado".
+# No notebook: MAPI_VIGIA_DESKTOP=1 mostra o aviso na área de trabalho (notify-send), sem nada sair da máquina.
 # Vigia de fora: se MAPI_VIGIA_PING_URL estiver definido, um GET nele quando tudo está bem (ex.: healthchecks.io). É o
 # que avisa quando o host inteiro está desligado, porque aí este script não roda.
 #
@@ -29,6 +30,7 @@ CONTEINERES=${MAPI_VIGIA_CONTEINERES:-"mapi-db mapi-api mapi-ai"}
 CONTEINER_BANCO=${MAPI_VIGIA_CONTEINER_BANCO:-mapi-db}
 AVISO_URL=${MAPI_VIGIA_AVISO_URL:-}
 PING_URL=${MAPI_VIGIA_PING_URL:-}
+DESKTOP=${MAPI_VIGIA_DESKTOP:-0}
 DRY=${MAPI_VIGIA_DRY:-0}
 DOCKER=${MAPI_VIGIA_DOCKER:-docker}
 DISCOS=${MAPI_VIGIA_DISCOS:-}
@@ -42,6 +44,9 @@ log() {
 }
 
 enviar() {
+    if [ "$DESKTOP" = "1" ] && command -v notify-send >/dev/null 2>&1; then
+        notify-send -u critical -a mapi-vigia "MAPI vigia" "$1" >/dev/null 2>&1 || log "falha no notify-send"
+    fi
     [ -n "$AVISO_URL" ] || return 0
     curl -fsS -m 15 --retry 2 -H "Title: MAPI vigia ($(hostname))" -d "$1" "$AVISO_URL" >/dev/null \
         || log "falha ao enviar aviso para MAPI_VIGIA_AVISO_URL"

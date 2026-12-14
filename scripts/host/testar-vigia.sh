@@ -26,6 +26,10 @@ cat > "$T/bin/logger" <<'EOF'
 #!/usr/bin/env bash
 exit 0
 EOF
+cat > "$T/bin/notify-send" <<'EOF'
+#!/usr/bin/env bash
+echo "notify-send ${@: -1}" >> "$VIGIA_T/chamadas"
+EOF
 cat > "$T/bin/curl" <<'EOF'
 #!/usr/bin/env bash
 echo "curl ${@: -1}" >> "$VIGIA_T/chamadas"
@@ -85,6 +89,12 @@ caso "banco parado: religa e avisa que o feed não pôde ser medido" 'tem chamad
 
 preparar 50 10 "running healthy" "running healthy" "restarting none"; rodar
 caso "ia em laço de reinício: avisa sem religar" 'tem saida "AVISO conteiner-mapi-ai" && ! tem chamadas "docker start mapi-ai"'
+
+preparar 95 10 "running healthy" "running healthy" "running healthy"; rodar MAPI_VIGIA_DESKTOP=1
+caso "aviso na área de trabalho com MAPI_VIGIA_DESKTOP=1" 'tem chamadas "notify-send Disco"'
+
+preparar 95 10 "running healthy" "running healthy" "running healthy"; rodar
+caso "sem MAPI_VIGIA_DESKTOP: não chama notify-send" '! tem chamadas "notify-send"'
 
 echo; [ "$falhas" -eq 0 ] && echo "todos os casos passaram" || echo "$falhas caso(s) falharam"
 [ "$falhas" -eq 0 ]
