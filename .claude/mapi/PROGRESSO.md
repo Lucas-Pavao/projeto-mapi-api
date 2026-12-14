@@ -949,8 +949,10 @@ e ADR só em rascunho; o catálogo de alagamentos só confere (circular).
 - **Fase 0:** 104 de 109 números de referência a menos de 5% (`analysis/chuva-acumulada/saida/conferencia_fase0.csv`).
   - Os 5 restantes: 3 são arredondamento da referência ou mediana de número par de eventos.
   - 06/02/2025 dá 120,2 mm em 24 h, contra 128,6 na referência. É a mesma estação, sem lacuna e sem efeito do QC: pergunta
-    para o Lucas.
+    para o Lucas. **Resolvido no mesmo dia:** os 5 totais de referência saem da janela de 25 h (D−1 15:00 a D 15:00, as
+    pontas incluídas), em `dias_alagamento.csv`, colunas `*_25h`. O número a citar é o de 24 h.
   - Pedido a mais: a R60 com janela móvel liga em 4,41 dias por ano e pega 2 dos 5 alagamentos.
+  - Próximas 4 h: o número a citar é a versão estrita (as 4 horas válidas), que é a da rota.
 - **Fase 1:** a taxa de chegada cai 52% de 3 para 12 h (38% com o mínimo de 1 mm). Passa dos 30% do ADR 0017: o
   intervalo precisa de justificativa física.
   - Com o mesmo X, a regra de acumulado liga quase o dobro de dias com 12 h (40 mm: 16,8 → 31,7 dias por ano).
@@ -968,5 +970,59 @@ e ADR só em rascunho; o catálogo de alagamentos só confere (circular).
 - **Conciliação:** `docs/estudos/chuva-acumulada/CONCILIACAO-TABELA.md`.
   - O ensaio sem o banco isola o efeito do QC: as horas médias caem 10%, os eventos que chegam a 40 mm caem 9%, e o pico
     não muda.
-  - **Pendente:** rodar `scripts/onda21/extrair.sh` no notebook, que estava desligado em 14/12, 17:20 UTC.
+  - **Com o banco (14/12, notebook ligado):** o serviço da rota sobre o `mapi_db`, só leitura (`-Dconciliacao.banco=true`).
+    São 78 números, 7 acima de 5%, todos pelo QC da onda 20 ou por contagem pequena. A R60 móvel dá 4,40 dias/ano contra
+    4,41 (seção 2 do documento).
+  - **Uma implementação só:** a rota foi comparada número a número com uma segunda implementação feita em paralelo no
+    notebook, depois descartada. Três diferenças foram corrigidas na rota:
+    - próximas 4 h na versão estrita;
+    - margem de 1 h na carga dos blocos de 10 min na virada do mês;
+    - R60 móvel na seção `dias`.
+
+
+### Fase 3 — lacunas do feed ao vivo e acumulado em modo sombra (14/12/2026; api `onda21/dado-ao-vivo`)
+
+- **Lacunas:** `docs/estudos/chuva-acumulada/LACUNAS-FEED-AO-VIVO.md`.
+  - A perda é a mesma em 3 estações (363 a 366 h de ~810): causa comum ao coletor, não de estação.
+  - As 4 paradas da pilha registradas neste arquivo explicam ~153 h perdidas (a janela de ~24 h do espelho
+    recupera o resto). Sobram cerca de 130 h ou mais sem causa registrada.
+  - A PED preenche depois o histórico (806 a 811 h); o ao vivo não se recompõe.
+  - **Medido no banco (14/12):** a api ficou no ar em 23,8% das horas; com ela no ar, 98,7% das horas-estação têm
+    leitura ao vivo.
+  - 99,2% das horas-estação perdidas caem em 9 paradas de mais de 24 h. A soma de (parada − 24 h) dá 361 h, igual às
+    horas sem nenhuma estação.
+  - Não houve nenhum erro 429. As 2 únicas falhas da coleta foram por disco cheio (15/11 e 30/11).
+  - **Causa:** operacional, o host. Não há correção de código (`scripts/lacunas-feed/`, seção 7 do documento).
+- **Modo sombra:** `GET /api/admin/chuva-acumulada/ao-vivo` (ADMIN), acumulado do evento em curso por ponto, com
+  `acumuladoIncompleto`; hora faltante não vira zero; reaproveita o `RainTableCalculator`. Não grava e não muda o alerta.
+
+### Fase 4 — emenda 2027 com a R-ACUM (14/12/2026; api `onda21/emenda-2027`, PR #124, rascunho)
+
+- **Aguardando ok do Lucas:** ADR 0051 (proposto) e Emenda 2 do `docs/PRE-REGISTRO-REGRA-SO-CHUVA-2027.md`.
+  - R-ACUM: ALERTA quando o acumulado do evento em curso passa X; hora faltante nunca vira zero.
+  - X pela frequência: menor X com dias por ano ≤ k × N_rel (ia `analysis/chuva-acumulada/saida/curva_x.csv`).
+  - Três regras de decisão (D1 a D3) para o Lucas escolher.
+- Controles negativos (133 dias de 15 a 40 mm, intervalo de 6 h): R60 móvel liga em 2,3%; R-ACUM em 19,5% (40 mm) e
+  8,3% (80 mm) (`controles_negativos.csv`).
+- Perguntas: `docs/estudos/chuva-acumulada/PERGUNTAS-LUCAS.md` (intervalo seco, X e k, regra de decisão, QC em Java,
+  prazo até 15/02/2027).
+
+### Fase 5 — veredito do rain_v2 (14/12/2026; api `onda21/docs`, PR #125)
+
+- `docs/estudos/rain-v2/VEREDITO-RAIN-V2.md`: quantidade passou (ganho de pinball de 0,39 a 0,41 sobre a persistência);
+  aviso de pico falhou (0 de 129 ATENÇÃO; limiar de chuva forte 0,000108, 43.566 falsos). A frase "4 de 4 eventos fortes
+  avisados com 60 min" não deve ser relatada (fonte: ia `reports/rain_v2/teste.json`).
+- ESTADO-ATUAL, COMO-FUNCIONA e INVENTARIO-DOCS atualizados em poucas linhas.
+
+### Decisões do Lucas (14/12/2026, depois da entrega)
+
+- **PRs:** os da nuvem (#122, #123, #124 e #125 da api; #49 da ia) ficam como base. A sessão local acrescentou só o que
+  mediu no banco: a conciliação, a causa das lacunas, a R60 móvel na rota e as correções da fase 0. Os branches dela não
+  foram publicados.
+- **Intervalo seco: 6 h.** 3 e 12 h ficam como sensibilidade. A justificativa física vai no ADR 0051.
+- **X e k (proposta; depende do Prof. Paulo, [fechar]):**
+  - frequência-base de 2 km (4,2 dias/ano no CKAN) e k = 2;
+  - à parte, a pergunta do CKAN com 0 dias a 500 m e o efeito disso no critério de acerto da validação de 2027.
+- **Regra de decisão: D1** ("R60 ou R-ACUM"). Acertos e falsos de cada parte são relatados como descrição.
+- **QC:** a R-ACUM de 2027 é medida pelo pipeline da ia, depois do período. O resto da resposta veio cortada.
 
