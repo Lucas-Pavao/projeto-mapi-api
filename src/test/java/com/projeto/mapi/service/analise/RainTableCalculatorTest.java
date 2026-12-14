@@ -85,18 +85,19 @@ class RainTableCalculatorTest {
     }
 
     @Test
-    void proximas4hSomaHorasValidasEPulaHoraInvalidaDoEvento() {
+    void proximas4hEstritaExigeAsQuatroHorasValidas() {
         // evento 2, null, 4, 8 (o detector junta: 1 hora não molhada < 3); depois seco
         List<Hour> h = hours(0.0, 2.0, null, 4.0, 8.0, 0.0, 0.0, 0.0, 0.0);
         var ev = events(h, 3, 0.2);
         assertThat(ev).hasSize(1);
         var n = RainTableCalculator.next4h(h, ev, List.of(0.0, 10.0), 1.0);
-        // horas válidas do evento: índice 1 (acum 2), 3 (acum 6), 4 (acum 14)
-        assertThat(n.get(0).hours()).isEqualTo(2);                         // 2 e 6 na faixa 0-10
-        assertThat(n.get(1).hours()).isEqualTo(1);                         // 14 na faixa >= 10
+        // horas válidas do evento: índice 1 (acum 2), 3 (acum 6), 4 (acum 14). O índice 1 tem a hora 2 sem valor nas 4
+        // seguintes: sai (versão estrita) e conta em hoursWithoutValidNext4h. Índice 3: 8+0+0+0 = 8; índice 4: 0.
+        assertThat(n.get(0).hours()).isEqualTo(1);
+        assertThat(n.get(0).hoursWithoutValidNext4h()).isEqualTo(1);
+        assertThat(n.get(0).p50Mm()).isEqualTo(8.0);
+        assertThat(n.get(1).hours()).isEqualTo(1);
         assertThat(n.get(1).band()).isEqualTo(">=10");
-        // índice 1: horas 2..5 válidas = 4+8+0 = 12 (a 2 é inválida); índice 3: 8+0+0+0 = 8 -> P50 = 10
-        assertThat(n.get(0).p50Mm()).isEqualTo(10.0);
         assertThat(n.get(1).p50Mm()).isEqualTo(0.0);
     }
 
@@ -130,6 +131,20 @@ class RainTableCalculatorTest {
             assertThat(r.daysWithStrongHour()).isEqualTo(1);
             assertThat(r.daysWith24hAtLeastY()).isEqualTo(2);              // 12/03 e 13/03 (a soma de 24 h segue >= 80)
         });
+    }
+
+    @Test
+    void r60MovelPorDiaLocalExigeSeisPassosComValor() {
+        // 7 passos de 5 mm a partir de 12/03 02:10Z (23:10 local do dia 11): a janela de 6 passos passa de 25,15 em 03:00Z
+        // (00:00 local do dia 12) e em 03:10Z; um passo sem valor depois corta a janela seguinte
+        Instant t = Instant.parse("2024-03-12T02:00:00Z");
+        List<Step> steps = new ArrayList<>();
+        for (int k = 1; k <= 12; k++) steps.add(new Step(t.plus(Duration.ofMinutes(10L * k)), k <= 7 ? Double.valueOf(5.0) : k == 8 ? null : Double.valueOf(0.0)));
+        var d = RainTableCalculator.days(hours(0.0, 0.0), steps, CUTS, 80.0);
+        assertThat(d).singleElement().satisfies(r -> assertThat(r.daysWithR60Moving()).isEqualTo(1));   // só o dia 12
+        // 6 × 4 mm = 24 mm não liga
+        List<Step> fracos = steps.stream().map(s -> new Step(s.end(), s.mm() == null ? (Double) null : Double.valueOf(Math.min(s.mm(), 4.0)))).toList();
+        assertThat(RainTableCalculator.days(hours(0.0, 0.0), fracos, CUTS, 80.0).get(0).daysWithR60Moving()).isZero();
     }
 
     @Test

@@ -63,10 +63,12 @@ public final class RainTableCalculator {
     public record Accumulated(double xMm, double yMm, long events, double eventsPerYear, long reachY,
                               Double fractionReachY, Double hoursToYP25, Double hoursToYMedian, Double hoursToYP75) {}
 
+    /** {@code hours}: horas com as 4 seguintes válidas; {@code hoursWithoutValidNext4h}: horas fora por falta de hora. */
     public record Next4h(String band, double fromMm, Double toMm, long hours, double hoursPerYear, Double p50Mm,
-                         Double p90Mm) {}
+                         Double p90Mm, long hoursWithoutValidNext4h) {}
 
-    public record DayRow(int year, long validHours, long daysWithStrongHour, long daysWith24hAtLeastY) {}
+    public record DayRow(int year, long validHours, long daysWithStrongHour, long daysWithR60Moving,
+                         long daysWith24hAtLeastY) {}
 
     public record MonthRow(int month, long validHours, long hoursMedium, long hoursStrong, Double fractionMediumOrStrong,
                            Double hoursMediumOrStrongPerYear) {}
@@ -267,8 +269,9 @@ public final class RainTableCalculator {
     }
 
     /**
-     * Chuva das 4 h seguintes (soma das horas válidas de t+1 a t+4; nula se nenhuma é válida), nas horas válidas de
-     * dentro de evento, por faixa do acumulado do evento até t. {@code bands}: limites inferiores crescentes; a última
+     * Chuva das 4 h seguintes (soma de t+1 a t+4, só quando as 4 são válidas: versão estrita, onda 21), nas horas
+     * válidas de dentro de evento, por faixa do acumulado do evento até t. A hora com alguma das 4 seguintes sem valor
+     * fica fora e é contada em {@code hoursWithoutValidNext4h}. {@code bands}: limites inferiores crescentes; a última
      * faixa é aberta.
      */
     public static List<Next4h> next4h(List<Hour> hours, List<DetectedEvent> events, List<Double> bands) {
@@ -277,7 +280,7 @@ public final class RainTableCalculator {
 
     public static List<Next4h> next4h(List<Hour> hours, List<DetectedEvent> events, List<Double> bands, double years) {
         List<List<Double>> vals = new ArrayList<>();
-        long[] count = new long[bands.size()];
+        long[] count = new long[bands.size()], missing = new long[bands.size()];
         for (int b = 0; b < bands.size(); b++) vals.add(new ArrayList<>());
         for (DetectedEvent e : events) {
             double[] c = cumulative(hours, e);
@@ -285,16 +288,19 @@ public final class RainTableCalculator {
                 if (!hours.get(k).valid()) continue;
                 int b = band(bands, c[k - e.firstIndex()]);
                 if (b < 0) continue;
-                count[b]++;
                 double s = 0;
-                boolean any = false;
-                for (int j = k + 1; j <= k + 4 && j < hours.size(); j++) {
+                boolean all = k + 4 < hours.size();
+                for (int j = k + 1; all && j <= k + 4; j++) {
                     Double v = hours.get(j).mm();
-                    if (v == null) continue;
-                    s += v;
-                    any = true;
+                    if (v == null) all = false;
+                    else s += v;
                 }
-                if (any) vals.get(b).add(s);
+                if (!all) {
+                    missing[b]++;
+                    continue;
+                }
+                count[b]++;
+                vals.get(b).add(s);
             }
         }
         List<Next4h> out = new ArrayList<>();
@@ -302,7 +308,7 @@ public final class RainTableCalculator {
             Double to = b + 1 < bands.size() ? bands.get(b + 1) : null;
             String name = to == null ? ">=" + fmt(bands.get(b)) : fmt(bands.get(b)) + "-" + fmt(to);
             out.add(new Next4h(name, bands.get(b), to, count[b], round(count[b] / years, 3),
-                    round(quantile(vals.get(b), 0.5), 3), round(quantile(vals.get(b), 0.9), 3)));
+                    round(quantile(vals.get(b), 0.5), 3), round(quantile(vals.get(b), 0.9), 3), missing[b]));
         }
         return out;
     }
@@ -315,8 +321,31 @@ public final class RainTableCalculator {
 
     // ------------------------------------------------------------------------------------------------ dias e meses
 
-    /** Por ano local: dias com hora forte e dias com alguma soma de 24 h (horas válidas) ≥ y terminando no dia. */
+    /** Sem a série de 10 min: a coluna da R60 móvel fica zerada. */
     public static List<DayRow> days(List<Hour> hours, double[] cuts, double y) {
+        return days(hours, List.of(), cuts, y);
+    }
+
+    /**
+     * Por ano local: dias com hora forte, dias com a R60 em janela móvel (6 passos de 10 min seguidos, todos com valor,
+     * somando ≥ c3, dia local do fim da janela) e dias com alguma soma de 24 h (horas válidas) ≥ y terminando no dia.
+     * {@code steps}: passos de 10 min cujas janelas contam (fim dentro da janela da tabela).
+     */
+    public static List<DayRow> days(List<Hour> hours, List<Step> steps, double[] cuts, double y) {
+        Map<Integer, TreeSet<LocalDate>> r60 = new TreeMap<>();
+        for (int i = 5; i < steps.size(); i++) {
+            double sum = 0;
+            boolean ok = true;
+            for (int k = i - 5; k <= i && ok; k++) {
+                Double v = steps.get(k).mm();
+                ok = v != null && steps.get(k).end().equals(steps.get(i).end().minus(Duration.ofMinutes(10L * (i - k))));
+                if (ok) sum += v;
+            }
+            if (ok && sum >= cuts[2] - 1e-9) {
+                LocalDate d = steps.get(i).end().atZone(RECIFE).toLocalDate();
+                r60.computeIfAbsent(d.getYear(), k -> new TreeSet<>()).add(d);
+            }
+        }
         Map<Integer, Long> valid = new TreeMap<>();
         Map<Integer, TreeSet<LocalDate>> strong = new TreeMap<>(), wet24 = new TreeMap<>();
         double[] v = new double[hours.size()];
@@ -337,7 +366,8 @@ public final class RainTableCalculator {
         }
         List<DayRow> out = new ArrayList<>();
         for (int yr : strong.keySet()) {
-            out.add(new DayRow(yr, valid.getOrDefault(yr, 0L), strong.get(yr).size(), wet24.get(yr).size()));
+            out.add(new DayRow(yr, valid.getOrDefault(yr, 0L), strong.get(yr).size(),
+                    r60.getOrDefault(yr, new TreeSet<>()).size(), wet24.get(yr).size()));
         }
         return out;
     }
