@@ -71,9 +71,11 @@ public class RainTableServiceImpl implements RainTableService {
                     + "série igual à da tabela de eventos (72 h + dryGapHours antes, dryGapHours depois).",
             "acumulado: acumulado do evento até cada hora (hora inválida soma 0); eventos que chegam a X; fração que "
                     + "chega a Y; horas entre a hora que passa X e a que passa Y (P25, mediana, P75).",
-            "proximas4h: nas horas válidas de dentro de evento, soma das horas válidas de t+1 a t+4 (nula se nenhuma), "
-                    + "por faixa do acumulado do evento até t.",
-            "dias: por ano local, dias com alguma hora ≥ c3 e dias com alguma soma de 24 h (horas válidas) ≥ Y.",
+            "proximas4h: nas horas válidas de dentro de evento, soma de t+1 a t+4 só quando as 4 são válidas (versão "
+                    + "estrita); as horas com alguma das 4 sem valor saem e são contadas em hoursWithoutValidNext4h. Por "
+                    + "faixa do acumulado do evento até t.",
+            "dias: por ano local, dias com alguma hora ≥ c3, dias com a R60 em janela móvel (6 passos de 10 min seguidos, "
+                    + "todos com valor, somando ≥ c3) e dias com alguma soma de 24 h (horas válidas) ≥ Y.",
             "sazonalidade: horas MEDIA e FORTE por mês local; por ano = fração × horas nominais do mês.",
             "eventos: max60minMovelMm = maior soma de 6 passos seguidos de 10 min (todos com valor) com fim no evento; "
                     + "max10minMm = maior passo; classeInicio, horasAtePico e mmAntesDoPico pela série horária.");
@@ -110,7 +112,7 @@ public class RainTableServiceImpl implements RainTableService {
         List<RainTableDTO.DiasRow> dias = all || s == Section.DIAS ? new ArrayList<>() : null;
         List<RainTableDTO.SazonalidadeRow> saz = all || s == Section.SAZONALIDADE ? new ArrayList<>() : null;
         List<RainTableEventDTO> evs = all || s == Section.EVENTOS ? new ArrayList<>() : null;
-        boolean needSteps = evs != null || cls != null;
+        boolean needSteps = evs != null || cls != null || dias != null;
 
         Map<String, PointSeries> bySlug = new LinkedHashMap<>();
         for (FloodPoint pt : points) {
@@ -151,13 +153,15 @@ public class RainTableServiceImpl implements RainTableService {
             if (nx != null && years > 0) {
                 for (var r : RainTableCalculator.next4h(ps.hours(), inWindow, RainTableParams.NEXT4H_BANDS, years)) {
                     nx.add(new RainTableDTO.Proximas4hRow(slug, r.band(), r.fromMm(), r.toMm(), r.hours(),
-                            r.hoursPerYear(), r.p50Mm(), r.p90Mm()));
+                            r.hoursPerYear(), r.p50Mm(), r.p90Mm(), r.hoursWithoutValidNext4h()));
                 }
             }
             if (dias != null) {
-                for (var r : RainTableCalculator.days(w, p.cuts(), p.y())) {
+                List<Step> wSteps = ps.steps().stream().filter(st -> st.end().isAfter(ps.windowFirst().minus(HOUR))
+                        && !st.end().isAfter(ps.windowLast())).toList();
+                for (var r : RainTableCalculator.days(w, wSteps, p.cuts(), p.y())) {
                     dias.add(new RainTableDTO.DiasRow(slug, r.year(), r.validHours(), r.daysWithStrongHour(),
-                            r.daysWith24hAtLeastY(), p.y()));
+                            r.daysWithR60Moving(), r.daysWith24hAtLeastY(), p.y()));
                 }
             }
             if (saz != null) {
@@ -265,7 +269,9 @@ public class RainTableServiceImpl implements RainTableService {
             Instant b = a.atOffset(ZoneOffset.UTC).plusMonths(1).withDayOfMonth(1).toLocalDate().atStartOfDay()
                     .toInstant(ZoneOffset.UTC);
             if (b.isAfter(to)) b = to;
-            var blocks = tenMin.blocks(pt.getId(), a, b, TEN_MIN_MAX_KM, false);
+            // margem de 1 h depois do mês: o bloco longo que termina depois de b e começa antes também cobre os passos
+            // até b (sem ela, os passos do fim do mês perdiam parte do bloco; onda 21, conciliação com o banco)
+            var blocks = tenMin.blocks(pt.getId(), a, b.plus(HOUR), TEN_MIN_MAX_KM, false);
             var month = tenMin.monthStatus(blocks.stream().map(PointRain10MinRepository.Block::canonicalId).distinct()
                     .toList(), a, b);
             for (var s : PointRain10MinComposer.compose(blocks, month, a, b, PointRain10MinComposer.LiveFilter.NONE,

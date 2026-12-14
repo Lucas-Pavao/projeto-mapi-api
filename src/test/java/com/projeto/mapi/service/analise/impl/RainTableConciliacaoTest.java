@@ -11,6 +11,7 @@ import com.projeto.mapi.repository.analise.PointRain10MinRepository.Block;
 import com.projeto.mapi.repository.analise.PointRainRepository;
 import com.projeto.mapi.service.analise.RainEventParams;
 import com.projeto.mapi.service.analise.RainEventService;
+import com.projeto.mapi.service.analise.RainTableCalculator;
 import com.projeto.mapi.service.analise.RainTableParams;
 import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.Test;
@@ -75,6 +76,10 @@ class RainTableConciliacaoTest {
         String dir = System.getProperty("conciliacao.dir");
         Assumptions.assumeTrue(dir != null && !dir.isBlank(), "sem -Dconciliacao.dir: conciliação desligada");
         Path d = Path.of(dir);
+        if (System.getenv("MAPI_DB_PASS") != null && Boolean.getBoolean("conciliacao.banco")) {
+            run(d, bancoSoLeitura());
+            return;
+        }
 
         List<PointRainRepository.StoredHour> hours = new ArrayList<>();
         for (String[] c : csv(d.resolve("ibura_mp_hourly.csv.gz"))) {
@@ -105,9 +110,34 @@ class RainTableConciliacaoTest {
             return blocks.stream().filter(b -> b.ts().isAfter(f) && !b.ts().isAfter(t)).toList();
         });
         when(tm.monthStatus(anyList(), any(), any())).thenReturn(month);
+        run(d, new Repos(fp, pr, tm));
+    }
+
+    record Repos(FloodPointRepository fp, PointRainRepository pr, PointRain10MinRepository tm) {}
+
+    /**
+     * Os repositórios de verdade sobre o banco local, numa conexão só de leitura ({@code default_transaction_read_only}),
+     * sem subir o Spring (os coletores escreveriam no banco). Uso:
+     * {@code MAPI_DB_PASS=... ./mvnw test -Dtest=RainTableConciliacaoTest -Dconciliacao.dir=<pasta> -Dconciliacao.banco=true}.
+     */
+    static Repos bancoSoLeitura() {
+        var ds = new org.springframework.jdbc.datasource.DriverManagerDataSource(System.getProperty("conciliacao.url",
+                "jdbc:postgresql://127.0.0.1:5433/mapi_db?options=-c%20default_transaction_read_only=on"),
+                "mapi_user", System.getenv("MAPI_DB_PASS"));
+        var jdbc = new org.springframework.jdbc.core.JdbcTemplate(ds);
+        Map<String, Object> row = jdbc.queryForMap("SELECT id, name, latitude, longitude FROM flood_points WHERE slug = 'AV_RECIFE_IBURA'");
+        FloodPoint pt = FloodPoint.builder().slug("AV_RECIFE_IBURA").name((String) row.get("name"))
+                .latitude(((Number) row.get("latitude")).doubleValue()).longitude(((Number) row.get("longitude")).doubleValue()).build();
+        pt.setId(((Number) row.get("id")).longValue());
+        FloodPointRepository fp = mock(FloodPointRepository.class);
+        when(fp.findBySlug("AV_RECIFE_IBURA")).thenReturn(Optional.of(pt));
+        return new Repos(fp, new PointRainRepository(jdbc, new ObjectMapper()), new PointRain10MinRepository(jdbc));
+    }
+
+    static void run(Path d, Repos r0) throws Exception {
         IngestionProperties ip = new IngestionProperties();
         ip.setCodeVersion("conciliacao-onda21");
-        var service = new RainTableServiceImpl(fp, pr, tm, mock(RainEventService.class), ip);
+        var service = new RainTableServiceImpl(r0.fp(), r0.pr(), r0.tm(), mock(RainEventService.class), ip);
 
         ObjectMapper om = new ObjectMapper().registerModule(new JavaTimeModule())
                 .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS).enable(SerializationFeature.INDENT_OUTPUT);
@@ -135,6 +165,26 @@ class RainTableConciliacaoTest {
                 });
                 out.put(s.label() + "_datasetId", r.table().manifest().datasetId());
             }
+            // colunas novas dos eventos, pelo mesmo caminho da rota (série com margem e eventExtra)
+            var pe = new RainTableParams("AV_RECIFE_IBURA", from, to, RainEventParams.RainSource.CEMADEN_PED_MP, gap, 0.2,
+                    cuts, RainTableParams.DEFAULT_XS, RainTableParams.DEFAULT_Y, RainTableParams.Section.EVENTOS, "json");
+            var ps = service.series(pe, r0.fp().findBySlug("AV_RECIFE_IBURA").orElseThrow(), true);
+            List<Map<String, Object>> evs = new ArrayList<>();
+            for (var e : ps.events()) {
+                if (!e.endUtc().isAfter(from) || !e.startUtc().isBefore(to)) continue;
+                var x = RainTableCalculator.eventExtra(ps.hours(), ps.steps(), e, cuts);
+                Map<String, Object> m = new java.util.LinkedHashMap<>();
+                m.put("inicio", e.startUtc().plusSeconds(3600).toString());
+                m.put("fim", e.endUtc().toString());
+                m.put("total_mm", e.totalMm());
+                m.put("max60", x.max60minMovelMm());
+                m.put("max10", x.max10minMm());
+                m.put("classe_inicio", x.classeInicio());
+                m.put("horas_ate_pico", x.horasAtePico());
+                m.put("mm_antes_pico", x.mmAntesDoPico());
+                evs.add(m);
+            }
+            out.put("eventos", evs);
             Files.writeString(d.resolve("tabela_ibura_gap" + gap + sufixo + ".json"), om.writeValueAsString(out));
         }
     }
