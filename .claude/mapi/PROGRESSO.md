@@ -970,3 +970,14 @@ e ADR só em rascunho; o catálogo de alagamentos só confere (circular).
     não muda.
   - **Pendente:** rodar `scripts/onda21/extrair.sh` no notebook, que estava desligado em 14/12, 17:20 UTC.
 
+
+### Fase 3 — lacunas do feed ao vivo e acumulado em modo sombra (14/12/2026; api `onda21/dado-ao-vivo`)
+
+- **Lacunas:** `docs/estudos/chuva-acumulada/LACUNAS-FEED-AO-VIVO.md`.
+  - A perda é a mesma em 3 estações (363 a 366 h de ~810): causa comum ao coletor, não de estação.
+  - As 4 paradas da pilha registradas neste arquivo explicam de 130 a 154 h perdidas (a janela de ~24 h do espelho
+    recupera o resto). Sobram cerca de 130 h ou mais sem causa registrada.
+  - A PED preenche depois o histórico (806 a 811 h); o ao vivo não se recompõe.
+  - **Pendente:** `scripts/onda21/extrair.sh` no notebook (só leitura); correção só depois da medida e sem ir ao ar.
+- **Modo sombra:** `GET /api/admin/chuva-acumulada/ao-vivo` (ADMIN), acumulado do evento em curso por ponto, com
+  `acumuladoIncompleto`; hora faltante não vira zero; reaproveita o `RainTableCalculator`. Não grava e não muda o alerta.
