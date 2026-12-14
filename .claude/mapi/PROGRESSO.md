@@ -1035,7 +1035,7 @@ e ADR só em rascunho; o catálogo de alagamentos só confere (circular).
   - a emenda 2 registra a diferença medida entre a série da tela (api, sem QC) e a oficial (ia, com QC). Exemplos:
     R60 móvel 4,40 contra 4,41 dias por ano; 24/04/2026 com 89,0 contra 94,8 mm.
 - **Item 5, host** (api `onda21/host-2027`, `docs/estudos/chuva-acumulada/HOST-2027.md`):
-  - **Medido no notebook:** RAM 6,2 GiB no máximo; CPU média de 0,3 núcleo; banco 11,4 GiB, crescendo ~1,1 GB por mês.
+  - **Medido no notebook:** RAM 6,3 GiB no máximo; CPU ~0,03 núcleo em repouso; banco 11,4 GiB, crescendo ~1,1 GB por mês.
     O disco está a **91%**.
   - **Opções:** a máquina do MoDCS, ou a VM grátis da Oracle (2 OCPU e 12 GB, conferidos na página oficial; aguenta). O
     build ARM não foi testado.
