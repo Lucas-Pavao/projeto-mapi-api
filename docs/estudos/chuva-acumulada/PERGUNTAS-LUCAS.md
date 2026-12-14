@@ -1,7 +1,7 @@
 # Onda 21 — perguntas para o Lucas (chuva acumulada)
 
 - Data: 2026-12-14. **Respostas do Lucas de 14/12/2026** marcadas em cada item. Ficam em aberto: X e k com o Prof.
-  Paulo, o fim da resposta 4 (veio cortada), o host da api (item 6) e a pergunta nova do item 7.
+  Paulo e a pergunta nova do item 7. O host está em `HOST-2027.md` (branch `onda21/host-2027`).
 - Contexto: emenda 2 do `docs/PRE-REGISTRO-REGRA-SO-CHUVA-2027.md` e ADR 0051 (rascunhos, PR `onda21/emenda-2027`).
 - Números da série de Ibura de 01/09/2021 a 16/11/2026 (`MAIS_PROXIMA` com o QC da onda 20; ia
   `analysis/chuva-acumulada/saida/`).
@@ -63,9 +63,11 @@ As três estão na emenda 2, seção 5.
 
 ## 4. Portar o QC da onda 20 para o Java?
 
-**Resposta: a R-ACUM de 2027 é medida pelo pipeline da ia, depois do período.** A resposta chegou cortada em "com o
-código…". A emenda diz "com o código da tag congelada", **a confirmar**. Com isso o QC não precisa ser portado antes do
-congelamento.
+**Resposta: a R-ACUM de 2027 é medida pelo pipeline da ia, depois do período, com o código da tag
+`validacao-2027-congelada`, a mesma da R60.**
+
+- O QC não é portado para o Java.
+- A diferença entre a série da tela (api, sem QC) e a oficial (ia, com QC) está registrada na emenda 2, seção 2.
 
 
 - A rota da tabela e a R60 usam a série da API, sem o QC da onda 20 (ADRs 0041 a 0047, opção B do ADR 0041).
@@ -89,7 +91,8 @@ congelamento.
   - 99,2% das horas-estação perdidas caem em paradas da api de mais de 24 h;
   - a api ficou no ar em 23,8% das horas e, no ar, teve 98,7% de leitura;
   - não houve nenhum 429.
-  - **Pergunta que fica:** há um computador que fique ligado até a quadra chuvosa?
+  - **Resposta do Lucas (14/12):** ainda não há máquina. Requisitos, opções e proteções em `HOST-2027.md` (branch
+    `onda21/host-2027`).
 
 ## 7. Pergunta nova: o CKAN tem 0 dias a até 500 m de Ibura
 

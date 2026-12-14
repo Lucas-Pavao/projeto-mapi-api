@@ -47,7 +47,9 @@ Escolhas do Lucas de 14/12/2026, ainda em rascunho até o ok:
 
 - **Regra de decisão:** "R60 ou R-ACUM" como candidata única. Ela entra no lugar da R60 na seção 3 do pré-registro.
   Acertos e falsos alarmes de cada parte são relatados como descrição.
-- **Medida:** a R-ACUM de 2027 é medida pelo pipeline da ia (com o QC da onda 20), depois do período.
+- **Medida:** a R-ACUM de 2027 é medida pelo pipeline da ia (com o QC da onda 20), depois do período, com o código da
+  tag `validacao-2027-congelada`, a mesma da R60. O QC não é portado para o Java. A tela ao vivo usa a série da api, sem
+  o QC: a diferença medida está na emenda 2, seção 2.
 - **X e k (proposta, [fechar] com o Prof. Paulo):**
   - N_rel = 4,2 dias por ano, do CKAN a até 2 km de Ibura;
   - k = 2;

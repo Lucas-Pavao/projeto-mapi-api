@@ -131,7 +131,7 @@ A regra de decisão da seção 3, os números marcados [fechar], o período e as
 
 **Status: rascunho, aguardando ok do Lucas.** Não vale até o Lucas aprovar; se aprovada, entra antes do congelamento.
 Decisões do Lucas de 14/12/2026 já escritas abaixo: intervalo seco de 6 h, regra de decisão "R60 ou R-ACUM" e medida
-pelo pipeline da ia. X e k são proposta e dependem do Prof. Paulo [fechar].
+pelo pipeline da ia, com a tag `validacao-2027-congelada`. X e k são proposta e dependem do Prof. Paulo [fechar].
 Nenhum rótulo de 2027 foi lido. ADR: `docs/adr/0051-regra-de-acumulado-do-evento-r-acum.md` (proposto). Onda 21, fase 4.
 
 ### 1. Por que (declaração de contaminação)
@@ -158,10 +158,24 @@ Nenhum rótulo de 2027 foi lido. ADR: `docs/adr/0051-regra-de-acumulado-do-event
   (validação, seção 2).
 - **Quando se calcula:** depois do período, pelo **pipeline da ia** (`projeto-mapi-ai/analysis/chuva-acumulada/`, série
   `MAIS_PROXIMA` com o QC da onda 20). Decisão do Lucas, 14/12/2026.
-  - Com o código da tag congelada [confirmar: a resposta do Lucas chegou cortada neste ponto].
-  - A rota da api fica como conferência: sem o QC, ela dá 4,40 dias/ano na R60 móvel contra 4,41 da ia
-    (`docs/estudos/chuva-acumulada/CONCILIACAO-TABELA.md`, PR #122).
+  - Com o código da tag congelada `validacao-2027-congelada`, a mesma da R60 (`docs/estudos/validacao-2027/CONGELAMENTO-2027.md`).
+  - O QC da onda 20 **não** é portado para o Java.
   - Ao vivo, só em modo sombra (`GET /api/admin/chuva-acumulada/ao-vivo`, PR api #123).
+- **Duas séries, declaradas antes:** a tela ao vivo e a rota da tabela usam a série da api, **sem** o QC da onda 20. A
+  regra oficial usa a série da ia, **com** o QC. A diferença medida na conciliação de Ibura, de 01/09/2021 a 16/11/2026,
+  com intervalo seco de 3 h (`docs/estudos/chuva-acumulada/CONCILIACAO-TABELA.md`, seção 2, PR #122):
+
+| Número | ia, com QC (oficial) | api, sem QC (tela) | Diferença |
+|---|---:|---:|---:|
+| Horas válidas | 43.738 | 43.807 | +0,2% |
+| Eventos de 40 mm por ano | 11,62 | 11,41 | −1,9% |
+| R60 em janela móvel, dias por ano | 4,41 | 4,40 | −0,2% |
+| Evento de 24/04/2026, total | 94,8 mm | 89,0 mm | −6,1% |
+
+  - Das 78 grandezas conciliadas, 7 diferem mais de 5%. Nenhuma diferença vem do código da rota: todas vêm do QC ou de
+    contagem pequena.
+  - Por isso, em 2027, um acumulado mostrado na tela pode diferir do que a regra oficial mede depois. Vale o número da
+    ia. A diferença por evento é relatada, sem trocar o resultado.
 
 ### 3. Como X é fixado: pela frequência, sem rótulo
 
