@@ -1026,3 +1026,25 @@ e ADR só em rascunho; o catálogo de alagamentos só confere (circular).
 - **Regra de decisão: D1** ("R60 ou R-ACUM"). Acertos e falsos de cada parte são relatados como descrição.
 - **QC:** a R-ACUM de 2027 é medida pelo pipeline da ia, depois do período. O resto da resposta veio cortada.
 
+### Respostas do Lucas aos itens 4 e 5 (14/12/2026)
+
+- **Item 4, QC** (api `onda21/emenda-2027`):
+  - a R-ACUM de 2027 é medida pelo pipeline da ia, depois do período, com a tag `validacao-2027-congelada`, a mesma da
+    R60;
+  - o QC não é portado para o Java;
+  - a emenda 2 registra a diferença medida entre a série da tela (api, sem QC) e a oficial (ia, com QC). Exemplos:
+    R60 móvel 4,40 contra 4,41 dias por ano; 24/04/2026 com 89,0 contra 94,8 mm.
+- **Item 5, host** (api `onda21/host-2027`, `docs/estudos/chuva-acumulada/HOST-2027.md`):
+  - **Medido no notebook:** RAM 6,2 GiB no máximo; CPU média de 0,3 núcleo; banco 11,4 GiB, crescendo ~1,1 GB por mês.
+    O disco está a **91%**.
+  - **Opções:** a máquina do MoDCS, ou a VM grátis da Oracle (2 OCPU e 12 GB, conferidos na página oficial; aguenta). O
+    build ARM não foi testado.
+  - **Proteções em código, sem ir ao ar:**
+    - `scripts/host/vigia.sh` com timer do systemd: disco ≥ 90%, contêiner parado ou doente, e feed sem leitura nova
+      há mais de 60 min;
+    - rotação de logs no compose.
+  - **Testes:** `testar-vigia.sh`, 13 casos passando. Ensaio real só de leitura: avisou o disco.
+  - **Limite de 60 min:** zero disparos à toa de 08/11 a 14/12. Todo intervalo de mais de 60 min coincidiu com a api
+    fora.
+  - **Prazo:** tudo de pé até 31/01, e o congelamento em 15/03/2027.
+

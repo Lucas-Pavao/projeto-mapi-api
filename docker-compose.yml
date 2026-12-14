@@ -1,5 +1,14 @@
+# Rotação dos logs dos contêineres (onda 21, HOST-2027.md): sem isso o json-file cresce sem limite e ajuda a encher o
+# disco. 5 arquivos de 20 MB por contêiner.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "20m"
+    max-file: "5"
+
 services:
   postgres:
+    logging: *logging
     # Imagem fixa com TimescaleDB + PostGIS (ADR 0005): PG 16.15, TimescaleDB 2.30.2, PostGIS 3.6.4.
     # A imagem -ha guarda os dados em /home/postgres/pgdata (não em /var/lib/postgresql/data), por isso
     # usa um volume próprio. Desde 2026-11-08 (ADR 0020) o banco se chama mapi_db, no volume postgres_mapi_data.
@@ -28,6 +37,7 @@ services:
       retries: 5
 
   mapi-ai:
+    logging: *logging
     build:
       context: ../projeto-mapi-ai
       args:
@@ -57,6 +67,7 @@ services:
         condition: service_healthy
 
   mapi-api:
+    logging: *logging
     build:
       context: .
       args:
@@ -126,6 +137,7 @@ services:
         condition: service_started
 
   prometheus:
+    logging: *logging
     image: prom/prometheus:v2.55.1
     container_name: mapi-prometheus
     restart: unless-stopped
@@ -156,6 +168,7 @@ services:
         condition: service_healthy
 
   grafana:
+    logging: *logging
     image: grafana/grafana:11.3.1
     container_name: mapi-grafana
     restart: unless-stopped
@@ -234,6 +247,7 @@ services:
         condition: service_healthy
 
   mapi-front:
+    logging: *logging
     build:
       context: ../projeto-mapi-front
       # Vite embute VITE_* no bundle em tempo de BUILD, não de execução — por isso são build
