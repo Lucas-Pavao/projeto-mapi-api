@@ -32,26 +32,26 @@ de estação. Isso enfraquece as hipóteses de estação calada e de quarentena 
 
 | # | Hipótese | Evidência até agora | Peso |
 |---|---|---|---|
-| a | Pilha parada (notebook desligado ou suspenso) por mais de ~24 h | 4 paradas registradas no PROGRESSO (tabela abaixo) | explica 130 a 154 das ~365 h |
+| a | Pilha parada (notebook desligado ou suspenso) por mais de ~24 h | 4 paradas registradas no PROGRESSO (tabela abaixo) | explica ~153 das ~365 h |
 | b | Leitura atrasada ou fora de ordem, pulada pela marca | nenhuma ainda; o código permite | a medir |
 | c | Quarentena ou `live_qc_drop` | a perda é igual em 3 estações, o que não combina com QC por estação | baixo |
 | d | O espelho não tem a leitura | a medir (duas fotos do espelho contra o banco) | a medir |
 | e | Limite de requisições da APAC | sem registro de 429 no PROGRESSO; a medir nos logs | a medir |
 | f | Agendador preso (uma thread) | 09:03–09:26 de 10/12 (corrigido no PR #106); parada curta é recuperada pela janela | ≈ 0 h perdidas |
 
-Paradas registradas (fonte: `.claude/mapi/PROGRESSO.md`, operações de 29/11, 30/11, 01/12 e 05/12, e validação de 10/12):
+Paradas registradas (fonte: `.claude/mapi/PROGRESSO.md`, operações de 29/11, 30/11, 01/12 e 05/12, e validação de 10/12; início da primeira em `docs/estudos/validacao-2027/CONGELAMENTO-2027.md`):
 
 | Parada | Duração | Perdido pelo feed (duração − ~24 h) |
 |---|---:|---:|
-| 24/11 (início não registrado) a 28/11 12h UTC | 84 a 108 h | 60 a 84 h |
+| ~24/11 01h a 28/11 12h UTC | ~107 h | ~83 h |
 | 28/11 16h31 a 29/11 19h47 UTC | 27,3 h | 3,3 h |
 | 30/11 23h47 a 01/12 11h29 UTC | 11,7 h | 0 h |
 | 01/12 18h53 a 05/12 ~14h UTC | 91,1 h | 67,1 h |
 | 30/11 13h09 a 13h12 e 10/12 09h45 a 10h18 UTC | < 1 h | 0 h |
-| **Total** | **215 a 239 h** | **130 a 154 h** |
+| **Total** | **~238 h** | **~153 h** |
 
-Leitura: as paradas registradas explicam de 36% a 42% das horas perdidas. Se o espelho guardar menos de 24 h, explicam
-até 65% (215 a 239 de ~365 h). Sobram, no mínimo, cerca de 130 h sem causa registrada. Pode ser parada não registrada
+Leitura: as paradas registradas explicam cerca de 42% das horas perdidas (~153 de ~365 h). Se o espelho guardar menos
+de 24 h, explicam até 65% (~238 h). Sobram, no mínimo, cerca de 130 h sem causa registrada. Pode ser parada não registrada
 (antes de 24/11 o PROGRESSO não anota operação) ou a hipótese b.
 
 **A PED preenche depois?** Sim. A carga periódica da PED (ADR 0021, emenda de 16/11) relê até 30 dias, e a PED tem 806 a

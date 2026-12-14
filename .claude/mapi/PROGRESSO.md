@@ -975,9 +975,27 @@ e ADR só em rascunho; o catálogo de alagamentos só confere (circular).
 
 - **Lacunas:** `docs/estudos/chuva-acumulada/LACUNAS-FEED-AO-VIVO.md`.
   - A perda é a mesma em 3 estações (363 a 366 h de ~810): causa comum ao coletor, não de estação.
-  - As 4 paradas da pilha registradas neste arquivo explicam de 130 a 154 h perdidas (a janela de ~24 h do espelho
+  - As 4 paradas da pilha registradas neste arquivo explicam ~153 h perdidas (a janela de ~24 h do espelho
     recupera o resto). Sobram cerca de 130 h ou mais sem causa registrada.
   - A PED preenche depois o histórico (806 a 811 h); o ao vivo não se recompõe.
   - **Pendente:** `scripts/onda21/extrair.sh` no notebook (só leitura); correção só depois da medida e sem ir ao ar.
 - **Modo sombra:** `GET /api/admin/chuva-acumulada/ao-vivo` (ADMIN), acumulado do evento em curso por ponto, com
   `acumuladoIncompleto`; hora faltante não vira zero; reaproveita o `RainTableCalculator`. Não grava e não muda o alerta.
+
+### Fase 4 — emenda 2027 com a R-ACUM (14/12/2026; api `onda21/emenda-2027`, PR #124, rascunho)
+
+- **Aguardando ok do Lucas:** ADR 0051 (proposto) e Emenda 2 do `docs/PRE-REGISTRO-REGRA-SO-CHUVA-2027.md`.
+  - R-ACUM: ALERTA quando o acumulado do evento em curso passa X; hora faltante nunca vira zero.
+  - X pela frequência: menor X com dias por ano ≤ k × N_rel (ia `analysis/chuva-acumulada/saida/curva_x.csv`).
+  - Três regras de decisão (D1 a D3) para o Lucas escolher.
+- Controles negativos (133 dias de 15 a 40 mm, intervalo de 6 h): R60 móvel liga em 2,3%; R-ACUM em 19,5% (40 mm) e
+  8,3% (80 mm) (`controles_negativos.csv`).
+- Perguntas: `docs/estudos/chuva-acumulada/PERGUNTAS-LUCAS.md` (intervalo seco, X e k, regra de decisão, QC em Java,
+  prazo até 15/02/2027).
+
+### Fase 5 — veredito do rain_v2 (14/12/2026; api `onda21/docs`, PR #125)
+
+- `docs/estudos/rain-v2/VEREDITO-RAIN-V2.md`: quantidade passou (ganho de pinball de 0,39 a 0,41 sobre a persistência);
+  aviso de pico falhou (0 de 129 ATENÇÃO; limiar de chuva forte 0,000108, 43.566 falsos). A frase "4 de 4 eventos fortes
+  avisados com 60 min" não deve ser relatada (fonte: ia `reports/rain_v2/teste.json`).
+- ESTADO-ATUAL, COMO-FUNCIONA e INVENTARIO-DOCS atualizados em poucas linhas.
