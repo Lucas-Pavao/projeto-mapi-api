@@ -35,6 +35,8 @@
 
 As três estão na emenda 2, seção 5.
 
+- Atenção: a linha de base "chuva em 6 h ≥ 25 mm" da validação também liga nos 5 dias de alagamento (15,6 dias por ano,
+  intervalo seco de 3 h; `regras_gap3.csv`, circular). A R-ACUM só vale a pena se ganhar dela também.
 - **Recomendação: D1 (CSI pareado, empate fica com a R60).** É a mesma forma da regra que já decide R60 contra o
   alerta único, e não soma falsos alarmes. D2 favorece POD; D3 aceita mais falso alarme.
 
