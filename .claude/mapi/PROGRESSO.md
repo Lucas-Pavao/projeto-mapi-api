@@ -36,6 +36,7 @@ Uma linha por onda; o detalhe fica na seção indicada, mais abaixo. O estado de
 ## Decisões tomadas (não reabrir sem motivo novo)
 | Data | Decisão | ADR | Quem decidiu |
 |---|---|---|---|
+| 2026-12-14 | rain_v2: emenda 1 aprovada (CQR por regime, duas estratégias de peso de classe, Platt, antecedência em dois grupos); a v2.1 também falhou fora do bloco e o teste de 2026 foi aberto uma vez com ela | 0049 | Lucas |
 | 2026-12-13 | Pré-registro do rain_v2 aprovado; antecedência e cobertura em ≥ 10 mm/h (2 chuvas fortes no treino); cobertura só nas linhas com chuva; métricas por estação do alvo | 0049 | Lucas |
 | 2026-12-13 | Radar R1.5: critério do pré-registro aprovado como proposto (3 × 3: Spearman ≥ 0,4 com IC > 0, POD ≥ 0,5 e FAR ≤ 0,5 em 5 mm/h; mínimo 30 pares em 5 eventos) | 0050 | Lucas |
 | 2026-12-13 | rain_v2: a calibração (isotônica) é feita fora da amostra em blocos de tempo dentro do treino (14/03/2024 a 30/09/2025); out–dez/2025 fica só como conferência, porque não tem evento de 10 mm/h nem de chuva forte em Ibura | 0049 | Lucas |
@@ -936,3 +937,16 @@ fases 1 e 2 primeiro; depois 3 → 4 → 6 → 7 → 8 → 9 → 10, com a 5 em 
   - **Carga concluída** em 14/12/2026 às 13:43 UTC: 3.728 rodadas OK (298.240 linhas, todas com 80) e 293 fora do
     arquivo (06Z e 18Z de 14/03 a 09/08/2024). As 4 rodadas por dia existem desde 10/08/2024. Ritmo de volta ao
     padrão (120 por volta, 28 s). O dado está pronto para a fase seguinte do rain_v2.
+
+### Fases 6 a 8 — rótulos, bases, treino e teste do rain_v2 (13–14/12/2026; branch `claude/project-thread-03xkm2`)
+
+- Fase 6 (ADR 0049): rótulos MAIS_PROXIMA com o QC da fase 4 e bases avaliadas (ia `reports/rain_v2/RELATORIO-FASE6.md`).
+  Radar R1.5 não passa (ADR 0050); a trilha do radar para.
+- Fase 7: pré-registro aprovado (f94f81f), com as três mudanças da seção 7.
+- Fase 8: a rain_v2.0 falhou fora do bloco (cobertura 0,61–0,63; BSS de 10 mm/h < 0). O Lucas não abriu o teste e aprovou a
+  emenda 1 (1c23746). A v2.1 subiu a cobertura para 0,66–0,68 e também falhou (ia PR #47).
+- Teste de 2026, aberto uma vez com a v2.1 (registro d5d01dc antes, resultado 10d9355; ia PR #48): passa no pinball
+  (0,39–0,41, IC > 0) e no BSS de 1 a 4 h; não passa na cobertura (0,63–0,69) nem nos eventos de 0 a 1 h (antecedência
+  mediana 0 min; limiar de aviso degenerado em chuva forte). Parte do BSS vem da climatologia de 2024–2025 mal ajustada
+  a 2026. Detalhe: `docs/estudos/rain-v2/RESULTADO-RAIN-V2-TESTE.md`.
+- Pendente: o Lucas decidir o que vai para o modo sombra.
