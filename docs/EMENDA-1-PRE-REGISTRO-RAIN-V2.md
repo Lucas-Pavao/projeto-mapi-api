@@ -1,4 +1,6 @@
-# Emenda 1 ao pré-registro do rain_v2 (proposta; espera o ok do Lucas)
+# Emenda 1 ao pré-registro do rain_v2
+
+- Status: **aprovada pelo Lucas em 2026-12-14**. Fixada neste commit, antes do treino da `rain_v2.1`.
 
 - Data: 2026-12-14
 - Pré-registro original: `docs/PRE-REGISTRO-RAIN-V2.md` (api f94f81f). Ele não é apagado. O que esta emenda muda vale
