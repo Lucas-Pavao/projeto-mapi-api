@@ -29,8 +29,10 @@
 2. **Duas estratégias de desbalanceamento por classificador** (skill `mapi-ml-pipeline`, seção 5).
    - As duas são `scale_pos_weight` = 1 e `scale_pos_weight` = negativos ÷ positivos.
    - Fica a de menor Brier fora do bloco. No empate, com o IC do bootstrap contendo 0, fica a sem peso.
-3. **Calibração de Platt no lugar da isotônica** quando o limiar tem menos de 50 positivos no treino, como no rain_v3
-   (ADR 0028). Isso evita os degraus. Os limiares 10 mm/h e 25,15 mm/h caem nessa regra.
+3. **Calibração de Platt no lugar da isotônica, em todos os limiares.**
+   - No treino há poucos positivos: 183 linhas em 5,4 mm/10 min, 229 em 10 mm/h e 8 em 25,15 mm/h (fase 6). Com tão
+     poucos, a isotônica dá degraus, e a curva de Platt é contínua.
+   - O plano pedia isotônica. Esta é a mudança que mais se afasta dele.
 4. **A antecedência em 10 mm/h é relatada em dois grupos:** eventos que começam com o ponto seco e eventos que começam
    já chovendo.
    - **O critério não muda.** Ele vale para os 33 eventos juntos, como foi aprovado.
