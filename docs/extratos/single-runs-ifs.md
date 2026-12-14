@@ -1,9 +1,14 @@
 # Rodadas avulsas do ECMWF IFS 9 km: relatório da carga (V57, ADR 0048)
 
-- Situação: **parcial**. A carga começou em 12/12/2026 às 16:53 UTC, com a janela de 12 h (V57).
-- A V58 alarga a janela para 16 h e apaga as rodadas OK, que são pedidas de novo (seção 3). Desde 13/12/2026, cada rodada
-  pede uma coordenada por célula (3 em vez de 5), com 120 rodadas por hora (ADR 0048, Ritmo). Refazer as tabelas abaixo
-  quando a carga terminar.
+- Situação: **completa** em 14/12/2026 às 13:43 UTC. Tabelas finais na seção 5, com `relatorio.sql` rodado às 13:45 UTC
+  (api `be992e0`).
+- Histórico da carga:
+  - começou em 12/12/2026 às 16:53 UTC, com a janela de 12 h (V57);
+  - recomeçou em 13/12 às 02:34 UTC com a V58, que alarga a janela para 16 h e apaga as rodadas OK para pedi-las de
+    novo (seção 3);
+  - a partir de 13/12 às 10:02 UTC, uma coordenada por célula (3 em vez de 5) e 120 rodadas por hora (ADR 0048, Ritmo);
+  - as últimas 545 rodadas vieram numa volta só, em 14/12 das 12:52 às 13:43 UTC, com 5 s de pausa. A cota do dia
+    comportava: cerca de 6.500 chamadas no dia, contando essa volta.
 - Para refazer: `docker exec -i mapi-db psql -U mapi_user -d mapi_db < scripts/single-runs/relatorio.sql`.
 - Fonte dos dados: Single Runs API do Open-Meteo, modelo `ecmwf_ifs`, 5 pontos ativos. O bruto de cada resposta está
   em `raw_observation`, com a chave `single_run|ecmwf_ifs|<início>`.
@@ -32,7 +37,7 @@ Fonte: `SELECT run_init_utc, status, rows_inserted FROM open_meteo_single_run OR
 ## 2. Conferência com a rodada gravada ao vivo
 
 Comparei a rodada de 12/12/2026 06Z da Single Runs API com a mesma rodada que a coleta ao vivo (produto `run`) gravou:
-- 55 horas em comum, com chuva e CAPE iguais nas 55 (maior diferença na chuva: 0 mm);
+- 55 linhas em comum (11 horas × 5 pontos), com chuva e CAPE iguais nas 55 (maior diferença na chuva: 0 mm);
 - a hora que falta, 15:00, a coleta ao vivo não gravou porque buscou às 15:00, quando essa hora já tinha passado;
 - a coleta ao vivo marcou a publicação às 12:00:27 pelo meta.json; a carga avulsa marca 14:00 (início + 8 h).
 
@@ -59,8 +64,8 @@ Consultei 5 rodadas com 1 ponto em 12/12/2026, antes de a carga chegar a elas (`
 | 01/03/2025 18Z | disponível |
 
 - Até pelo menos junho de 2024, o arquivo do IFS 9 km tem só as rodadas de 00Z e 12Z. Em 01/11/2024 a de 06Z já existe.
-- A data exata em que as 4 rodadas por dia começam vai sair da tabela 1 do relatório (rodadas por mês), quando a carga
-  passar por 2024.
+- Pela carga completa (seção 5), a última rodada fora do arquivo é a de 09/08/2024 06Z. O primeiro dia com as 4 rodadas
+  é 10/08/2024.
 - Nesses meses, a rodada que vale num instante t pode ter até 12 h de idade, e não 6 h. A janela gravada, de início
   + 8 h a início + 20 h (ADR 0048), **não cobre** as 4 horas à frente em todo instante.
   - Exemplo: a rodada de 00Z é publicada às 08Z e guardada até 20Z; a de 12Z só é publicada às 20Z.
@@ -72,24 +77,72 @@ Consultei 5 rodadas com 1 ponto em 12/12/2026, antes de a carga chegar a elas (`
   - Decisão (Lucas, 13/12/2026): alargar a janela para 16 h, de início + 8 h a início + 24 h (V58). Ela cobre as
     rodadas de 12 em 12 h e uma rodada faltando no período de 6 em 6 h, sem custo extra de chamadas.
   - As respostas da V57 pediram só 21 horas (0 a 20), então a V58 apaga as rodadas OK e elas são pedidas de novo.
-- Cada rodada que falta gasta 5 chamadas da cota e fica registrada como INDISPONIVEL, com o motivo devolvido pela API.
+- Cada rodada que falta gasta uma chamada por coordenada pedida (5 até 13/12/2026, 3 depois) e fica registrada como
+  INDISPONIVEL, com o motivo devolvido pela API.
 
 ## 4. Atraso de publicação
 
-A medida é do meta.json do `ecmwf_ifs`, em 22 rodadas gravadas ao vivo de 22/11 a 12/12/2026:
+A medida é do meta.json do `ecmwf_ifs`, em 28 rodadas gravadas ao vivo de 22/11/2026 06Z a 14/12/2026 00Z:
 
 | Mínimo | Mediana | p90 | Máximo |
 |---|---|---|---|
-| 5h59 | 6h09 | 6h40 | 6h55 |
+| 5h56 | 6h09 | 6h40 | 6h55 |
+
+Na primeira versão deste relatório (22 rodadas, até 12/12/2026), o mínimo era 5h59; os outros valores não mudaram.
 
 Margem usada: 8 h. Fonte: seção 4 de `scripts/single-runs/relatorio.sql`.
 
-No período, a coleta ao vivo gravou só 22 rodadas das cerca de 80 possíveis (4 por dia em 20 dias). Nos dias em que a
-API esteve fora do ar, não houve coleta. Por isso a medida do atraso usa poucas rodadas, mas o maior atraso observado
+No período, a coleta ao vivo gravou só 28 rodadas das cerca de 90 possíveis (4 por dia em 22 dias). Nos dias em que a
+API esteve fora do ar, não houve coleta [sem fonte: a lista dos dias fora do ar não foi levantada]. Por isso a medida do atraso usa poucas rodadas, mas o maior atraso observado
 fica bem abaixo da margem.
 
-## 5. A completar quando a carga terminar
+## 5. Resultado da carga
 
-- Rodadas por mês: esperadas, OK, fora do arquivo e não pedidas (seção 1 do relatório).
-- Lista das lacunas (seção 2).
-- Total de linhas e de células (seção 3).
+Fonte: `scripts/single-runs/relatorio.sql`, rodado em 14/12/2026 às 13:45 UTC.
+
+### 5.1 Rodadas por mês (seção 1 do relatório)
+
+| Mês | Esperadas | OK | Fora do arquivo | Não pedidas |
+|---|---|---|---|---|
+| 2024-03 (desde o dia 14) | 72 | 36 | 36 | 0 |
+| 2024-04 | 120 | 60 | 60 | 0 |
+| 2024-05 | 124 | 62 | 62 | 0 |
+| 2024-06 | 120 | 60 | 60 | 0 |
+| 2024-07 | 124 | 62 | 62 | 0 |
+| 2024-08 | 124 | 111 | 13 | 0 |
+| 2024-09 a 2026-11 | 4 por dia | todas | 0 | 0 |
+| 2026-12 (até 14/12 00Z) | 53 | 53 | 0 | 0 |
+| **Total** | **4.021** | **3.728** | **293** | **0** |
+
+### 5.2 Lacunas (seção 2 do relatório)
+
+São 293 rodadas, todas com o motivo "The requested model run is not available". Em faixas contínuas:
+
+| Hora da rodada | De | Até | Rodadas |
+|---|---|---|---|
+| 06Z | 14/03/2024 | 06/08/2024 | 146 |
+| 06Z | 08/08/2024 | 09/08/2024 | 2 (a de 07/08/2024 06Z existe) |
+| 18Z | 14/03/2024 | 05/08/2024 | 145 |
+| 00Z e 12Z | nenhuma lacuna | | 0 |
+
+- Até 05/08/2024, o arquivo tem só as rodadas de 00Z e 12Z. As 4 rodadas por dia valem a partir de 10/08/2024.
+- Com a janela de 16 h (V58), esse trecho tem as 4 horas à frente em todo instante (seção 3).
+
+### 5.3 Linhas (seção 3 do relatório)
+
+- `rows_inserted = 80` em todas as 3.728 rodadas OK (5 pontos × 16 horas).
+- `open_meteo_model_hour`, produto `single_run`: 298.240 linhas (3.728 × 80), 5 pontos e 3 células, com horas de
+  14/03/2024 09:00 a 15/12/2026 00:00 UTC.
+- O ADR 0048 esperava 4.016 rodadas e cerca de 321 mil linhas se o arquivo estivesse completo. A diferença vem das 293
+  rodadas fora do arquivo.
+
+### 5.4 Voltas (seção 5 do relatório)
+
+- Das 04:06 às 12:03 UTC de 14/12, 8 voltas seguidas de 120 rodadas OK, de 56 a 59 min cada.
+- A volta final, das 12:52 às 13:43 UTC, teve 545 rodadas pedidas e 545 OK.
+- A volta das 12:06 UTC ficou como RUNNING, sem fim registrado, porque a api foi recriada às 12:47 para a volta final.
+  As rodadas que ela gravou estão nas tabelas acima.
+- Falhas durante a carga, todas retomadas na volta seguinte:
+  - 13/12 03:38 UTC: "HTTP connect timed out";
+  - 14/12 00:06 UTC: "Request timed out".
+- Não houve 429. Em 14/12, a volta das 01:06 UTC passou de 60 min, e a das 02:06 foi pulada.
