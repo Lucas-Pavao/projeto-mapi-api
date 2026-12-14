@@ -923,8 +923,7 @@ fases 1 e 2 primeiro; depois 3 → 4 → 6 → 7 → 8 → 9 → 10, com a 5 em 
 - **Quebras de série registradas:** até 12/11/2024 o arquivo traz hindcast do 49r1; o 50r1 começa em 12/05/2026.
 - **Achado:** os 5 pontos caem em 3 células do IFS (Ibura e Imbiribeira juntas; CIN e Derby juntas).
 - **Fora:** grade 3 × 3, por custo (9 vezes as chamadas) e por exigir mudar a chave da tabela.
-- **Relatório:** `scripts/single-runs/relatorio.sql` e `docs/extratos/single-runs-ifs.md` (parcial até a carga
-  terminar).
+- **Relatório:** `scripts/single-runs/relatorio.sql` e `docs/extratos/single-runs-ifs.md` (completo).
 - **Implantado** em 12/12/2026 às 16:49 UTC (api `a51389a`, ia `31c4266`; V57 aplicada). A primeira volta começou às
   16:53, com 4.014 rodadas a pedir.
   - A rodada de 12/12 06Z bate com a mesma rodada gravada ao vivo: 55 horas, chuva e CAPE iguais.
@@ -934,3 +933,6 @@ fases 1 e 2 primeiro; depois 3 → 4 → 6 → 7 → 8 → 9 → 10, com a 5 em 
     (V58): as rodadas OK são pedidas de novo, e a carga recomeçou em 13/12 às 02:34 UTC.
   - 13/12/2026: uma coordenada por célula (3 em vez de 5 chamadas por rodada) e 120 rodadas por volta, ~8.640 chamadas
     por dia. Pontos na mesma célula têm chuva e CAPE iguais em 3.392 horas (conferido no banco).
+  - **Carga concluída** em 14/12/2026 às 13:43 UTC: 3.728 rodadas OK (298.240 linhas, todas com 80) e 293 fora do
+    arquivo (06Z e 18Z de 14/03 a 09/08/2024). As 4 rodadas por dia existem desde 10/08/2024. Ritmo de volta ao
+    padrão (120 por volta, 28 s). O dado está pronto para a fase seguinte do rain_v2.

@@ -91,6 +91,8 @@ Opção A.
 
 - Esperado, se o arquivo estiver completo: 4.016 rodadas e cerca de 321 mil linhas (4.016 × 5 pontos × 16 horas). O
   relatório da carga, com rodadas por mês, lacunas e atraso, fica em `docs/extratos/single-runs-ifs.md`.
+  - Resultado (14/12/2026): 3.728 rodadas OK e 298.240 linhas. As 293 restantes estão fora do arquivo: são as de 06Z e
+    18Z de 14/03 a 09/08/2024.
 - A comparação do rain_v2 com o IFS bruto precisa separar três trechos: até 12/11/2024 (hindcast), de lá até
   12/05/2026 (49r1) e depois (50r1).
 - Pontos na mesma célula recebem a mesma previsão: o IFS não distingue Ibura de Imbiribeira.
