@@ -56,8 +56,8 @@ As três estão na emenda 2, seção 5.
 
 ## 6. Fora da emenda
 
-- **06/02/2025:** a referência diz 128,6 mm em 24 h; a fase 0 dá 120,2 mm (só Imbiribeira, 144 leituras, igual com e
-  sem QC; nenhuma janela de 24 h com fim entre 10h e 21h UTC chega a 128,6). De onde veio o 128,6?
+- ~~06/02/2025: de onde veio o 128,6 mm?~~ Respondido em 14/12 no PR #122: os totais de referência usam uma janela de
+  25 h (`RESULTADO-FASES-0-1.md`).
 - **Feed ao vivo:** as paradas registradas da pilha no notebook explicam parte das ~45% de horas sem feed ao vivo
   (`docs/estudos/chuva-acumulada/LACUNAS-FEED-AO-VIVO.md`, PR #123). Durante 2027, cada parada vira "não avaliado".
   Vale manter a pilha num computador que não desliga?
