@@ -996,9 +996,9 @@ e ADR só em rascunho; o catálogo de alagamentos só confere (circular).
 - **Modo sombra:** `GET /api/admin/chuva-acumulada/ao-vivo` (ADMIN), acumulado do evento em curso por ponto, com
   `acumuladoIncompleto`; hora faltante não vira zero; reaproveita o `RainTableCalculator`. Não grava e não muda o alerta.
 
-### Fase 4 — emenda 2027 com a R-ACUM (14/12/2026; api `onda21/emenda-2027`, PR #124, rascunho)
+### Fase 4 — emenda 2027 com a R-ACUM (14/12/2026; api `onda21/emenda-2027`, PR #124, aprovada)
 
-- **Aguardando ok do Lucas:** ADR 0051 (proposto) e Emenda 2 do `docs/PRE-REGISTRO-REGRA-SO-CHUVA-2027.md`.
+- **Aprovados pelo Lucas em 14/12/2026 (merge do #124):** ADR 0051 e Emenda 2 do `docs/PRE-REGISTRO-REGRA-SO-CHUVA-2027.md`. X e k seguem [fechar] com o Prof. Paulo.
   - R-ACUM: ALERTA quando o acumulado do evento em curso passa X; hora faltante nunca vira zero.
   - X pela frequência: menor X com dias por ano ≤ k × N_rel (ia `analysis/chuva-acumulada/saida/curva_x.csv`).
   - Três regras de decisão (D1 a D3) para o Lucas escolher.
@@ -1051,4 +1051,15 @@ e ADR só em rascunho; o catálogo de alagamentos só confere (circular).
   - **Limite de 60 min:** zero disparos à toa de 08/11 a 14/12. Todo intervalo de mais de 60 min coincidiu com a api
     fora.
   - **Prazo:** tudo de pé até 31/01, e o congelamento em 15/03/2027.
+
+### Merges (14/12/2026, pedido do Lucas: "pode fazer o merge dos PRs na ordem")
+
+- **api, na main e nesta ordem:** #122 (8ef30b0), #123 (02c8cdc), #124 (8592402), #125 (219e772) e #126.
+  - O #123 e o #126 tiveram a base trocada para a main.
+  - Cada um recebeu a main antes do merge, e o CI (Build & Test) passou nos quatro primeiros.
+- **ia:** #49.
+- **Status:** a emenda 2 e o ADR 0051 passaram a "aprovado" antes do merge do #124. X e k continuam [fechar].
+- **Fica de fora, sem implante:** nada foi reimplantado. A pilha do notebook segue com as imagens de antes.
+  - A rota `/tabela`, o acumulado ao vivo e a rotação de logs entram no próximo `scripts/implantar.sh`.
+  - Esse implante não foi feito: decisão do Lucas.
 
