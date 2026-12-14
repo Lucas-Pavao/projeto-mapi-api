@@ -40,9 +40,34 @@ alternativa, e não como candidata única.
 
 ## Decisão
 
-Proposta: registrar a R-ACUM como **terceira candidata** do pré-registro da regra só de chuva, com X fixado pela
-frequência (opção C), na Emenda 2 datada de 14/12/2026. A regra de decisão entre R60 e R-ACUM fica para o Lucas escolher
-entre as 3 escritas na emenda. Nada muda no ar.
+Proposta: registrar a R-ACUM com X fixado pela frequência (opção C), na Emenda 2 datada de 14/12/2026. Ela entra na
+validação dentro da candidata única "R60 ou R-ACUM", da opção D. Nada muda no ar.
+
+Escolhas do Lucas de 14/12/2026, ainda em rascunho até o ok:
+
+- **Regra de decisão:** "R60 ou R-ACUM" como candidata única. Ela entra no lugar da R60 na seção 3 do pré-registro.
+  Acertos e falsos alarmes de cada parte são relatados como descrição.
+- **Medida:** a R-ACUM de 2027 é medida pelo pipeline da ia (com o QC da onda 20), depois do período.
+- **X e k (proposta, [fechar] com o Prof. Paulo):**
+  - N_rel = 4,2 dias por ano, do CKAN a até 2 km de Ibura;
+  - k = 2;
+  - com G = 6 h, isso dá **X = 90 mm**, ou 8,2 dias por ano.
+
+### Intervalo seco G = 6 h: justificativa física
+
+- **O teste de 30% do ADR 0017 falhou.** A taxa de chegada de eventos cai 52% de 3 para 12 h, de 332,3 para 159,3 eventos
+  por ano (ia `analysis/chuva-acumulada/saida/teste_adr0017.json`). Pela regra do ADR 0017, o intervalo precisa de
+  justificativa física.
+- **Justificativa (decisão do Lucas, 14/12/2026):** 6 h é da ordem do tempo de esvaziamento da galeria e do canal entre
+  duas chuvas.
+  - Chuva que volta antes disso cai sobre a rede ainda cheia e soma no mesmo evento.
+  - Chuva que volta depois encontra a rede vazia.
+  - No Ibura, o canal tem saída controlada pela maré. Meia maré semidiurna (M2, 12,42 h) dura cerca de 6,2 h, o que dá a
+    mesma ordem de grandeza.
+- **O tempo de esvaziamento medido** da galeria e do canal do Ibura continua [sem fonte]. Se aparecer um valor com fonte
+  longe de 6 h, a decisão é reaberta (ver abaixo).
+- **3 h e 12 h ficam como sensibilidade relatada, sem decidir.** Com 12 h, por exemplo, X = 40 mm liga 31,7 dias por ano,
+  contra 22,0 com 6 h.
 
 ## Consequências
 
@@ -56,6 +81,7 @@ entre as 3 escritas na emenda. Nada muda no ar.
 ## Condições que reabririam a decisão
 
 - N_rel não puder ser contado de nenhuma fonte da seção 3 antes do congelamento.
-- O Lucas escolher um intervalo seco diferente de 6 h (a curva muda: com 12 h, 40 mm liga em 31,7 dias por ano).
+- Aparecer o tempo de esvaziamento da galeria e do canal do Ibura, com fonte, longe de 6 h.
+- O Prof. Paulo não aceitar N_rel de 2 km ou k = 2; o X sai de novo da mesma curva.
 - A conciliação da tabela com o banco (`docs/estudos/chuva-acumulada/CONCILIACAO-TABELA.md`, PR #122) mostrar
   diferença acima de 5% nos dias por ano da curva.
