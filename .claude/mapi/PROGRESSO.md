@@ -25,6 +25,7 @@ Uma linha por onda; o detalhe fica na seção indicada, mais abaixo. O estado de
 | 19 | 05/12 | modelo replicável gatilho × lugar × saída (negativo); relatórios e datasets | "Onda 19" |
 | — | 10/12 | validação em dia de chuva: agendador e teto físico (V55) | "Validação em dia de chuva" |
 | 20 | 12/12– | `rain_v2`, chuva de 0 a 4 h: ensembles, radar, fuso, QC, IFS 9 km | "Onda 20" (em andamento) |
+| 21 | 14/12– | chuva acumulada: tabela de 5 anos por rota, regra de acumulado para 2027, dado ao vivo | "Onda 21" |
 
 
 Última execução: 2026-11-22 · **Onda 15 (horizontes e verificação)**: branch `feat/onda15-horizontes` nos 3 repositórios (sobre a onda 14), push e PR pedidos pelo Lucas; dia de risco não passou no critério; 5.12 parado (DESIGN.md não existe) · Antes: 2026-11-17 · **Alinhamento v40**: mergeado na main da api e do front em 2026-11-17, sem push; maré do ponto pela reserva harmônica decidida (Lucas) · Anterior: 2026-10-21 · **Redesign**: F0–F4 concluídas + perfil no token; PRs abertos (api #66, front #19, ia #11); banco em V21 (dumps `47ace656…` pré-V16 e `f0fb24b4…` pré-V21); compose rodando com as 3 branches novas (override no scratchpad) · Próxima ação: merge dos PRs (autor), pergunta 52, decisão sobre a carga histórica, F5
@@ -936,3 +937,36 @@ fases 1 e 2 primeiro; depois 3 → 4 → 6 → 7 → 8 → 9 → 10, com a 5 em 
   - **Carga concluída** em 14/12/2026 às 13:43 UTC: 3.728 rodadas OK (298.240 linhas, todas com 80) e 293 fora do
     arquivo (06Z e 18Z de 14/03 a 09/08/2024). As 4 rodadas por dia existem desde 10/08/2024. Ritmo de volta ao
     padrão (120 por volta, 28 s). O dado está pronto para a fase seguinte do rain_v2.
+
+## Onda 21 — chuva acumulada: tabela de 5 anos, regra de acumulado para 2027 e dado ao vivo
+
+Pedido: prompt do Lucas de 14/12/2026. Motivo: Ibura alaga pela chuva somada no evento, não pelo pico. Dos 5 alagamentos
+verificados, a R60 móvel pega 2. Regras do prompt: nada vai ao ar sem ok; branches `onda21/*`, PR sem merge; pré-registro
+e ADR só em rascunho; o catálogo de alagamentos só confere (circular).
+
+### Fases 0 e 1 — números de referência e intervalo seco (14/12/2026; ia `onda21/chuva-acumulada`)
+
+- **Fase 0:** 104 de 109 números de referência a menos de 5% (`analysis/chuva-acumulada/saida/conferencia_fase0.csv`).
+  - Os 5 restantes: 3 são arredondamento da referência ou mediana de número par de eventos.
+  - 06/02/2025 dá 120,2 mm em 24 h, contra 128,6 na referência. É a mesma estação, sem lacuna e sem efeito do QC: pergunta
+    para o Lucas.
+  - Pedido a mais: a R60 com janela móvel liga em 4,41 dias por ano e pega 2 dos 5 alagamentos.
+- **Fase 1:** a taxa de chegada cai 52% de 3 para 12 h (38% com o mínimo de 1 mm). Passa dos 30% do ADR 0017: o
+  intervalo precisa de justificativa física.
+  - Com o mesmo X, a regra de acumulado liga quase o dobro de dias com 12 h (40 mm: 16,8 → 31,7 dias por ano).
+  - Recomendação, não decisão: 6 h, por meio ciclo de maré (canal com saída controlada).
+- Resultado: `docs/estudos/chuva-acumulada/RESULTADO-FASES-0-1.md`.
+
+### Fase 2 — rota da tabela de 5 anos (14/12/2026; api `onda21/tabela-chuva`)
+
+- **Rota:** `GET /api/analise/eventos-chuva/tabela`, com 8 seções, `datasetId` por seção e sem coluna de rótulo.
+  - A lógica pura fica no `RainTableCalculator`, que a fase 3 reaproveita.
+  - Testes: 10 de unidade, 3 de integração (Testcontainers) e a conciliação, desligada sem `-Dconciliacao.dir`.
+  - ArchUnit passa.
+- **Docs:** `docs/sistema/EVENTOS-DE-CHUVA.md` ganhou a seção nova e a lista de fontes corrigida (faltavam `CEMADEN`,
+  `CEMADEN_PED` e `CEMADEN_PED_MP`). OpenAPI em `docs/openapi/openapi-2026-12-14.json`.
+- **Conciliação:** `docs/estudos/chuva-acumulada/CONCILIACAO-TABELA.md`.
+  - O ensaio sem o banco isola o efeito do QC: as horas médias caem 10%, os eventos que chegam a 40 mm caem 9%, e o pico
+    não muda.
+  - **Pendente:** rodar `scripts/onda21/extrair.sh` no notebook, que estava desligado em 14/12, 17:20 UTC.
+
