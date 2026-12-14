@@ -1,0 +1,10 @@
+# Vigia do host da pilha MAPI (scripts/host/vigia.sh). Instalação em docs/estudos/chuva-acumulada/HOST-2027.md, seção 6.
+[Unit]
+Description=MAPI: vigia de disco, contêineres e feed ao vivo
+After=docker.service
+Wants=docker.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/mapi-vigia.env
+ExecStart=/opt/mapi/projeto-mapi-api/scripts/host/vigia.sh

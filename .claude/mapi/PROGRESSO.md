@@ -996,9 +996,9 @@ e ADR só em rascunho; o catálogo de alagamentos só confere (circular).
 - **Modo sombra:** `GET /api/admin/chuva-acumulada/ao-vivo` (ADMIN), acumulado do evento em curso por ponto, com
   `acumuladoIncompleto`; hora faltante não vira zero; reaproveita o `RainTableCalculator`. Não grava e não muda o alerta.
 
-### Fase 4 — emenda 2027 com a R-ACUM (14/12/2026; api `onda21/emenda-2027`, PR #124, rascunho)
+### Fase 4 — emenda 2027 com a R-ACUM (14/12/2026; api `onda21/emenda-2027`, PR #124, aprovada)
 
-- **Aguardando ok do Lucas:** ADR 0051 (proposto) e Emenda 2 do `docs/PRE-REGISTRO-REGRA-SO-CHUVA-2027.md`.
+- **Aprovados pelo Lucas em 14/12/2026 (merge do #124):** ADR 0051 e Emenda 2 do `docs/PRE-REGISTRO-REGRA-SO-CHUVA-2027.md`. X e k seguem [fechar] com o Prof. Paulo.
   - R-ACUM: ALERTA quando o acumulado do evento em curso passa X; hora faltante nunca vira zero.
   - X pela frequência: menor X com dias por ano ≤ k × N_rel (ia `analysis/chuva-acumulada/saida/curva_x.csv`).
   - Três regras de decisão (D1 a D3) para o Lucas escolher.
@@ -1025,4 +1025,41 @@ e ADR só em rascunho; o catálogo de alagamentos só confere (circular).
   - à parte, a pergunta do CKAN com 0 dias a 500 m e o efeito disso no critério de acerto da validação de 2027.
 - **Regra de decisão: D1** ("R60 ou R-ACUM"). Acertos e falsos de cada parte são relatados como descrição.
 - **QC:** a R-ACUM de 2027 é medida pelo pipeline da ia, depois do período. O resto da resposta veio cortada.
+
+### Respostas do Lucas aos itens 4 e 5 (14/12/2026)
+
+- **Item 4, QC** (api `onda21/emenda-2027`):
+  - a R-ACUM de 2027 é medida pelo pipeline da ia, depois do período, com a tag `validacao-2027-congelada`, a mesma da
+    R60;
+  - o QC não é portado para o Java;
+  - a emenda 2 registra a diferença medida entre a série da tela (api, sem QC) e a oficial (ia, com QC). Exemplos:
+    R60 móvel 4,40 contra 4,41 dias por ano; 24/04/2026 com 89,0 contra 94,8 mm.
+- **Item 5, host** (api `onda21/host-2027`, `docs/estudos/chuva-acumulada/HOST-2027.md`):
+  - **Medido no notebook:** RAM 6,3 GiB no máximo; CPU ~0,03 núcleo em repouso; banco 11,4 GiB, crescendo ~1,1 GB por mês.
+    O disco está a **91%**.
+  - **Opções:** a máquina do MoDCS, ou a VM grátis da Oracle (2 OCPU e 12 GB, conferidos na página oficial; aguenta). O
+    build ARM não foi testado.
+  - **Proteções em código, sem ir ao ar:**
+    - `scripts/host/vigia.sh` com timer do systemd: disco ≥ 90%, contêiner parado ou doente, e feed sem leitura nova
+      há mais de 60 min;
+    - rotação de logs no compose.
+  - **Testes:** `testar-vigia.sh`, 15 casos passando. Ensaio real só de leitura: avisou o disco.
+  - **No notebook, com o ok do Lucas ("faz o que for necessário"):**
+    - cache de build apagado: o disco foi de 91% para 81% (14 GB livres);
+    - vigia ligado como timer do usuário, com aviso na área de trabalho; primeira checagem com 0 problemas;
+    - a rotação de logs fica para o implante depois do merge.
+  - **Limite de 60 min:** zero disparos à toa de 08/11 a 14/12. Todo intervalo de mais de 60 min coincidiu com a api
+    fora.
+  - **Prazo:** tudo de pé até 31/01, e o congelamento em 15/03/2027.
+
+### Merges (14/12/2026, pedido do Lucas: "pode fazer o merge dos PRs na ordem")
+
+- **api, na main e nesta ordem:** #122 (8ef30b0), #123 (02c8cdc), #124 (8592402), #125 (219e772) e #126.
+  - O #123 e o #126 tiveram a base trocada para a main.
+  - Cada um recebeu a main antes do merge, e o CI (Build & Test) passou nos quatro primeiros.
+- **ia:** #49.
+- **Status:** a emenda 2 e o ADR 0051 passaram a "aprovado" antes do merge do #124. X e k continuam [fechar].
+- **Fica de fora, sem implante:** nada foi reimplantado. A pilha do notebook segue com as imagens de antes.
+  - A rota `/tabela`, o acumulado ao vivo e a rotação de logs entram no próximo `scripts/implantar.sh`.
+  - Esse implante não foi feito: decisão do Lucas.
 

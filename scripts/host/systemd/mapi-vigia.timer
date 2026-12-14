@@ -1,0 +1,10 @@
+[Unit]
+Description=MAPI: roda o vigia a cada 5 min
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=5min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
