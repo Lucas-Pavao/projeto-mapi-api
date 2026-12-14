@@ -14,6 +14,7 @@ A tabela alimenta o modelo estocástico da galeria como sistema reparável. Dela
 |---|---|---|
 | GET | `/api/analise/eventos-chuva` | uma linha por evento |
 | GET | `/api/analise/eventos-chuva/resumo` | uma linha por ponto e tipo (FRACA, MEDIA, FORTE, TOTAL) |
+| GET | `/api/analise/eventos-chuva/tabela` | tabela de 5 anos da chuva do ponto, por seção (onda 21; seção "Tabela de 5 anos", abaixo) |
 
 Autenticados (qualquer perfil). `format=json` devolve `{manifest, events}` (ou `{manifest, rows}`); `format=csv` devolve o CSV. Nos dois formatos o cabeçalho `X-Dataset-Id` é o SHA-256 do CSV, igual a `manifest.datasetId`. O CSV não tem carimbo de geração: o mesmo intervalo, com as mesmas regras e o mesmo banco, dá sempre o mesmo id (`RainEventIntegrationTest.mesmoIntervaloDuasVezesDaOMesmoDatasetId`). Para guardar o manifesto junto do CSV, peça a mesma URL com `format=json`.
 
@@ -23,7 +24,7 @@ Autenticados (qualquer perfil). `format=json` devolve `{manifest, events}` (ou `
 |---|---|---|
 | `slug` | obrigatório; aceita `all` | — |
 | `from`, `to` | obrigatórios (UTC) | — |
-| `source` | `ANA` | `ANA` = `ANA_SOAP` (15 min); `OPEN_METEO_ARCHIVE` = reanálise horária |
+| `source` | `ANA` | `ANA` = `ANA_SOAP` (15 min); `CEMADEN` = coleta ao vivo pelo espelho da APAC, blocos somados na hora (V22); `CEMADEN_PED` = série do ponto, maior valor entre as estações válidas a até 5 km (ADR 0022, `point_rain_hourly`); `CEMADEN_PED_MP` = série do ponto pela estação válida mais próxima (ADR 0037, `point_rain_hourly_mp`); `OPEN_METEO_ARCHIVE` = reanálise horária. Lista conferida com `RainEventParams.RainSource` em 14/12/2026 (onda 21) |
 | `dryGapHours` | 6 | ADR 0017, item 1 |
 | `minEventMm` | 1,0 | ADR 0017, item 2 |
 | `classification` | `IDF` | `IDF` ou `METEOROLOGICA` (ADR 0017, item 3) |
@@ -232,3 +233,61 @@ Com chuva medida no ponto, a galeria com a capacidade de projeto falha cerca de 
 - A escolha da forçante muda a conclusão. Com a reanálise e com a ANA, a galeria nunca falharia por chuva em 5 anos. Com o pluviômetro no ponto, falha, mas no limite: o excesso máximo é de 1,85 mm numa hora. A falha observada nos pontos (rótulo) continua dependendo da capacidade efetiva menor (obstrução), da maré e da chuva acima do pluviômetro mais próximo.
 - O Cemaden tem eventos mais curtos e mais frequentes que a reanálise (15 h contra 28 h; 176 contra 158 por ano) e cerca de 3 vezes mais eventos FORTE que a ANA por ponto (24–28 contra 9). Parte disso é a seleção do maior valor entre 3 a 5 estações válidas; a opção B corta as horas com 25,15 mm/h ou mais pela metade ou mais.
 - O Cemaden e a ANA não são da mesma natureza: o Cemaden é o máximo de várias estações a até 5 km; a ANA é uma estação a 12–20 km. A diferença entre eles mede a forçante e a regra de seleção juntas.
+
+## Tabela de 5 anos (onda 21, 14/12/2026)
+
+- Rota: `GET /api/analise/eventos-chuva/tabela`, autenticada como as outras (perfil USER).
+- Código: `service/analise/RainTableCalculator` (lógica pura, também usada pelo acumulado ao vivo da fase 3),
+  `RainTableParams`, `impl/RainTableServiceImpl`. Testes: `RainTableCalculatorTest` (casos à mão),
+  `RainTableIntegrationTest` (Testcontainers, inclui o mesmo intervalo duas vezes com o mesmo `datasetId`) e
+  `RainTableConciliacaoTest` (conciliação, desligado sem `-Dconciliacao.dir`).
+- Para que serve: a tabela que a fase 0 da onda 21 fez em Python para Ibura, para qualquer ponto, com o mesmo
+  detector, manifesto e `X-Dataset-Id` das rotas de eventos.
+
+### Parâmetros
+
+| Parâmetro | Padrão | Origem do padrão |
+|---|---|---|
+| `slug` | obrigatório; aceita `all` | — |
+| `from`, `to` | os 5 anos que terminam na última hora completa (UTC) | prompt da onda 21 |
+| `source` | `CEMADEN_PED_MP` | ADR 0037; só fontes da série do ponto (`CEMADEN_PED_MP` ou `CEMADEN_PED`) |
+| `dryGapHours` | 6 | ADR 0017, até a decisão da fase 1 da onda 21 |
+| `minEventMm` | 1,0 | ADR 0017 |
+| `classCuts` | `0.2,5.03,25.15` | ADR 0017: 0,2 mm; 0,1 × e 0,5 × 50,3 mm/h |
+| `accumulated` | `20,30,40,50,60` | prompt da onda 21 |
+| `target` (Y) | 80 | descritivo: saiu de olhar os dias de alagamento de Ibura (circular), não é decisão |
+| `secao` | `tudo` | `cobertura`, `classes`, `transicoes`, `eventos`, `acumulado`, `proximas4h`, `dias`, `sazonalidade` ou `tudo` |
+| `format` | `json` | `csv` só com uma seção |
+
+### Seções
+
+| Seção | Uma linha por | Colunas principais |
+|---|---|---|
+| `cobertura` | ponto e estação usada | horas nominais e válidas, anos válidos (horas válidas ÷ 8 766), % das horas por estação |
+| `classes` | ponto e classe (SECO, FRACA, MEDIA, FORTE) | horas/ano, episódios/ano, duração média, mediana, P90 e CV, mm/h médio e P90, máximo de 10 min médio e P90 |
+| `transicoes` | ponto, classe de origem e de destino | contagem e probabilidade, só entre horas válidas consecutivas |
+| `eventos` | evento | as colunas da tabela de eventos, menos `ckanOccurrenceSameDay`, mais `max60minMovelMm`, `max10minMm`, `classeInicio`, `horasAtePico` e `mmAntesDoPico` |
+| `acumulado` | ponto e X | eventos que chegam a X por ano, fração que chega a Y, horas de X a Y (P25, mediana, P75) |
+| `proximas4h` | ponto e faixa (0–10, 10–30, 30–60, ≥ 60 mm) | horas/ano, P50 e P90 da soma das horas válidas de t+1 a t+4 |
+| `dias` | ponto e ano local | horas válidas, dias com hora forte, dias com soma de 24 h ≥ Y |
+| `sazonalidade` | ponto e mês local | horas MEDIA e FORTE, fração das horas válidas e horas por ano |
+
+Regras:
+
+1. Hora rotulada pelo fim, UTC; hora sem valor é inválida, nunca zero. Dia local (America/Recife) = dia do fim da hora.
+2. Episódio = horas seguidas válidas na mesma classe; hora inválida fecha o episódio.
+3. Eventos pelo `RainEventDetector`, com as mesmas margens da tabela de eventos (72 h + `dryGapHours` antes,
+   `dryGapHours` depois). Hora molhada = valor > 0 (ADR 0017); na fase 0, ≥ 0,2 mm.
+4. O máximo de 10 min e a janela móvel de 60 min vêm da série de 10 min do `PointRain10MinComposer`, com o mesmo método
+   da série horária (MAIS_PROXIMA para `CEMADEN_PED_MP`, MAXIMO para `CEMADEN_PED`). A janela móvel só conta com os 6
+   passos com valor.
+5. `datasetId` = SHA-256 do CSV da seção. Com `secao=tudo`, é o SHA-256 dos CSVs das 8 seções juntos, na ordem da tabela
+   acima, cada um precedido de `# <secao>`; o `manifest.sectionDatasetIds` traz o id de cada seção.
+6. Sem coluna de rótulo. `ckanOccurrenceSameDay` continua só em `/api/analise/eventos-chuva`.
+
+### Limitação: QC da onda 20
+
+A série do ponto da API não usa as flags do QC da onda 20 (ADRs 0041 a 0047), que existem só no projeto-mapi-ai
+(opção B do ADR 0041). A conciliação com a fase 0 (que usa o QC) está em
+`docs/estudos/chuva-acumulada/CONCILIACAO-TABELA.md`. Portar o QC para Java é pergunta aberta para o Lucas.
+
