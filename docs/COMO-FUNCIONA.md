@@ -105,9 +105,9 @@ Detalhe: [`sistema/PARAMETROS-MODELO-FISICO.md`](sistema/PARAMETROS-MODELO-FISIC
   aviso (`mapi.alerta.shadow=true`, `sistema/API.md`, seção 2.11).
 - Para a validação de 2027, a candidata a alerta principal é uma regra só de chuva: ≥ 25,15 mm em 60 min na estação mais
   próxima. O balde passa a explicar o porquê (ADR 0038, [`estudos/validacao-2027/`](estudos/validacao-2027/)).
-- Proposta da onda 21, em rascunho: a R-ACUM liga quando a chuva somada no evento passa X mm, com X fixado pela
+- Onda 21, emenda aprovada em 14/12/2026: a R-ACUM liga quando a chuva somada no evento passa X mm, com X fixado pela
   frequência e não pelos alagamentos. Ela entra junto com a R60, na candidata única "R60 ou R-ACUM", com intervalo seco
-  de 6 h. X = 90 mm é proposta a fechar (ADR 0051, [`estudos/chuva-acumulada/`](estudos/chuva-acumulada/)).
+  de 6 h. X = 90 mm é proposta a fechar com o Prof. Paulo (ADR 0051, [`estudos/chuva-acumulada/`](estudos/chuva-acumulada/)).
 
 ## 6. Tela
 
