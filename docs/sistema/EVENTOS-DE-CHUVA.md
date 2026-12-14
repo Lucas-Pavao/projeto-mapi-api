@@ -268,8 +268,8 @@ Com chuva medida no ponto, a galeria com a capacidade de projeto falha cerca de 
 | `transicoes` | ponto, classe de origem e de destino | contagem e probabilidade, só entre horas válidas consecutivas |
 | `eventos` | evento | as colunas da tabela de eventos, menos `ckanOccurrenceSameDay`, mais `max60minMovelMm`, `max10minMm`, `classeInicio`, `horasAtePico` e `mmAntesDoPico` |
 | `acumulado` | ponto e X | eventos que chegam a X por ano, fração que chega a Y, horas de X a Y (P25, mediana, P75) |
-| `proximas4h` | ponto e faixa (0–10, 10–30, 30–60, ≥ 60 mm) | horas/ano, P50 e P90 da soma das horas válidas de t+1 a t+4 |
-| `dias` | ponto e ano local | horas válidas, dias com hora forte, dias com soma de 24 h ≥ Y |
+| `proximas4h` | ponto e faixa (0–10, 10–30, 30–60, ≥ 60 mm) | horas/ano, P50 e P90 da soma de t+1 a t+4, só com as 4 horas válidas (versão estrita); `hoursWithoutValidNext4h` conta as horas que saíram |
+| `dias` | ponto e ano local | horas válidas, dias com hora forte, dias com a R60 em janela móvel (6 passos de 10 min seguidos ≥ c3), dias com soma de 24 h ≥ Y |
 | `sazonalidade` | ponto e mês local | horas MEDIA e FORTE, fração das horas válidas e horas por ano |
 
 Regras:

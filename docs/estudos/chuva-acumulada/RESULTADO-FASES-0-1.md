@@ -34,19 +34,32 @@ alagamento (28/05/2022 e 24/04/2026). A R60 com hora cheia pega 1 de 5 (fonte: `
 | transição seco → média | 0,003 | 0,0032 | arredondamento da referência (3 casas) |
 | transição fraca → forte | 0,001 | 0,0008 | idem (4 transições em 5.200 horas) |
 | horas de 50 até 80 mm, mediana | 4 | 3,5 | 20 eventos: a mediana é a média dos dois do meio (3 e 4) |
-| 06/02/2025, total de 24 h | 128,6 | 120,2 | sem explicação no dado: ver abaixo |
-| 06/02/2025, máximo de 10 min | 1,6 | 1,37 | idem |
+| 06/02/2025, total de 24 h | 128,6 | 120,2 | a referência usa 25 h: ver abaixo |
+| 06/02/2025, máximo de 10 min | 1,6 | 1,37 | idem (1,57 nas 25 h) |
 
 06/02/2025: a hora vem toda da Imbiribeira (144 leituras, nenhuma hora faltando, nenhuma leitura tirada pelo QC). Com e
-sem o QC o total é 120,2 mm. Nenhuma janela de 24 h que termina entre 10:00 e 21:00 UTC dá 128,6 (a maior é 133,1, às
-10:00). Em 2025 a Imbiribeira registra em passos de 0,19634 mm (1,37438 = 7 × 0,19634), não 0,2. **Pergunta:** de que
-série saiu o 128,6? A conclusão não muda: o pico horário fica em 8 mm (referência 8,4) e nunca passa de 12 mm.
+sem o QC o total é 120,2 mm.
+
+- **De onde sai o 128,6:** da janela de **25 h**, com as horas que terminam de D−1 15:00 a D 15:00 UTC, as duas pontas
+  incluídas. Ela dá 128,6 mm, pico horário de 8,44 mm e máximo de 10 min de 1,57 mm, os três números da referência
+  (8,4 e 1,6 arredondados).
+- **Fonte:** `projeto-mapi-ai/analysis/chuva-acumulada/saida/dias_alagamento.csv`, colunas `*_25h` (branch
+  `onda21/chuva-acumulada`).
+- **Os outros 4 totais de referência também vêm das 25 h** (151,6; 214,8; 80,3 e 94,8 mm, iguais à referência). Em 24 h
+  eles mudam no máximo 1,5%.
+- **Número a citar:** o de **24 h**, 120,2 mm em 06/02/2025.
 
 Convenções que reproduzem a referência, cada uma testada contra a alternativa:
 
-- dia local = dia do **fim** da hora (com o início, evento ≥ 40 mm vai de 84 para 88 dias);
-- chuva das 4 h seguintes = soma das horas **válidas** de t+1 a t+4 (com as 4 válidas, o P90 da faixa 0–10 vai de 7,87
-  para 8,00);
+- dia local = dia local (America/Recife) do **carimbo** t, o fim da hora:
+  - com o dia do intervalo (t − 1 min), o evento ≥ 40 mm vai de 84 para 88 dias, ou de 16,8 para 17,6 por ano;
+  - o evento ≥ 80 mm vai de 7,4 para 7,6 por ano;
+  - é a convenção da rota e a que reproduz a referência;
+- chuva das 4 h seguintes:
+  - a referência soma as horas **válidas** de t+1 a t+4;
+  - **o número a citar é a versão estrita**, com as 4 horas válidas: o P90 da faixa 0–10 vai de 7,87 para 8,00;
+  - a rota `/eventos-chuva/tabela` usa a versão estrita (`CONCILIACAO-TABELA.md`, seção 2.3);
+  - a soma das válidas mistura somas de 1 a 4 horas;
 - por ano = contagem ÷ (horas válidas ÷ 8.766).
 
 ## 2. Fase 1: o intervalo seco reprova no teste do ADR 0017

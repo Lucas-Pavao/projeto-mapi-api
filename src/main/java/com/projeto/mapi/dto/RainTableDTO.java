@@ -44,11 +44,12 @@ public record RainTableDTO(Manifest manifest, List<CoberturaRow> cobertura, List
 
     @Schema(description = "Chuva das 4 h seguintes nas horas válidas de dentro de evento, por faixa do acumulado do evento")
     public record Proximas4hRow(String floodPointSlug, String band, double fromMm, Double toMm, long hours,
-                                double hoursPerYear, Double p50Mm, Double p90Mm) {}
+                                double hoursPerYear, Double p50Mm, Double p90Mm, long hoursWithoutValidNext4h) {}
 
-    @Schema(description = "Por ano local: dias locais com hora forte e com soma de 24 h ≥ Y terminando no dia")
+    @Schema(description = "Por ano local: dias locais com hora forte, com a R60 em janela móvel (60 min em passos de "
+            + "10 min ≥ c3) e com soma de 24 h ≥ Y terminando no dia")
     public record DiasRow(String floodPointSlug, int year, long validHours, long daysWithStrongHour,
-                          long daysWith24hAtLeastY, double yMm) {}
+                          long daysWithR60Moving, long daysWith24hAtLeastY, double yMm) {}
 
     @Schema(description = "Horas de chuva média ou forte por mês local")
     public record SazonalidadeRow(String floodPointSlug, int month, long validHours, long hoursMedium, long hoursStrong,
