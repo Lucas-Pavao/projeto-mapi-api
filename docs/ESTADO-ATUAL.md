@@ -24,7 +24,7 @@
 |---|---|---|
 | `rain_v3` (chuva do ponto pela estação mais próxima) | roda em sombra ao lado do `rain_v1`; trocar pede decisão do Lucas e ADR | [`estudos/raio-rain/`](estudos/raio-rain/) |
 | Onda 20, `rain_v2` (chuva de 0 a 4 h em Ibura) | teste de 2026 aberto uma vez (14/12): quantidade passou, aviso de pico falhou (0 de 129 ATENÇÃO); o que vai para a sombra é decisão do Lucas | [`estudos/rain-v2/VEREDITO-RAIN-V2.md`](estudos/rain-v2/VEREDITO-RAIN-V2.md) |
-| Onda 21, chuva acumulada em Ibura | tabela de 5 anos (rota `/tabela`), acumulado ao vivo em sombra e emenda 2027 com a R-ACUM, tudo em PR sem merge; conciliação com o banco e causa das lacunas do feed ao vivo pendentes (notebook desligado) | [`estudos/chuva-acumulada/`](estudos/chuva-acumulada/), PRs api #122 a #124, ia #49 |
+| Onda 21, chuva acumulada em Ibura | tabela de 5 anos (rota `/tabela`), acumulado ao vivo em sombra e emenda 2027 com a R-ACUM, tudo em PR sem merge. A tabela foi conciliada com o banco. As lacunas do feed ao vivo vêm de paradas da api de mais de 24 h, com a api no ar só em 23,8% das horas; não há defeito de código | [`estudos/chuva-acumulada/`](estudos/chuva-acumulada/), PRs api #122 a #124, ia #49 |
 | Carga das rodadas avulsas do ECMWF IFS 9 km desde 03/2024 | em andamento; janela de 16 h (V58) aprovada em 13/12 | ADR 0048 |
 | Regra só de chuva (R60) como alerta principal | candidata para 2027 | ADR 0038, [`estudos/validacao-2027/`](estudos/validacao-2027/) |
 | ADRs 0040 a 0051 | propostos, aguardando o ok do Lucas (0051 em rascunho no PR api #124) | [`adr/`](adr/) |
