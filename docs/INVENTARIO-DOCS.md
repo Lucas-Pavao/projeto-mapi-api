@@ -327,3 +327,15 @@ Destino: caminho novo a partir de `docs/` (api) ou da raiz (ia); "fica" = não m
 
 Nada mais é proposto para apagar. Rascunhos duplicados e snapshots temporários não foram achados: os 6 arquivos de
 `docs/snapshots/` são manifestos de dump do banco, com hash e contagem, e servem de prova de dado. Vão para o arquivo.
+
+## Acréscimos depois do inventário
+
+O retrato acima é de 13/12/2026 e não muda. Documentos novos entram aqui, uma linha cada.
+
+| Arquivo | Data | Classe | PR |
+|---|---|---|---|
+| `docs/estudos/rain-v2/RESULTADO-RAIN-V2-TESTE.md` | 2026-12-14 | ESTUDO · rain-v2 | api #121 |
+| `docs/estudos/rain-v2/VEREDITO-RAIN-V2.md` | 2026-12-14 | ESTUDO · rain-v2 | onda 21, fase 5 |
+| `docs/estudos/chuva-acumulada/` (README, RESULTADO-FASES-0-1, CONCILIACAO-TABELA, LACUNAS-FEED-AO-VIVO, PERGUNTAS-LUCAS) | 2026-12-14 | ESTUDO · chuva-acumulada | api #122, #123, #124 |
+| `docs/adr/0051-regra-de-acumulado-do-evento-r-acum.md` | 2026-12-14 | DECISÃO (proposto, rascunho) | api #124 |
+| ia `analysis/chuva-acumulada/README.md` | 2026-12-14 | ESTUDO · chuva-acumulada | ia #49 |

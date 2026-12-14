@@ -1,6 +1,6 @@
 # Estado atual do MAPi
 
-- Atualizado em: 2026-12-13, durante a onda 20. Atualize esta página no fim de cada onda (só o que mudou).
+- Atualizado em: 2026-12-14, durante a onda 21. Atualize esta página no fim de cada onda (só o que mudou).
 - Fonte de cada linha: `.claude/mapi/PROGRESSO.md` (seção indicada) e os ADRs citados. O diário completo continua lá.
 - Como o sistema funciona: [`COMO-FUNCIONA.md`](COMO-FUNCIONA.md).
 
@@ -23,10 +23,11 @@
 | O quê | Situação | Detalhe |
 |---|---|---|
 | `rain_v3` (chuva do ponto pela estação mais próxima) | roda em sombra ao lado do `rain_v1`; trocar pede decisão do Lucas e ADR | [`estudos/raio-rain/`](estudos/raio-rain/) |
-| Onda 20, `rain_v2` (chuva de 0 a 4 h em Ibura) | fases 1 a 5 feitas; fase 6 (rótulos e bases, ADR 0049) em andamento; teste de 2026 ainda lacrado | [`PRE-REGISTRO-RAIN-V2.md`](PRE-REGISTRO-RAIN-V2.md) |
+| Onda 20, `rain_v2` (chuva de 0 a 4 h em Ibura) | teste de 2026 aberto uma vez (14/12): quantidade passou, aviso de pico falhou (0 de 129 ATENÇÃO); o que vai para a sombra é decisão do Lucas | [`estudos/rain-v2/VEREDITO-RAIN-V2.md`](estudos/rain-v2/VEREDITO-RAIN-V2.md) |
+| Onda 21, chuva acumulada em Ibura | tabela de 5 anos (rota `/tabela`), acumulado ao vivo em sombra e emenda 2027 com a R-ACUM (aprovada; X e k a fechar), na main desde 14/12/2026. Host para 2027 e vigia em `estudos/chuva-acumulada/HOST-2027.md`. A tabela foi conciliada com o banco. As lacunas do feed ao vivo vêm de paradas da api de mais de 24 h, com a api no ar só em 23,8% das horas; não há defeito de código | [`estudos/chuva-acumulada/`](estudos/chuva-acumulada/), PRs api #122 a #124, ia #49 |
 | Carga das rodadas avulsas do ECMWF IFS 9 km desde 03/2024 | em andamento; janela de 16 h (V58) aprovada em 13/12 | ADR 0048 |
 | Regra só de chuva (R60) como alerta principal | candidata para 2027 | ADR 0038, [`estudos/validacao-2027/`](estudos/validacao-2027/) |
-| ADRs 0040 a 0050 | propostos, aguardando o ok do Lucas | [`adr/`](adr/) |
+| ADRs 0040 a 0051 | 0040 a 0050 propostos, aguardando o ok do Lucas; 0051 aprovado em 14/12/2026, com X e k a fechar | [`adr/`](adr/) |
 
 ## Parado, e por quê
 
@@ -46,6 +47,7 @@
 | Quando | O quê | Fonte |
 |---|---|---|
 | dez/2026 (sem data marcada) | onda 20: fases 6 → 7 → 8 → 9 → 10 do rain_v2 | PROGRESSO, onda 20 |
+| até 15/02/2027 (proposta) | onda 21: fechar intervalo seco, X e k, e a regra de decisão da R-ACUM | [`estudos/chuva-acumulada/PERGUNTAS-LUCAS.md`](estudos/chuva-acumulada/PERGUNTAS-LUCAS.md) |
 | ~3 dias depois do implante da V58 | fim da carga das rodadas avulsas do IFS | PROGRESSO, onda 20, Fase 5 |
 | antes de 15/03/2027 | fechar os números [fechar] com o orientador e congelar os 3 repositórios | [`estudos/validacao-2027/CONGELAMENTO-2027.md`](estudos/validacao-2027/CONGELAMENTO-2027.md) |
 | 15/03 a 31/08/2027 [fechar] | validação do alerta na quadra chuvosa | [`estudos/validacao-2027/PRE-REGISTRO-VALIDACAO-2027.md`](estudos/validacao-2027/PRE-REGISTRO-VALIDACAO-2027.md) |
