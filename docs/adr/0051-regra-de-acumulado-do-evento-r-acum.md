@@ -1,6 +1,6 @@
 # 0051 — Regra de acumulado do evento (R-ACUM) como candidata na validação de 2027
 
-- Status: proposto (**rascunho, aguardando ok do Lucas**)
+- Status: aprovado em 14/12/2026 (merge do PR #124, ok do Lucas); X e k [fechar] com o Prof. Paulo
 - Data: 2026-12-14
 - Decisores: Claude (autor), Lucas
 - Tarefa: Onda 21, Fase 4
@@ -43,7 +43,7 @@ alternativa, e não como candidata única.
 Proposta: registrar a R-ACUM com X fixado pela frequência (opção C), na Emenda 2 datada de 14/12/2026. Ela entra na
 validação dentro da candidata única "R60 ou R-ACUM", da opção D. Nada muda no ar.
 
-Escolhas do Lucas de 14/12/2026, ainda em rascunho até o ok:
+Escolhas do Lucas de 14/12/2026:
 
 - **Regra de decisão:** "R60 ou R-ACUM" como candidata única. Ela entra no lugar da R60 na seção 3 do pré-registro.
   Acertos e falsos alarmes de cada parte são relatados como descrição.

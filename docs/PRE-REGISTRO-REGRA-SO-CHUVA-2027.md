@@ -127,9 +127,10 @@ regra "chuva forte no ponto no dia de Recife", IC por bootstrap de dia (B = 2000
 
 A regra de decisão da seção 3, os números marcados [fechar], o período e as fontes de rótulo.
 
-## Emenda 2 (14/12/2026, rascunho): candidata R-ACUM, acumulado do evento
+## Emenda 2 (14/12/2026, aprovada): candidata R-ACUM, acumulado do evento
 
-**Status: rascunho, aguardando ok do Lucas.** Não vale até o Lucas aprovar; se aprovada, entra antes do congelamento.
+**Status: aprovada pelo Lucas em 14/12/2026 (merge do PR #124).** X e k seguem [fechar] até a conversa com o Prof. Paulo e
+fecham antes do congelamento de 15/03/2027.
 Decisões do Lucas de 14/12/2026 já escritas abaixo: intervalo seco de 6 h, regra de decisão "R60 ou R-ACUM" e medida
 pelo pipeline da ia, com a tag `validacao-2027-congelada`. X e k são proposta e dependem do Prof. Paulo [fechar].
 Nenhum rótulo de 2027 foi lido. ADR: `docs/adr/0051-regra-de-acumulado-do-evento-r-acum.md` (proposto). Onda 21, fase 4.

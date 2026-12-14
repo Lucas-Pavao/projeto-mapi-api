@@ -2,7 +2,7 @@
 
 - Data: 2026-12-14. **Respostas do Lucas de 14/12/2026** marcadas em cada item. Ficam em aberto: X e k com o Prof.
   Paulo e a pergunta nova do item 7. O host está em `HOST-2027.md` (branch `onda21/host-2027`).
-- Contexto: emenda 2 do `docs/PRE-REGISTRO-REGRA-SO-CHUVA-2027.md` e ADR 0051 (rascunhos, PR `onda21/emenda-2027`).
+- Contexto: emenda 2 do `docs/PRE-REGISTRO-REGRA-SO-CHUVA-2027.md` e ADR 0051 (aprovados em 14/12/2026, PR #124).
 - Números da série de Ibura de 01/09/2021 a 16/11/2026 (`MAIS_PROXIMA` com o QC da onda 20; ia
   `analysis/chuva-acumulada/saida/`).
 
