@@ -1063,3 +1063,34 @@ e ADR só em rascunho; o catálogo de alagamentos só confere (circular).
   - A rota `/tabela`, o acumulado ao vivo e a rotação de logs entram no próximo `scripts/implantar.sh`.
   - Esse implante não foi feito: decisão do Lucas.
 
+### Implante e limpeza do disco (14/12/2026, pedido do Lucas: "pode implantar e faz uma limpeza no disco tb")
+
+- **api e front no ar na main:** api d0225a9 e front f8ec382, às 23:43 UTC, com `docker compose up -d --build --no-deps`
+  e os commits gravados como no `scripts/implantar.sh`.
+  - Conferido: `/actuator/info`, `/version.json` e as rotas `/api/analise/eventos-chuva/tabela` e
+    `/api/admin/chuva-acumulada/ao-vivo` no OpenAPI (116 caminhos).
+  - Rotação de logs ativa na api e no front.
+  - A primeira coleta `CEMADEN` depois do implante, às 23:44 UTC, deu OK.
+- **ia não reimplantada; segue em 31c4266:**
+  - o build falhou 3 vezes no `pip install`: conexão quebrada e tempo esgotado no PyPI, no wheel do xgboost de 132 MB;
+  - o compose parou antes de subir, sem parada da pilha;
+  - entre 31c4266 e a main, o serviço não muda (`app.py`, `rain/serve.py`, `flood/`, `rain/config.py` e
+    Dockerfile iguais); o `requirements.txt` só ganhou o lightgbm, do treino do rain_v2;
+  - reimplantar quando a rede ajudar: `scripts/implantar.sh mapi-ai`.
+- **Sem implante:**
+  - o banco e o Grafana/Prometheus seguem sem a rotação de logs, porque não foram recriados;
+  - nenhuma migração nova (`db/migration` igual entre be992e0 e d0225a9).
+- **Disco:** de 91% (7 GB livres) para 81% (14 GB livres).
+
+| O que saiu | Quanto |
+|---|---:|
+| Cache de build do Docker, em duas vezes | 7,3 GB + 3,6 GB |
+| Cache do npm | 958 MB |
+| 5 worktrees da onda 21, já mesclados | ~420 MB |
+
+  - Ficaram os dumps de `snapshots/` (backups), os volumes, os rasters do terreno, as imagens do GDAL e do
+    Testcontainers, e os caches do IntelliJ e do Chrome, que estavam abertos.
+- **Repositórios locais:** api, ia e front na `main`. Os branches `local/*` e `onda21/tabela-chuva` (a implementação
+  descartada) e o stash ficaram.
+- **Vigia:** pausado durante o implante e religado depois; a checagem deu 0 problemas.
+
