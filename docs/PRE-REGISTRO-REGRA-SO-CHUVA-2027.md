@@ -126,3 +126,89 @@ regra "chuva forte no ponto no dia de Recife", IC por bootstrap de dia (B = 2000
 ### 4. O que não muda
 
 A regra de decisão da seção 3, os números marcados [fechar], o período e as fontes de rótulo.
+
+## Emenda 2 (14/12/2026, rascunho): candidata R-ACUM, acumulado do evento
+
+**Status: rascunho, aguardando ok do Lucas.** Não vale até o Lucas aprovar; se aprovada, entra antes do congelamento.
+Nenhum rótulo de 2027 foi lido. ADR: `docs/adr/0051-regra-de-acumulado-do-evento-r-acum.md` (proposto). Onda 21, fase 4.
+
+### 1. Por que (declaração de contaminação)
+
+- Nos 5 dias de alagamento verificados de Ibura (25/05/2022, 28/05/2022, 06/02/2025, 15/05/2025, 24/04/2026), a R60
+  móvel liga em 2, e a regra "acumulado do evento ≥ 40 mm" liga nos 5 (fonte: ia
+  `analysis/chuva-acumulada/saida/regras_gap3.csv` e `regras_gap6.csv`).
+- **Esses 5 dias são conferência circular.** Foram eles que motivaram a candidata, e o limiar de 80 mm da referência do
+  Lucas saiu deles. Nada nesta emenda escolhe X, k ou o intervalo seco por eles.
+
+### 2. A regra
+
+- **Evento de chuva:** horas cheias com chuva ≥ 0,2 mm no ponto, separadas por menos de G horas sem chuva (intervalo
+  seco G [fechar]; recomendação: 6 h, `docs/estudos/chuva-acumulada/PERGUNTAS-LUCAS.md`). É o `RainEventDetector` com
+  `dryGapHours = G` (rota `GET /api/analise/eventos-chuva/tabela`, PR api #122).
+- **R-ACUM:** um passo de 10 min com fim em t fica em **ALERTA** se o acumulado do evento em curso até t for ≥ X mm.
+  Acumulado = horas cheias do evento já fechadas + passos de 10 min da hora corrente até t.
+- **Série:** a mesma da R60 (`MAIS_PROXIMA`, ADR 0037), com as mesmas checagens.
+- **Sem dado:** hora faltante nunca vira zero. Se o evento tem hora faltante até t:
+  - a soma das horas válidas já passa de X: **ALERTA** (é um limite inferior);
+  - não passa: **SEM_DADO**, contado à parte, como na R60.
+- **Episódio:** fica ligada do passo que passa X até o fim do evento; episódios separados por menos de 3 h são o mesmo
+  (validação, seção 2).
+- **Quando se calcula:** depois do período, das leituras guardadas, com o código da tag congelada. Ao vivo, só em modo
+  sombra (`GET /api/admin/chuva-acumulada/ao-vivo`, PR api #123).
+
+### 3. Como X é fixado: pela frequência, sem rótulo
+
+1. **N_rel** = dias por ano com relato de alagamento a até 500 m de Ibura nas fontes da seção 3 da validação, contados
+   só como número por ano, antes do congelamento, sem cruzar com a chuva de cada dia [fechar a fonte e o período].
+2. **Frequência-alvo** = k × N_rel dias por ano [fechar k]. k > 1 aceita alarme falso em troca de POD.
+3. **X** = o menor valor da grade de 5 em 5 mm cujos dias por ano com a R-ACUM ligada ficam ≤ k × N_rel, pela curva da
+   série de 01/09/2021 até o último dado (`analysis/chuva-acumulada/saida/curva_x.csv`, sha256 `1d5ff955…2661`).
+
+Curva com G = 6 h (fonte: `curva_x.csv`):
+
+| Frequência-alvo (dias/ano) | 5 | 8 | 10 | 15 | 20 | 25 |
+|---|---:|---:|---:|---:|---:|---:|
+| X (mm) | 120 | 95 | 80 | 55 | 45 | 40 |
+
+Ordem de grandeza, só para ler a tabela: o catálogo do ADR 0034 tem 12 dias com relato em Ibura em ~4,7 anos (2,6 por
+ano; `projeto-mapi-ai/reports/generico/etapa2.json`). Ele **não** é fonte da seção 3 e não fixa N_rel.
+
+### 4. Janela de acerto e controles negativos
+
+- **Janela:** a mesma da validação, (início − 6 h, início + 2 h). A R-ACUM só liga depois de X mm, então um alagamento
+  que começa mais de 2 h antes de o acumulado passar X é perdido por construção. Relatar à parte quantos eventos foram
+  perdidos assim (o acumulado passou X depois de início + 2 h).
+- **Conferência circular, só para ver o atraso:** nos 5 dias, com G = 6 h, o acumulado passou 40 mm entre 13h UTC da
+  véspera e 00h UTC do dia (`janela_x_dias_alagamento.csv`). A hora de início do alagamento não é conhecida nesses dias.
+- **Controles negativos** (validação, seção 3): ponto-dia com 15 a 40 mm e nenhum relato a 500 m. Na série de 5 anos,
+  com as 24 horas válidas, são 133 dias (26,7 por ano). A R-ACUM liga em parte deles porque o evento cruza a meia-noite
+  (fonte: `controles_negativos.csv`, G = 6 h):
+
+| Regra | Dias de controle em que liga |
+|---|---:|
+| R60 móvel | 3 de 133 (2,3%) |
+| R-ACUM, X = 40 | 26 (19,5%) |
+| R-ACUM, X = 60 | 15 (11,3%) |
+| R-ACUM, X = 80 | 11 (8,3%) |
+
+- Relatar a especificidade nos controles (1 − fração) com IC de Clopper–Pearson, para a R60 e a R-ACUM.
+
+### 5. Regra de decisão entre R60 e R-ACUM (escolher uma) [fechar]
+
+Mesmos eventos, janela, métricas e bootstrap da seção 3 deste documento (B = 2000, semente 20270315).
+
+- **D1, CSI pareado.** A R-ACUM substitui a R60 como candidata principal se cumprir a seção 6 da validação (POD ≥ 0,7
+  com FAR ≤ 0,5) e o IC 95% de (CSI da R60 − CSI da R-ACUM) contiver 0 ou ficar abaixo de 0. Empate fica com a R60, que
+  liga em menos dias (4,4 contra 9,6 a 22 por ano).
+- **D2, regra combinada.** A candidata "R60 OU R-ACUM" substitui a R60 se cumprir a seção 6 e se o IC 95% do ganho de
+  POD sobre a R60 ficar acima de 0. Os falsos alarmes das duas se somam.
+- **D3, POD com teto de falso alarme.** A R-ACUM substitui a R60 se o POD dela for maior (IC 95% da diferença acima de
+  0) e a FAR não passar da FAR da R60 + 0,10.
+
+Em todas: a decisão entre a vencedora e o alerta único segue a seção 3 deste documento; com menos de 10 eventos, o
+resultado é "inconclusivo".
+
+### 6. O que não muda
+
+A R60, a R-prev, a regra de decisão da seção 3 contra o alerta único, o período, as fontes de rótulo e os [fechar] já
+existentes. Nada muda no ar.
