@@ -1071,20 +1071,27 @@ e ADR só em rascunho; o catálogo de alagamentos só confere (circular).
     `/api/admin/chuva-acumulada/ao-vivo` no OpenAPI (116 caminhos).
   - Rotação de logs ativa na api e no front.
   - A primeira coleta `CEMADEN` depois do implante, às 23:44 UTC, deu OK.
-- **ia não reimplantada; segue em 31c4266:**
-  - o build falhou 3 vezes no `pip install`: conexão quebrada e tempo esgotado no PyPI, no wheel do xgboost de 132 MB;
-  - o compose parou antes de subir, sem parada da pilha;
-  - entre 31c4266 e a main, o serviço não muda (`app.py`, `rain/serve.py`, `flood/`, `rain/config.py` e
-    Dockerfile iguais); o `requirements.txt` só ganhou o lightgbm, do treino do rain_v2;
-  - reimplantar quando a rede ajudar: `scripts/implantar.sh mapi-ai`.
+- **ia no ar na main (b6d3466) às 00:14 UTC de 15/12**, na 4ª tentativa de build. As 3 primeiras falharam no
+  `pip install`, por conexão quebrada e tempo esgotado no PyPI.
+  - O compose parou antes de subir, sem parada da pilha.
+  - O build levou 16 min: a rede estava a ~1 MB/s, e só o `nvidia_nccl_cu12` que o xgboost puxa tem 337 MB.
+  - Comando: `docker compose build mapi-ai && docker compose up -d --no-deps mapi-ai`, com os commits exportados e o
+    vigia pausado.
+  - A troca deu um aviso de conflito de nome (`84fbec4d6add_mapi-ai`), mas terminou com um contêiner só, saudável.
+  - Os modelos são os mesmos: rain_v1, sombra rain_v3, balde M1a e flood_reg_v3. A api alcança a ia, e a rotação de
+    logs está ativa.
+  - **Achado:** a imagem tem 4,3 GB descompactada. Pesam as bibliotecas NVIDIA (417 MB, sem uso em CPU), o xgboost
+    (228 MB), ferramentas de análise e notebook, e `/app/data` (516 MB).
+    - Proposta, em PR separado e sem decisão: `xgboost-cpu`, um `requirements-servir.txt` e `.dockerignore` nos dados
+      de treino.
 - **Sem implante:**
   - o banco e o Grafana/Prometheus seguem sem a rotação de logs, porque não foram recriados;
   - nenhuma migração nova (`db/migration` igual entre be992e0 e d0225a9).
-- **Disco:** de 91% (7 GB livres) para 81% (14 GB livres).
+- **Disco:** de 91% (7 GB livres) para 78% (16 GB livres), depois de limpar o cache do build da ia (6,7 GB).
 
 | O que saiu | Quanto |
 |---|---:|
-| Cache de build do Docker, em duas vezes | 7,3 GB + 3,6 GB |
+| Cache de build do Docker, em três vezes | 7,3 GB + 3,6 GB + 6,7 GB |
 | Cache do npm | 958 MB |
 | 5 worktrees da onda 21, já mesclados | ~420 MB |
 
