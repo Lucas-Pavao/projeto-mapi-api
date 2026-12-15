@@ -1063,3 +1063,43 @@ e ADR só em rascunho; o catálogo de alagamentos só confere (circular).
   - A rota `/tabela`, o acumulado ao vivo e a rotação de logs entram no próximo `scripts/implantar.sh`.
   - Esse implante não foi feito: decisão do Lucas.
 
+### Implante e limpeza do disco (14/12/2026, pedido do Lucas: "pode implantar e faz uma limpeza no disco tb")
+
+- **api e front no ar na main:** api d0225a9 e front f8ec382, às 23:43 UTC, com `docker compose up -d --build --no-deps`
+  e os commits gravados como no `scripts/implantar.sh`.
+  - Conferido: `/actuator/info`, `/version.json` e as rotas `/api/analise/eventos-chuva/tabela` e
+    `/api/admin/chuva-acumulada/ao-vivo` no OpenAPI (116 caminhos).
+  - Rotação de logs ativa na api e no front.
+  - A primeira coleta `CEMADEN` depois do implante, às 23:44 UTC, deu OK.
+- **ia no ar na main (b6d3466) às 00:14 UTC de 15/12**, na 4ª tentativa de build. As 3 primeiras falharam no
+  `pip install`, por conexão quebrada e tempo esgotado no PyPI.
+  - O compose parou antes de subir, sem parada da pilha.
+  - O build levou 16 min: a rede estava a ~1 MB/s, e só o `nvidia_nccl_cu12` que o xgboost puxa tem 337 MB.
+  - Comando: `docker compose build mapi-ai && docker compose up -d --no-deps mapi-ai`, com os commits exportados e o
+    vigia pausado.
+  - A troca deu um aviso de conflito de nome (`84fbec4d6add_mapi-ai`), mas terminou com um contêiner só, saudável.
+  - Os modelos são os mesmos: rain_v1, sombra rain_v3, balde M1a e flood_reg_v3. A api alcança a ia, e a rotação de
+    logs está ativa.
+  - **Achado:** a imagem tem 4,3 GB descompactada. Pesam as bibliotecas NVIDIA (417 MB, sem uso em CPU), o xgboost
+    (228 MB), ferramentas de análise e notebook, e `/app/data` (516 MB).
+    - Proposta, em PR separado e sem decisão: `xgboost-cpu`, um `requirements-servir.txt` e `.dockerignore` nos dados
+      de treino.
+- **Banco, Prometheus e Grafana recriados às 00:17 UTC de 15/12** (`docker compose up -d --no-deps postgres prometheus
+  grafana`, vigia pausado), para aplicar a rotação de logs.
+  - O banco voltou saudável em 7 s, com os dados no volume.
+  - A api se reconectou sozinha: coleta `CEMADEN` OK e 10 linhas do ciclo do alerta às 00:23 UTC, nenhum erro no log.
+- **Migrações:** nenhuma nova (`db/migration` igual entre be992e0 e d0225a9).
+- **Disco:** de 91% (7 GB livres) para 78% (16 GB livres), depois de limpar o cache do build da ia (6,7 GB).
+
+| O que saiu | Quanto |
+|---|---:|
+| Cache de build do Docker, em três vezes | 7,3 GB + 3,6 GB + 6,7 GB |
+| Cache do npm | 958 MB |
+| 5 worktrees da onda 21, já mesclados | ~420 MB |
+
+  - Ficaram os dumps de `snapshots/` (backups), os volumes, os rasters do terreno, as imagens do GDAL e do
+    Testcontainers, e os caches do IntelliJ e do Chrome, que estavam abertos.
+- **Repositórios locais:** api, ia e front na `main`. Os branches `local/*` e `onda21/tabela-chuva` (a implementação
+  descartada) e o stash ficaram.
+- **Vigia:** pausado durante o implante e religado depois; a checagem deu 0 problemas.
+
