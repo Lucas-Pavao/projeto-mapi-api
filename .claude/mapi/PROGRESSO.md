@@ -1084,9 +1084,11 @@ e ADR só em rascunho; o catálogo de alagamentos só confere (circular).
     (228 MB), ferramentas de análise e notebook, e `/app/data` (516 MB).
     - Proposta, em PR separado e sem decisão: `xgboost-cpu`, um `requirements-servir.txt` e `.dockerignore` nos dados
       de treino.
-- **Sem implante:**
-  - o banco e o Grafana/Prometheus seguem sem a rotação de logs, porque não foram recriados;
-  - nenhuma migração nova (`db/migration` igual entre be992e0 e d0225a9).
+- **Banco, Prometheus e Grafana recriados às 00:17 UTC de 15/12** (`docker compose up -d --no-deps postgres prometheus
+  grafana`, vigia pausado), para aplicar a rotação de logs.
+  - O banco voltou saudável em 7 s, com os dados no volume.
+  - A api se reconectou sozinha: coleta `CEMADEN` OK e 10 linhas do ciclo do alerta às 00:23 UTC, nenhum erro no log.
+- **Migrações:** nenhuma nova (`db/migration` igual entre be992e0 e d0225a9).
 - **Disco:** de 91% (7 GB livres) para 78% (16 GB livres), depois de limpar o cache do build da ia (6,7 GB).
 
 | O que saiu | Quanto |
