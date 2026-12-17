@@ -26,6 +26,7 @@ Uma linha por onda; o detalhe fica na seção indicada, mais abaixo. O estado de
 | — | 10/12 | validação em dia de chuva: agendador e teto físico (V55) | "Validação em dia de chuva" |
 | 20 | 12/12– | `rain_v2`, chuva de 0 a 4 h: ensembles, radar, fuso, QC, IFS 9 km | "Onda 20" (em andamento) |
 | 21 | 14/12– | chuva acumulada: tabela de 5 anos por rota, regra de acumulado para 2027, dado ao vivo | "Onda 21" |
+| — | 16/12 | dados da nova planilha da modelagem da galeria (SPN no Mercury), só extração | "Planilha da modelagem" |
 
 
 Última execução: 2026-11-22 · **Onda 15 (horizontes e verificação)**: branch `feat/onda15-horizontes` nos 3 repositórios (sobre a onda 14), push e PR pedidos pelo Lucas; dia de risco não passou no critério; 5.12 parado (DESIGN.md não existe) · Antes: 2026-11-17 · **Alinhamento v40**: mergeado na main da api e do front em 2026-11-17, sem push; maré do ponto pela reserva harmônica decidida (Lucas) · Anterior: 2026-10-21 · **Redesign**: F0–F4 concluídas + perfil no token; PRs abertos (api #66, front #19, ia #11); banco em V21 (dumps `47ace656…` pré-V16 e `f0fb24b4…` pré-V21); compose rodando com as 3 branches novas (override no scratchpad) · Próxima ação: merge dos PRs (autor), pergunta 52, decisão sobre a carga histórica, F5
@@ -1102,4 +1103,22 @@ e ADR só em rascunho; o catálogo de alagamentos só confere (circular).
 - **Repositórios locais:** api, ia e front na `main`. Os branches `local/*` e `onda21/tabela-chuva` (a implementação
   descartada) e o stash ficaram.
 - **Vigia:** pausado durante o implante e religado depois; a checagem deu 0 problemas.
+
+## Planilha da modelagem — dados para a SPN da galeria (16/12/2026)
+
+Pedido: prompt do Lucas de 16/12/2026. Extração e conta descritiva; nada muda no ar. Banco só com `SELECT` (READ ONLY).
+Branches `planilha-modelagem/metodo` (api) e `planilha-modelagem/dados` (ia); PR sem merge.
+
+- **Método antes de rodar:** `docs/estudos/planilha-modelagem/METODO.md` (api `309d383`); emenda 1 depois da 1ª rodada
+  (chuva vinda de bloco longo, só relato; api `2790175`).
+- **Saída:** ia `reports/planilha_modelagem/` (17 CSV, `manifest.json`, `README.md`, `.xlsx` com 8 abas), commit
+  `e614e72`. Duas execuções dão os mesmos SHA-256 nos 21 arquivos. Testes: `tests/test_planilha_modelagem.py`, 18.
+- **Chuva (mais próxima, com QC), 01/09/2021 a 30/11/2026:** 2.041 a 2.419 mm/ano nos 5 pontos (INMET 2.155,5); sem QC,
+  1.518 a 1.978; com o máximo antigo, 3.546 a 5.306. O QC cobre 100% das leituras (nenhuma `SEM_QC`); 8 a 16% saem como
+  `FORA_DO_ALVO`.
+- **Transições:** o estacionário da cadeia bate com a fração medida (até 0,26 p.p.). FORTE tem 14 a 27 h em 5 anos; os
+  pares que chegam a FORTE ficam instáveis.
+- **Achados:** área do Derby pela regra da ficha = 28 m² (Q equivale a 43 mil mm/h); Mascarenhas com ρ_FORTE 0,94 (Q_max)
+  a 1,81 (Q_min); Ibura e Mascarenhas dividem os mesmos 13 dias do CKAN a 2 km; a carga completa da 156 no banco não rodou.
+- **Pendências:** MTTF/MTTR das bombas (pedido 12), V_dep do Derby, λ_re do CIn, MapBiomas.
 
