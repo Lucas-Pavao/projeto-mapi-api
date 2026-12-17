@@ -206,4 +206,17 @@ Só o molde: métrica, expressão, unidade e valor vazio.
 
 ## 10. Emendas
 
-Nenhuma até aqui.
+### Emenda 1 (2026-12-16, depois da primeira rodada) — chuva que veio de bloco longo
+
+- **O que mudou:** a contagem de blocos longos da aba 2 ganhou duas colunas: horas com **chuva** vinda de bloco maior que
+  10 min e os mm dessa chuva. A coluna antiga ficou com o nome `horas_com_passo_de_bloco_longo`.
+- **Motivo:** na primeira rodada, 98 a 99% das horas válidas tinham algum passo de bloco longo. Quase todos são os zeros
+  de 60 min da cadência seca do Cemaden (em 2022, nas estações de Areias e Imbiribeira, 11.487 dos 17.737 blocos são
+  secos de 60 min; com chuva, 72% dos mm vêm em blocos de 10 min). A contagem antiga não dizia quanto da chuva dependia
+  do espalhamento.
+- **O que não mudou:** nenhuma regra da série, das classes ou das transições. A emenda só acrescenta colunas de relato.
+
+### Nota (sem mudança de regra) — linhas com zero na aba 7
+
+A tabela de dias por ano do CKAN passou a listar os 4 anos (2021 a 2024) para todos os pontos, com zero onde não há
+ocorrência a 2 km. Antes, os anos sem ocorrência simplesmente não apareciam.
