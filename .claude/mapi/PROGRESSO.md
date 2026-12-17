@@ -1122,3 +1122,21 @@ Branches `planilha-modelagem/metodo` (api) e `planilha-modelagem/dados` (ia); PR
   a 1,81 (Q_min); Ibura e Mascarenhas dividem os mesmos 13 dias do CKAN a 2 km; a carga completa da 156 no banco não rodou.
 - **Pendências:** MTTF/MTTR das bombas (pedido 12), V_dep do Derby, λ_re do CIn, MapBiomas.
 
+## Acumulado da modelagem (17/12/2026)
+
+Pedido: prompt do Lucas de 17/12/2026. Só leitura do banco; nada muda no ar. Branch `planilha-modelagem/acumulado` na api
+e na ia, empilhados sobre os PRs #128 e #50; PR sem merge.
+
+- **Método:** `docs/estudos/planilha-modelagem/METODO-ACUMULADO.md`, commitado antes de rodar (api `bfd2e58`).
+  - Emenda 1: o evento fica aberto até fechar, como no `RainTableCalculator.currentEvent`.
+  - Emenda 2: preamar a até 12 h.
+- **Saída:** `docs/extratos/planilha-modelagem/acumulado/` (6 arquivos de dados, `RESULTADOS.md`, `SHA256SUMS.txt`).
+  - Código: ia `83fd0ed`, com 11 testes.
+  - Duas execuções deram os mesmos SHA-256.
+- **Achados:**
+  - Com o mesmo número de alertas, nem o evento nem o de 48 h se separam da chuva de 6 h: as faixas de 95% se
+    sobrepõem nos 80 pareamentos.
+  - O dia 07h–07h, rotulado pelo início, piora a 6 h nos alagamentos de manhã: 2 de 4 mudam de faixa.
+  - O acumulado do evento não muda em nenhum deles.
+- **Pendências:** bombas (pedido 12); hora do CKAN; 07/07/2023 sem dado nos 4 pontos.
+
