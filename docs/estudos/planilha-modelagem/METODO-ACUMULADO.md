@@ -183,4 +183,20 @@ cheia t, pois t cai no fim de uma hora.
 
 ## 10. Emendas
 
-Nenhuma até aqui.
+### Emenda 1 (17/12/2026, depois da primeira rodada): o evento fica aberto até fechar
+
+- **O que mudou (seção 5):** depois da última hora molhada, o acumulado do evento em curso segue valendo o total do
+  evento até completar N horas não molhadas. Só então vale 0. Antes, valia 0 logo depois da última hora molhada.
+  - Em B.3 sai a coluna `evento_aberto_na_ref`, que diz se a referência caiu antes de o evento fechar.
+- **Motivo:** a seção 5 diz seguir a R-ACUM congelada. O `RainTableCalculator.currentEvent` mantém o evento "em curso"
+  enquanto houver menos de N horas não molhadas depois da última molhada. A versão anterior divergia dessa regra.
+  - Vi a divergência ao conferir 24/04/2026 no Ibura. A chuva da noite terminou antes das 07h, o evento ainda estava
+    aberto, e o dia operacional dava 0,8 mm.
+  - A correção vem do código congelado, não do rótulo. Nenhum limiar muda.
+
+### Emenda 2 (17/12/2026, depois da primeira rodada): preamar a até 12 h
+
+- **O que mudou (seção 7):** a preamar mais próxima só vale se estiver a até 12 h da referência. Se não, fica
+  `[pendente]`.
+- **Motivo:** 11/04/2021 fica antes do início da tábua no banco, e a "mais próxima" caía meses depois. É defeito de
+  borda, não regra nova.
